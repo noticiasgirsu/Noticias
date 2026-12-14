@@ -176,15 +176,12 @@
       color: var(--verde);
     }
     .subtitulo-seccion {
-      display: flex;
-      align-items: center;
-      gap: 7px;
-      font-size: 0.84rem;
+      font-size: 0.82rem;
       font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.03em;
-      color: #1f2937;
-      margin: 16px 0 9px;
+      color: var(--verde-oscuro);
+      margin: 14px 0 8px;
     }
     .tarjeta {
       background: var(--tarjeta);
@@ -349,7 +346,7 @@
         </div>
         <div>
           <h1>Tablero Editorial Diario</h1>
-          <span class="insignia">Para: Secretario Roberto Gaudio | 14/12/2026 | Cobertura hasta las 09:00 hs</span>
+          <span class="insignia">Para: Secretario Roberto Gaudio | 14/12/2026 | Corte de prueba: 18:22 hs</span>
         </div>
       </div>
     </div>
@@ -372,7 +369,7 @@
         <a href="#sec-3">3. Redes y Pulso</a>
         <a href="#sec-4a">4A. Provincia</a>
         <a href="#sec-4b">4B. Zona Sur</a>
-        <a href="#sec-5">5. Política</a>
+        <a href="#sec-5">5. Política (5A/5B/5C)</a>
         <a href="#sec-6">6. Nación y Economía</a>
         <a href="#sec-7">7. Clima</a>
         <a href="#sec-8">8. Tapas del Día</a>
@@ -508,13 +505,6 @@
         <p class="resumen">La Tesorería provincial definió la acreditación de haberes prevista para el cierre de la semana laboral. Alcanza al personal de la administración central y al sistema educativo bonaerense.</p>
         <a class="btn-nota" href="https://www.eldia.com/la-ciudad/estatales-y-docentes-cobraran-el-viernes-la-ciudad_1797227103" target="_blank" rel="noopener noreferrer">Ver nota</a>
       </article>
-
-      <article class="tarjeta item-filtrable">
-        <h3>LECTURAS SOBRE LOS MOVIMIENTOS DE KICILLOF EN LA PROVINCIA DE BUENOS AIRES</h3>
-        <span class="etiqueta-meta">Infobae · 14/12/2026</span>
-        <p class="resumen">El ministro de Gobierno bonaerense defendió la gestión provincial y cuestionó la eventual eliminación de las PASO. También analizó mecanismos para ordenar las definiciones electorales en el distrito.</p>
-        <a class="btn-nota" href="https://www.infobae.com/politica/2026/12/14/las-distintas-lecturas-del-gobierno-sobre-los-movimientos-de-kicillof-y-los-primeros-debates-por-la-campana-2027/" target="_blank" rel="noopener noreferrer">Ver nota</a>
-      </article>
     </section>
 
     <section id="sec-4b" class="seccion">
@@ -586,9 +576,23 @@
           <line x1="18" y1="18" x2="18" y2="11" />
           <polygon points="12 2 20 7 4 7 12 2" />
         </svg>
-        5. Política (municipal, provincial y nacional)
+        5. Política (separada por nivel)
       </h2>
 
+      <h3 class="subtitulo-seccion">5A. Política Municipal (Quilmes)</h3>
+      <div class="tarjeta item-filtrable">
+        <p class="sobria">Sin publicaciones políticas partidarias locales adicionales verificadas en este corte fuera de los reportes de gestión y monitoreo.</p>
+      </div>
+
+      <h3 class="subtitulo-seccion">5B. Política Provincial (Provincia de Buenos Aires)</h3>
+      <article class="tarjeta item-filtrable">
+        <h3>LECTURAS SOBRE LOS MOVIMIENTOS DE KICILLOF EN LA PROVINCIA DE BUENOS AIRES</h3>
+        <span class="etiqueta-meta">Infobae · 14/12/2026</span>
+        <p class="resumen">El ministro de Gobierno bonaerense defendió la gestión provincial y cuestionó la eventual eliminación de las PASO. También analizó mecanismos para ordenar las definiciones electorales en el distrito.</p>
+        <a class="btn-nota" href="https://www.infobae.com/politica/2026/12/14/las-distintas-lecturas-del-gobierno-sobre-los-movimientos-de-kicillof-y-los-primeros-debates-por-la-campana-2027/" target="_blank" rel="noopener noreferrer">Ver nota</a>
+      </article>
+
+      <h3 class="subtitulo-seccion">5C. Política Nacional</h3>
       <article class="tarjeta item-filtrable">
         <h3>INFORME DE CEPA REGISTRA 32.862 EMPLEADORES MENOS ENTRE NOVIEMBRE DE 2023 Y SEPTIEMBRE DE 2026</h3>
         <span class="etiqueta-meta">El Destape Web · 14/12/2026</span>
