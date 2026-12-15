@@ -9,27 +9,27 @@
     --forest: #166534;
     --forest-dark: #14532d;
     --forest-light: #dcfce7;
-    --forest-mid: #15803d;
     --slate-bg: #f8fafc;
     --card-bg: #ffffff;
     --text-main: #0f172a;
     --text-muted: #475569;
     --border-light: #e2e8f0;
-    --accent-blue: #1e40af;
+    --accent-blue: #1d4ed8;
     --accent-amber: #b45309;
-    --accent-sky: #0369a1;
+    --accent-sky: #0284c7;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
   body {
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     background-color: var(--slate-bg);
     color: var(--text-main);
-    line-height: 1.5;
+    line-height: 1.48;
   }
   header.inst-header {
     background: linear-gradient(135deg, var(--forest-dark) 0%, var(--forest) 100%);
     color: #ffffff;
-    padding: 20px 24px 18px;
+    padding: 18px 20px 16px;
     border-bottom: 4px solid #22c55e;
   }
   .header-inner {
@@ -39,118 +39,107 @@
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 16px;
-  }
-  .brand-box {
-    display: flex;
-    align-items: center;
     gap: 14px;
   }
-  .brand-titles h1 {
-    font-size: 1.35rem;
-    font-weight: 800;
-    letter-spacing: 0.4px;
-    text-transform: uppercase;
-  }
-  .brand-titles p {
-    font-size: 0.88rem;
-    color: #dcfce7;
-    font-weight: 500;
-  }
+  .brand-box { display: flex; align-items: center; gap: 12px; }
+  .brand-titles h1 { font-size: 1.25rem; font-weight: 800; letter-spacing: 0.4px; text-transform: uppercase; }
+  .brand-titles p { font-size: 0.85rem; color: #dcfce7; font-weight: 500; }
   .meta-badge {
-    background: rgba(255, 255, 255, 0.12);
+    background: rgba(255, 255, 255, 0.14);
     border: 1px solid rgba(255, 255, 255, 0.25);
     border-radius: 8px;
-    padding: 8px 14px;
-    font-size: 0.82rem;
+    padding: 7px 12px;
+    font-size: 0.8rem;
     color: #f0fdf4;
   }
   .meta-badge strong { color: #ffffff; }
 
-  /* Franja compacta de indicadores */
   .kpi-strip {
     background: #ffffff;
     border-bottom: 1px solid var(--border-light);
-    padding: 10px 24px;
+    padding: 9px 20px;
   }
   .kpi-inner {
     max-width: 1180px;
     margin: 0 auto;
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 10px;
+    grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+    gap: 8px;
   }
   .kpi-item {
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 9px;
     background: #f1f5f9;
-    padding: 8px 12px;
+    padding: 7px 11px;
     border-radius: 8px;
     border-left: 3px solid var(--forest);
-    font-size: 0.82rem;
+    font-size: 0.8rem;
   }
   .kpi-item span.kpi-label {
     display: block;
-    font-size: 0.72rem;
+    font-size: 0.69rem;
     text-transform: uppercase;
     color: var(--text-muted);
     font-weight: 700;
   }
-  .kpi-item strong { color: var(--text-main); font-size: 0.86rem; }
+  .kpi-item strong { color: var(--text-main); font-size: 0.84rem; }
 
-  /* Barra fija de navegación + Buscador */
   nav.sticky-nav {
     position: sticky;
     top: 0;
     z-index: 50;
-    background: rgba(255, 255, 255, 0.96);
+    background: rgba(255, 255, 255, 0.97);
     backdrop-filter: blur(8px);
     border-bottom: 1px solid var(--border-light);
     box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
-    padding: 10px 24px;
+    padding: 8px 20px;
   }
   .nav-inner {
     max-width: 1180px;
     margin: 0 auto;
     display: flex;
-    flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
     gap: 10px;
   }
   .nav-links {
     display: flex;
-    flex-wrap: wrap;
+    align-items: center;
     gap: 6px;
+    overflow-x: auto;
+    white-space: nowrap;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    padding-bottom: 2px;
   }
+  .nav-links::-webkit-scrollbar { display: none; }
   .nav-links a {
     text-decoration: none;
     color: var(--forest-dark);
-    font-size: 0.78rem;
+    font-size: 0.76rem;
     font-weight: 700;
     padding: 5px 10px;
     border-radius: 6px;
     background: #f0fdf4;
     border: 1px solid #bbf7d0;
+    flex-shrink: 0;
     transition: all 0.15s ease;
   }
-  .nav-links a:hover {
-    background: var(--forest);
-    color: #ffffff;
-  }
+  .nav-links a:hover { background: var(--forest); color: #ffffff; }
+
   .search-box {
     position: relative;
-    min-width: 240px;
-    flex: 1;
-    max-width: 320px;
+    min-width: 210px;
+    max-width: 280px;
+    flex-shrink: 0;
   }
   .search-box input {
     width: 100%;
-    padding: 7px 12px 7px 32px;
+    padding: 6px 56px 6px 30px;
     border: 1px solid #cbd5e1;
     border-radius: 8px;
-    font-size: 0.84rem;
+    font-size: 0.8rem;
     outline: none;
   }
   .search-box input:focus {
@@ -164,45 +153,63 @@
     transform: translateY(-50%);
     pointer-events: none;
   }
+  .search-count {
+    position: absolute;
+    right: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: var(--forest);
+    background: var(--forest-light);
+    padding: 1px 6px;
+    border-radius: 999px;
+    display: none;
+  }
+
+  @media (max-width: 768px) {
+    .nav-inner { flex-direction: column; align-items: stretch; gap: 6px; }
+    .search-box { max-width: 100%; }
+  }
 
   main.container {
     max-width: 1180px;
-    margin: 24px auto;
-    padding: 0 24px 40px;
+    margin: 20px auto;
+    padding: 0 20px 44px;
     display: flex;
     flex-direction: column;
-    gap: 28px;
+    gap: 24px;
   }
-
   section.block {
     background: var(--card-bg);
     border: 1px solid var(--border-light);
     border-radius: 12px;
-    padding: 20px 22px;
+    padding: 18px 20px;
     box-shadow: 0 1px 4px rgba(15, 23, 42, 0.04);
+    scroll-margin-top: 86px;
   }
   .section-header {
     display: flex;
     align-items: center;
-    gap: 10px;
-    padding-bottom: 12px;
-    margin-bottom: 16px;
+    gap: 9px;
+    padding-bottom: 10px;
+    margin-bottom: 14px;
     border-bottom: 2px solid var(--forest-light);
   }
   .section-header h2 {
-    font-size: 1.08rem;
+    font-size: 1.04rem;
     font-weight: 800;
     color: var(--forest-dark);
     text-transform: uppercase;
     letter-spacing: 0.3px;
   }
   .subblock-title {
-    font-size: 0.9rem;
+    font-size: 0.86rem;
     font-weight: 800;
     color: var(--forest);
     text-transform: uppercase;
-    margin: 18px 0 10px;
-    padding: 6px 10px;
+    margin: 16px 0 10px;
+    padding: 5px 10px;
     background: #f0fdf4;
     border-left: 4px solid var(--forest);
     border-radius: 4px;
@@ -212,28 +219,30 @@
 
   .cards-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
-    gap: 14px;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 13px;
   }
   article.news-card {
     background: #ffffff;
     border: 1px solid var(--border-light);
+    border-top: 3px solid var(--forest);
     border-radius: 10px;
-    padding: 15px 16px;
+    padding: 14px 15px;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    gap: 10px;
+    gap: 9px;
     transition: transform 0.15s ease, box-shadow 0.15s ease;
   }
+  article.news-card.tema-blue { border-top-color: var(--accent-blue); }
+  article.news-card.tema-amber { border-top-color: var(--accent-amber); }
   article.news-card:hover {
     transform: translateY(-2px);
     box-shadow: 0 6px 16px rgba(15, 23, 42, 0.07);
-    border-color: #86efac;
   }
   .card-tag {
     display: inline-block;
-    font-size: 0.72rem;
+    font-size: 0.71rem;
     font-weight: 700;
     color: var(--forest-dark);
     background: var(--forest-light);
@@ -244,15 +253,17 @@
   .card-tag.blue { color: #1e3a8a; background: #dbeafe; }
   .card-tag.amber { color: #92400e; background: #fef3c7; }
   .card-title {
-    font-size: 0.92rem;
+    font-size: 0.9rem;
     font-weight: 800;
     color: var(--text-main);
     text-transform: uppercase;
-    line-height: 1.35;
+    line-height: 1.34;
+    margin-top: 6px;
   }
   .card-summary {
-    font-size: 0.85rem;
+    font-size: 0.84rem;
     color: var(--text-muted);
+    margin-top: 5px;
     display: -webkit-box;
     -webkit-line-clamp: 2;
     -webkit-box-orient: vertical;
@@ -262,14 +273,13 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 6px;
     width: fit-content;
     margin-top: 2px;
     padding: 6px 13px;
     background: var(--forest);
     color: #ffffff;
     text-decoration: none;
-    font-size: 0.78rem;
+    font-size: 0.77rem;
     font-weight: 700;
     border-radius: 6px;
     transition: background 0.15s ease;
@@ -280,26 +290,25 @@
     background: #f8fafc;
     border: 1px dashed #cbd5e1;
     border-radius: 8px;
-    padding: 12px 14px;
-    font-size: 0.86rem;
+    padding: 11px 14px;
+    font-size: 0.85rem;
     color: var(--text-muted);
     margin-top: 12px;
   }
 
-  /* Sección 3: 28 medios locales */
   .media-pills {
     display: flex;
     flex-wrap: wrap;
-    gap: 6px;
-    margin-bottom: 16px;
+    gap: 5px;
+    margin-bottom: 15px;
   }
   .media-pill {
-    font-size: 0.75rem;
+    font-size: 0.74rem;
     font-weight: 600;
     color: #1e293b;
     background: #f1f5f9;
     border: 1px solid #cbd5e1;
-    padding: 4px 9px;
+    padding: 3px 8px;
     border-radius: 6px;
   }
   .media-pill.extra {
@@ -308,31 +317,31 @@
     color: var(--forest-dark);
   }
 
-  /* Sección 7: Clima */
   .clima-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-    gap: 12px;
+    gap: 11px;
   }
   .clima-box {
     background: #f0f9ff;
     border: 1px solid #bae6fd;
+    border-top: 3px solid var(--accent-sky);
     border-radius: 8px;
-    padding: 12px 14px;
-    font-size: 0.85rem;
+    padding: 11px 13px;
+    font-size: 0.84rem;
   }
   .clima-box strong {
     display: block;
     color: var(--accent-sky);
-    font-size: 0.78rem;
+    font-size: 0.76rem;
     text-transform: uppercase;
     margin-bottom: 4px;
   }
 
-  /* Sección 8: Tapas del día con miniatura SVG */
+  /* Sección 8: Portadas estilo primera plana con titular real del día */
   .tapas-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(255px, 1fr));
     gap: 14px;
   }
   .tapa-card {
@@ -343,43 +352,58 @@
     display: flex;
     flex-direction: column;
     justify-content: space-between;
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
     transition: transform 0.15s ease, box-shadow 0.15s ease;
   }
   .tapa-card:hover {
     transform: translateY(-2px);
-    box-shadow: 0 6px 16px rgba(15, 23, 42, 0.08);
+    box-shadow: 0 8px 18px rgba(15, 23, 42, 0.09);
   }
   .tapa-body {
-    padding: 12px 14px;
+    padding: 11px 13px;
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 8px;
+    border-top: 1px solid var(--border-light);
+    background: #ffffff;
   }
-  .tapa-name {
-    font-size: 0.88rem;
-    font-weight: 800;
-    color: var(--text-main);
-  }
+  .tapa-name { font-size: 0.86rem; font-weight: 800; color: var(--text-main); }
 
+  .back-top {
+    position: fixed;
+    right: 16px;
+    bottom: 18px;
+    background: var(--forest);
+    color: #ffffff;
+    border: none;
+    border-radius: 999px;
+    width: 38px;
+    height: 38px;
+    font-size: 1rem;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.2);
+    z-index: 60;
+  }
   footer.inst-footer {
     background: #ffffff;
     border-top: 2px solid var(--forest);
-    padding: 18px 24px;
+    padding: 16px 20px;
     text-align: center;
-    font-size: 0.84rem;
+    font-size: 0.83rem;
     font-weight: 700;
     color: var(--forest-dark);
   }
   .hidden-card { display: none !important; }
 </style>
 </head>
-<body>
+<body id="top">
 
 <header class="inst-header">
   <div class="header-inner">
     <div class="brand-box">
-      <svg width="44" height="44" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Escudo Institucional">
+      <svg width="42" height="42" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Escudo Institucional">
         <rect width="44" height="44" rx="10" fill="#ffffff"/>
         <path d="M22 6L35 11.5V21.5C35 29.8 29.4 36.6 22 39C14.6 36.6 9 29.8 9 21.5V11.5L22 6Z" fill="#166534"/>
         <path d="M22 13C18.5 16.5 17 20.2 17 23.5C17 26.5 19.2 28.5 22 28.5C24.8 28.5 27 26.5 27 23.5C27 20.2 25.5 16.5 22 13Z" fill="#dcfce7"/>
@@ -391,7 +415,7 @@
       </div>
     </div>
     <div class="meta-badge">
-      <strong>Para:</strong> Secretario Roberto Gaudio &nbsp;|&nbsp; <strong>Fecha:</strong> Martes 15 de diciembre de 2026 &nbsp;|&nbsp; <strong>Cobertura hasta las 15:20 hs</strong>
+      <strong>Para:</strong> Secretario Roberto Gaudio &nbsp;|&nbsp; <strong>Fecha:</strong> Martes 15 de diciembre de 2026 &nbsp;|&nbsp; <strong>Cobertura hasta las 16:15 hs</strong>
     </div>
   </div>
 </header>
@@ -399,20 +423,20 @@
 <div class="kpi-strip">
   <div class="kpi-inner">
     <div class="kpi-item">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#166534" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
-      <div><span class="kpi-label">Temperatura Quilmes</span><strong>26 °C (Parcialmente nublado)</strong></div>
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#166534" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+      <div><span class="kpi-label">Temperatura Quilmes</span><strong>26 °C (Máx. 28 °C / Mín. 16 °C)</strong></div>
     </div>
     <div class="kpi-item">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#166534" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#166534" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
       <div><span class="kpi-label">Alerta SMN</span><strong>Sin alertas vigentes en AMBA</strong></div>
     </div>
     <div class="kpi-item">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#166534" stroke-width="2"><path d="M9.59 4.59A2 2 0 1 1 11 8H2m10.59 11.41A2 2 0 1 0 14 16H2m15.73-8.27A2.5 2.5 0 1 1 19.5 12H2"/></svg>
-      <div><span class="kpi-label">Viento y Lluvias</span><strong>SO 25 km/h | 0% prob. precip.</strong></div>
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#166534" stroke-width="2"><path d="M9.59 4.59A2 2 0 1 1 11 8H2m10.59 11.41A2 2 0 1 0 14 16H2m15.73-8.27A2.5 2.5 0 1 1 19.5 12H2"/></svg>
+      <div><span class="kpi-label">Viento y Lluvias</span><strong>SO 17–38 km/h | 0% prob. lluvia</strong></div>
     </div>
     <div class="kpi-item">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#166534" stroke-width="2"><path d="M2 6c.6.5 1.2 1 2.5 1C7 7 7 5 9.5 5c2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/><path d="M2 12c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/><path d="M2 18c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/></svg>
-      <div><span class="kpi-label">Marea Costa Quilmes</span><strong>Bajamar 16:45 (0,4m) | Pleamar 23:16 (1,2m)</strong></div>
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#166534" stroke-width="2"><path d="M2 6c.6.5 1.2 1 2.5 1C7 7 7 5 9.5 5c2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/><path d="M2 12c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/><path d="M2 18c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/></svg>
+      <div><span class="kpi-label">Marea Costa Quilmes</span><strong>Bajamar 16:16 (0,4m) | Pleamar 23:16 (1,2m)</strong></div>
     </div>
   </div>
 </div>
@@ -430,8 +454,9 @@
       <a href="#sec-8">8. Tapas del Día</a>
     </div>
     <div class="search-box">
-      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#64748b" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#64748b" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
       <input type="text" id="liveSearch" placeholder="Filtrar titulares, medios o distritos...">
+      <span class="search-count" id="searchCount">0</span>
     </div>
   </div>
 </nav>
@@ -441,53 +466,53 @@
   <!-- SECCIÓN 1 -->
   <section class="block" id="sec-1">
     <div class="section-header">
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#166534" stroke-width="2.2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#166534" stroke-width="2.2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
       <h2>1. Lo Más Importante del Día (5 Puntos Clave)</h2>
     </div>
     <div class="cards-grid">
       <article class="news-card searchable">
         <div>
-          <span class="card-tag">Quilmes • Diario El Sol • 15/12 09:00 hs</span>
-          <h3 class="card-title">EL CONCEJO DELIBERANTE DE QUILMES APROBÓ EL CÓDIGO FISCAL Y EL PRESUPUESTO 2027</h3>
-          <p class="card-summary">El cálculo municipal de recursos y gastos asciende a $596.315 millones con un descuento del 25% por pago anual anticipado de tasas.</p>
+          <span class="card-tag">Quilmes • La Noticia de Quilmes • 15/12 05:04 hs</span>
+          <h3 class="card-title">EL CONCEJO DELIBERANTE DE QUILMES APROBÓ EL PRESUPUESTO MUNICIPAL 2027</h3>
+          <p class="card-summary">El cuerpo legislativo sancionó el cálculo de recursos y gastos junto con el esquema fiscal y tributario para el próximo ejercicio.</p>
         </div>
-        <a class="btn-nota" href="https://elsolnoticias.com.ar/el-concejo-deliberante-de-quilmes-aprobo-el-codigo-fiscal-y-tributario-y-el-presupuesto-municipal-de-2027/" target="_blank" rel="noopener">Ver nota</a>
+        <a class="btn-nota" href="https://lanoticiadequilmes.com.ar/nota.php?id_noticia=13970" target="_blank" rel="noopener">Ver nota</a>
+      </article>
+
+      <article class="news-card tema-blue searchable">
+        <div>
+          <span class="card-tag blue">Provincia • La Noticia Web • 15/12 14:10 hs</span>
+          <h3 class="card-title">DIPUTADOS Y SENADORES BONAERENSES SESIONARÁN EL MISMO DÍA PARA DEBATIR EL PRESUPUESTO 2027</h3>
+          <p class="card-summary">Ambas cámaras de la Legislatura provincial coordinaron sesión simultánea para tratar los proyectos financieros enviados por Axel Kicillof.</p>
+        </div>
+        <a class="btn-nota" href="https://www.lanoticiaweb.com.ar/presupuesto-2027-diputados-y-senadores-bonaerenses-sesionaran-el-mismo-dia-para-debatir-los-proyectos-de-kicillof/" target="_blank" rel="noopener">Ver nota</a>
       </article>
 
       <article class="news-card searchable">
         <div>
-          <span class="card-tag blue">Provincia • Página/12 • 14/12 15:25 hs</span>
-          <h3 class="card-title">KICILLOF INAUGURÓ LA DOBLE CALZADA DE LA RUTA 11 ENTRE VILLA GESELL Y MAR CHIQUITA</h3>
-          <p class="card-summary">Con una inversión bonaerense de $308.887 millones, el Gobernador habilitó 72 kilómetros clave para el tránsito turístico de verano.</p>
+          <span class="card-tag">Zona Sur • Zona Sur Diario • 15/12 10:15 hs</span>
+          <h3 class="card-title">ALMIRANTE BROWN PROHIBIÓ LOS CAÑOS DE ESCAPE RUIDOSOS Y REFUERZA CONTROLES VEHICULARES</h3>
+          <p class="card-summary">La nueva ordenanza habilita el secuestro preventivo de motos y vehículos con escapes modificados o dispositivos de emisión sonora.</p>
         </div>
-        <a class="btn-nota" href="https://www.pagina12.com.ar/2026/12/14/kicillof-inauguro-la-temporada-desde-la-ruta-11-y-dejo-un-mensaje-a-los-gobernadores-aliados-a-milei-no-nos-arrodillamos/" target="_blank" rel="noopener">Ver nota</a>
+        <a class="btn-nota" href="https://www.zonasurdiario.com.ar/2026/12/almirante-brown-prohibio-los-canos-de.html" target="_blank" rel="noopener">Ver nota</a>
       </article>
 
-      <article class="news-card searchable">
+      <article class="news-card tema-blue searchable">
         <div>
-          <span class="card-tag">Zona Sur • Diario El Sol • 15/12 14:15 hs</span>
-          <h3 class="card-title">BERAZATEGUI BATIÓ EL RÉCORD NACIONAL CON EL CHORIZO MÁS LARGO DEL PAÍS</h3>
-          <p class="card-summary">La celebración gastronómica local alcanzó una marca de 517 metros de longitud y convocó a miles de vecinos en el distrito.</p>
+          <span class="card-tag blue">Política • El Destape Web • 15/12 15:26 hs</span>
+          <h3 class="card-title">LUIS CAPUTO SE REUNIÓ CON SCOTT BESSENT EN ESTADOS UNIDOS DURANTE LA CUMBRE DEL G20</h3>
+          <p class="card-summary">El ministro de Economía mantuvo un encuentro bilateral con el secretario del Tesoro estadounidense y anticipó precisiones para esta tarde.</p>
         </div>
-        <a class="btn-nota" href="https://elsolnoticias.com.ar/berazategui-batio-el-record-del-chorizo-mas-largo-del-pais-midio-517-metros/" target="_blank" rel="noopener">Ver nota</a>
+        <a class="btn-nota" href="https://www.eldestapeweb.com/politica/milei-medidas-gobierno-vivo-hoy-martes-15-diciembre-2026-ultimas-noticias-anuncios-oficiales-decisiones-politicas-repercusiones-argentina-20261215062037" target="_blank" rel="noopener">Ver nota</a>
       </article>
 
-      <article class="news-card searchable">
+      <article class="news-card tema-amber searchable">
         <div>
-          <span class="card-tag blue">Política • La Nación • 15/12 15:10 hs</span>
-          <h3 class="card-title">JAVIER MILEI EXPONE EN DOS SESIONES DE LA CUMBRE DEL G20 Y PARTICIPA DEL CIERRE</h3>
-          <p class="card-summary">El Presidente disertó sobre crecimiento y desregulación ante líderes internacionales en Miami antes del cierre oficial del foro.</p>
+          <span class="card-tag amber">Economía • Noticias Argentinas • 15/12 12:34 hs</span>
+          <h3 class="card-title">EL DÓLAR BLUE SUPERÓ LOS $1.700 Y EL RIESGO PAÍS AVANZA A 975 PUNTOS</h3>
+          <p class="card-summary">El billete paralelo cotiza a $1.705 para la venta mientras el oficial en el Banco Nación permanece sin cambios en $1.655.</p>
         </div>
-        <a class="btn-nota" href="https://www.lanacion.com.ar/politica/javier-milei-y-sus-medidas-en-vivo-el-mandatario-dijo-en-el-g20-que-hay-que-correr-al-estado-del-nid15122026/" target="_blank" rel="noopener">Ver nota</a>
-      </article>
-
-      <article class="news-card searchable">
-        <div>
-          <span class="card-tag amber">Economía • InfoRegión • 15/12 11:20 hs</span>
-          <h3 class="card-title">EXPECTATIVA POR EL DATO DE INFLACIÓN DE NOVIEMBRE QUE SE UBICARÍA POR DEBAJO DEL 2%</h3>
-          <p class="card-summary">Consultoras privadas proyectan que el índice mensual retomó la desaceleración tras octubre, con impacto directo en jubilaciones y tarifas.</p>
-        </div>
-        <a class="btn-nota" href="https://www.inforegion.com.ar/2026/12/15/expectativa-por-el-dato-de-la-inflacion-impacta-en-servicios-y-jubilaciones/" target="_blank" rel="noopener">Ver nota</a>
+        <a class="btn-nota" href="https://noticiasargentinas.com/economia/---en-vivo---precio-del-dolar-hoy-martes-15-de-diciembre-de-2026_a6b210b583beb3474772500c1" target="_blank" rel="noopener">Ver nota</a>
       </article>
     </div>
   </section>
@@ -495,44 +520,53 @@
   <!-- SECCIÓN 2 -->
   <section class="block" id="sec-2">
     <div class="section-header">
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#166534" stroke-width="2.2"><path d="M3 21h18"/><path d="M5 21V7l8-4v18"/><path d="M19 21V11l-6-4"/></svg>
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#166534" stroke-width="2.2"><path d="M3 21h18"/><path d="M5 21V7l8-4v18"/><path d="M19 21V11l-6-4"/></svg>
       <h2>2. Quilmes (Gestión y Ambiente)</h2>
     </div>
     <div class="cards-grid">
       <article class="news-card searchable">
         <div>
-          <span class="card-tag">Gestión Comercial • Municipio de Quilmes • 15/12 11:30 hs</span>
-          <h3 class="card-title">SE VIENE UNA NUEVA EDICIÓN DE “LAS NOCHES DE QUILMES” EN CUATRO CENTROS COMERCIALES</h3>
-          <p class="card-summary">Se realizará el 19, 21, 22 y 23 de diciembre de 16 a 22 hs en Ezpeleta, Quilmes Centro, Bernal y Solano con descuentos y shows.</p>
+          <span class="card-tag">Comercio Local • InfoBAN • 15/12 13:10 hs</span>
+          <h3 class="card-title">SE VIENE UNA NUEVA EDICIÓN DE “LAS NOCHES DE QUILMES” PARA LAS COMPRAS NAVIDEÑAS</h3>
+          <p class="card-summary">Se desarrollará el 19, 21, 22 y 23 de diciembre de 16 a 22 hs en Ezpeleta, Quilmes Centro, Bernal y San Francisco Solano con beneficios.</p>
         </div>
-        <a class="btn-nota" href="https://quilmes.gov.ar/noticias/noticia.php?id_noti=6302" target="_blank" rel="noopener">Ver nota</a>
+        <a class="btn-nota" href="https://www.infoban.com.ar/15/12/2026/se-viene-una-nueva-edicion-de-las-noches-de-quilmes-para-las-compras-navidenas/" target="_blank" rel="noopener">Ver nota</a>
       </article>
 
       <article class="news-card searchable">
         <div>
-          <span class="card-tag">Producción Local • Municipio de Quilmes • 15/12 14:10 hs</span>
-          <h3 class="card-title">LA COMUNA ENTREGÓ EL CERTIFICADO DE HABILITACIÓN A LA FIRMA TEXTIL MAGHER</h3>
-          <p class="card-summary">Autoridades municipales acompañaron la regularización administrativa y productiva del establecimiento industrial radicado en el distrito.</p>
+          <span class="card-tag">Industria • Municipio de Quilmes • 15/12 14:15 hs</span>
+          <h3 class="card-title">EL MUNICIPIO ENTREGÓ EL CERTIFICADO DE HABILITACIÓN A LA EMPRESA TEXTIL MAGHER</h3>
+          <p class="card-summary">La comuna formalizó la habilitación municipal del establecimiento productivo local en el marco del acompañamiento a pymes quilmeñas.</p>
         </div>
         <a class="btn-nota" href="https://www.quilmes.gov.ar/noticias/noticia.php?id_noti=6303" target="_blank" rel="noopener">Ver nota</a>
       </article>
 
       <article class="news-card searchable">
         <div>
-          <span class="card-tag">Tránsito • Crónica FMQ • 15/12 11:45 hs</span>
-          <h3 class="card-title">ACCIDENTE VIAL EN INTENDENTE OLIVIERI Y GRAN CANARIA DEJÓ DOS ADULTOS MAYORES HERIDOS</h3>
-          <p class="card-summary">Una camioneta embistió a dos peatones durante la mañana de este martes; la mujer sufrió fractura de cadera y fue asistida por el SAME.</p>
+          <span class="card-tag">Seguridad Vial • Crónica FMQ • 15/12 11:45 hs</span>
+          <h3 class="card-title">ACCIDENTE EN QUILMES: UNA CAMIONETA EMBISTIÓ A DOS ADULTOS MAYORES EN OLIVIERI Y GRAN CANARIA</h3>
+          <p class="card-summary">El siniestro ocurrió durante la mañana de este martes; ambos peatones fueron asistidos y trasladados con lesiones de distinta consideración.</p>
         </div>
         <a class="btn-nota" href="https://www.cronica.com.ar/fmq/noticias-locales/2-accidente-en-quilmes-una-camioneta-embistio-a-dos-adultos-mayores/" target="_blank" rel="noopener">Ver nota</a>
       </article>
+
+      <article class="news-card searchable">
+        <div>
+          <span class="card-tag">Justicia y Emergencias • Crónica FMQ • 15/12 11:10 hs</span>
+          <h3 class="card-title">SUSTO EN LOS TRIBUNALES DE QUILMES POR UN PRINCIPIO DE INCENDIO EN EL SUBSUELO</h3>
+          <p class="card-summary">Dotaciones de bomberos intervinieron preventivamente en la sede judicial para controlar el foco ígneo sin que se registraran heridos.</p>
+        </div>
+        <a class="btn-nota" href="https://www.cronica.com.ar/fmq/noticias-locales/susto-en-tribunales-principio-de-incendio/" target="_blank" rel="noopener">Ver nota</a>
+      </article>
     </div>
-    <p class="sobria-note"><strong>Área Ambiente y GIRSU:</strong> No se registraron novedades institucionales ni publicaciones específicas sobre residuos, GIRSU o Ecoparque dentro de las últimas 24 horas.</p>
+    <p class="sobria-note"><strong>Área Ambiente y GIRSU:</strong> Sin novedades institucionales ni publicaciones específicas sobre recolección de residuos, GIRSU o Ecoparque dentro de las últimas 24 horas.</p>
   </section>
 
   <!-- SECCIÓN 3 -->
   <section class="block" id="sec-3">
     <div class="section-header">
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#166534" stroke-width="2.2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#166534" stroke-width="2.2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
       <h2>3. Redes y Pulso Social de Quilmes</h2>
     </div>
     <div class="media-pills">
@@ -571,20 +605,20 @@
     <div class="cards-grid">
       <article class="news-card searchable">
         <div>
-          <span class="card-tag">Rebote en 4 medios locales • Info Quilmes • 15/12 09:58 hs</span>
-          <h3 class="card-title">TRAGEDIA EN QUILMES OESTE: FALLECIÓ UN HOMBRE TRAS RECIBIR UNA DESCARGA EN UN POSTE DE LUZ</h3>
-          <p class="card-summary">El hecho ocurrió tras una caída desde diez metros de altura y su posterior traslado al Hospital Eduardo Oller de San Francisco Solano.</p>
+          <span class="card-tag">Rebote en 5 medios locales • Info Quilmes • 15/12 10:40 hs</span>
+          <h3 class="card-title">PREOCUPACIÓN VECINAL POR UN PUENTE CON PELIGRO DE DERRUMBE SOBRE EL ARROYO LAS PIEDRAS</h3>
+          <p class="card-summary">Vecinos de la zona oeste difundieron imágenes del deterioro estructural del cruce peatonal y vehicular sobre el curso hídrico.</p>
         </div>
-        <a class="btn-nota" href="https://www.infoquilmes.com.ar/noticias/57376-tragedia-en-quilmes-oeste-murio-tras-recibir-una-descarga-electrica-y-caer-de-un-poste-de-luz/" target="_blank" rel="noopener">Ver nota</a>
+        <a class="btn-nota" href="https://www.infoquilmes.com.ar/secciones/4319/sociedad" target="_blank" rel="noopener">Ver nota</a>
       </article>
 
       <article class="news-card searchable">
         <div>
-          <span class="card-tag">Rebote en 3 medios locales • Perspectiva Sur • 15/12 12:10 hs</span>
-          <h3 class="card-title">IMPULSO AL COMERCIO BARRIAL CON DESCUENTOS DE LA TARJETA SOMOS QUILMES</h3>
-          <p class="card-summary">Portales barriales y cámaras comerciales replicaron el cronograma de ferias gastronómicas y promociones navideñas en los centros urbanos.</p>
+          <span class="card-tag">Rebote en 4 medios locales • Perspectiva Sur • 15/12 11:15 hs</span>
+          <h3 class="card-title">CONFLICTO VECINAL EN QUILMES: RAYARON UN AUTO CON INSULTOS POR ESTACIONAR FRENTE A UNA COCHERA</h3>
+          <p class="card-summary">Las imágenes del vehículo marcado con frases en la carrocería se viralizaron en redes locales y motivaron una denuncia policial.</p>
         </div>
-        <a class="btn-nota" href="https://www.perspectivasur.com/1048366012-vuelven-las-noches-de-quilmes-con-descuentos-y-shows-en-vivo-en-cuatro-centros-comerciales" target="_blank" rel="noopener">Ver nota</a>
+        <a class="btn-nota" href="https://www.perspectivasur.com/" target="_blank" rel="noopener">Ver nota</a>
       </article>
     </div>
   </section>
@@ -592,28 +626,28 @@
   <!-- SECCIÓN 4 -->
   <section class="block" id="sec-4">
     <div class="section-header">
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#166534" stroke-width="2.2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#166534" stroke-width="2.2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
       <h2>4. Provincia de Buenos Aires y Zona Sur</h2>
     </div>
 
     <div class="subblock-title prov">4A. Provincia de Buenos Aires</div>
     <div class="cards-grid">
-      <article class="news-card searchable">
+      <article class="news-card tema-blue searchable">
         <div>
-          <span class="card-tag blue">Salud Bonaerense • Gobierno PBA • 14/12 19:30 hs</span>
-          <h3 class="card-title">KICILLOF RECORRIÓ EL NUEVO CENTRO DE ATENCIÓN PRIMARIA DE LA SALUD EN MAR DEL TUYÚ</h3>
-          <p class="card-summary">Junto al ministro Nicolás Kreplak, habilitó cuatro consultorios, shockroom, farmacia y una ambulancia de alta complejidad para la Costa.</p>
+          <span class="card-tag blue">Infraestructura Vial • Página/12 • 14/12 18:15 hs</span>
+          <h3 class="card-title">RUTA 11: KICILLOF INAUGURÓ LA DOBLE CALZADA ENTRE VILLA GESELL Y MAR CHIQUITA</h3>
+          <p class="card-summary">Con una inversión provincial de $308.887 millones, la obra completó 72 kilómetros estratégicos antes del inicio de la temporada de verano.</p>
         </div>
-        <a class="btn-nota" href="https://www.gba.gob.ar/comunicacion_publica/gacetillas/kicillof_recorri%C3%B3_el_nuevo_centro_de_atenci%C3%B3n_primaria_de_la_salud_0" target="_blank" rel="noopener">Ver nota</a>
+        <a class="btn-nota" href="https://www.pagina12.com.ar/2026/12/14/kicillof-inauguro-la-temporada-desde-la-ruta-11-y-dejo-un-mensaje-a-los-gobernadores-aliados-a-milei-no-nos-arrodillamos/" target="_blank" rel="noopener">Ver nota</a>
       </article>
 
-      <article class="news-card searchable">
+      <article class="news-card tema-blue searchable">
         <div>
-          <span class="card-tag blue">Política y Gestión • La Nación • 15/12 14:55 hs</span>
-          <h3 class="card-title">KICILLOF REFORZÓ LA SINTONÍA CON EL GREMIO CAMIONERO EN UN ACTO EN ESTEBAN ECHEVERRÍA</h3>
-          <p class="card-summary">El Gobernador participó de la celebración por el Día del Camionero, respaldó la organización sindical y llamó a defender el trabajo bonaerense.</p>
+          <span class="card-tag blue">Gestión y Trabajo • Infocielo • 15/12 13:01 hs</span>
+          <h3 class="card-title">AXEL KICILLOF ENCABEZÓ EL PLENARIO DEL DÍA DEL CAMIONERO EN ESTEBAN ECHEVERRÍA</h3>
+          <p class="card-summary">Acompañado por el ministro Walter Correa, el Gobernador respaldó la defensa de los derechos laborales en el conurbano bonaerense.</p>
         </div>
-        <a class="btn-nota" href="https://www.lanacion.com.ar/politica/kicillof-reforzo-la-sintonia-con-el-clan-moyano-en-un-acto-en-el-club-del-sindicato-nid15122026/" target="_blank" rel="noopener">Ver nota</a>
+        <a class="btn-nota" href="https://www.infocielo.com/politica-y-economia/axel-kicillof-se-mostro-con-los-moyano-y-sumo-otra-foto-con-un-intendente-critico-del-kirchnerismo" target="_blank" rel="noopener">Ver nota</a>
       </article>
     </div>
 
@@ -621,54 +655,54 @@
     <div class="cards-grid">
       <article class="news-card searchable">
         <div>
-          <span class="card-tag">Quilmes • Info Quilmes • 14/12 21:15 hs</span>
-          <h3 class="card-title">LA FAMILIA CERVECERA DESPIDIÓ EL AÑO EN EL ESTADIO CENTENARIO ANTE MILES DE HINCHAS</h3>
-          <p class="card-summary">Con gran convocatoria regional, el Quilmes Atlético Club cerró su calendario institucional de 2026 con actividades para socios y familias.</p>
+          <span class="card-tag">Quilmes • Perspectiva Sur • 15/12 08:30 hs</span>
+          <h3 class="card-title">EXTENDIERON POR 20 AÑOS LA CONCESIÓN DE METROGAS CON IMPACTO EN QUILMES Y EL CONURBANO</h3>
+          <p class="card-summary">El Gobierno nacional prorrogó el contrato de distribución de gas natural que abarca al distrito quilmeño y gran parte de la Región Metropolitana.</p>
         </div>
-        <a class="btn-nota" href="https://www.infoquilmes.com.ar/noticias/57371-la-familia-cervecera-despidio-el-ano-en-el-estadio-centenario-ante-miles-de-hinchas/" target="_blank" rel="noopener">Ver nota</a>
+        <a class="btn-nota" href="https://www.perspectivasur.com/1048365979-dolor-en-un-jardin-de-quilmes-por-la-muerte-de-un-alumno-en-un-accidente" target="_blank" rel="noopener">Ver nota</a>
       </article>
 
       <article class="news-card searchable">
         <div>
-          <span class="card-tag">Berazategui • Diario El Sol • 15/12 12:20 hs</span>
-          <h3 class="card-title">AVANZAN LOS OPERATIVOS INTEGRALES DE HIGIENE Y MANTENIMIENTO EN BARRIOS DE BERAZATEGUI</h3>
-          <p class="card-summary">Cuadrillas comunales desplegaron tareas de saneamiento urbano y despeje en arterias principales del distrito vecino.</p>
+          <span class="card-tag">Berazategui • Perspectiva Sur • 14/12 20:40 hs</span>
+          <h3 class="card-title">BERAZATEGUI LOGRÓ EL RÉCORD NACIONAL DEL CHORIZO MÁS LARGO CON 517 METROS DE EXTENSIÓN</h3>
+          <p class="card-summary">Más de 100 productores regionales participaron en el Centro de Actividades Roberto De Vicenzo con colecta solidaria navideña.</p>
         </div>
-        <a class="btn-nota" href="https://elsolnoticias.com.ar/category/ultimas-noticias/" target="_blank" rel="noopener">Ver nota</a>
+        <a class="btn-nota" href="https://www.perspectivasur.com/" target="_blank" rel="noopener">Ver nota</a>
       </article>
 
       <article class="news-card searchable">
         <div>
-          <span class="card-tag">Avellaneda • Zona Sur Diario • 15/12 10:15 hs</span>
-          <h3 class="card-title">ASALTARON UNA METALÚRGICA EN AVELLANEDA Y DETUVIERON A DOS SOSPECHOSOS TRAS SEGUIMIENTO</h3>
-          <p class="card-summary">El monitoreo de cámaras municipales permitió identificar el vehículo utilizado en el robo donde un trabajador resultó herido fuera de peligro.</p>
+          <span class="card-tag">Avellaneda • Zona Sur Diario • 14/12 19:20 hs</span>
+          <h3 class="card-title">JORGE FERRARESI PLANTEÓ LA NECESIDAD DE UNA REFORMA CONSTITUCIONAL EN LA PROVINCIA</h3>
+          <p class="card-summary">El intendente de Avellaneda expuso su propuesta institucional para actualizar autonomías municipales y representación bonaerense.</p>
         </div>
-        <a class="btn-nota" href="https://www.zonasurdiario.com.ar/2026/12/asaltaron-una-metalurgica-en-avellaneda.html" target="_blank" rel="noopener">Ver nota</a>
+        <a class="btn-nota" href="https://www.zonasurdiario.com.ar/2026/12/ferraresi-planteo-la-necesidad-de-una.html" target="_blank" rel="noopener">Ver nota</a>
       </article>
 
       <article class="news-card searchable">
         <div>
-          <span class="card-tag">Lanús • El Termómetro Web • 15/12 10:20 hs</span>
-          <h3 class="card-title">INVESTIGAN EL HALLAZGO SIN VIDA DE UNA JUBILADA DE 81 AÑOS EN MONTE CHINGOLO</h3>
-          <p class="card-summary">Personal del PAMI advirtió la situación en su domicilio de Lanús Este; la fiscalía de turno analiza el faltante de pertenencias.</p>
+          <span class="card-tag">Lanús • Perspectiva Sur • 15/12 11:47 hs</span>
+          <h3 class="card-title">HALLARON MUERTA A UNA JUBILADA DE 81 AÑOS EN SU VIVIENDA DE MONTE CHINGOLO</h3>
+          <p class="card-summary">Personal del PAMI advirtió el hecho en Lanús Este; la fiscalía investiga un homicidio en ocasión de robo tras detectar faltantes.</p>
         </div>
-        <a class="btn-nota" href="https://eltermometroweb.com/2026/12/hallaron-muerta-a-una-jubilada-en-lanus-faltaba-dinero-y-su-celular/" target="_blank" rel="noopener">Ver nota</a>
+        <a class="btn-nota" href="https://www.perspectivasur.com/1048366009-hallaron-muerta-a-una-jubilada-de-81-anos-en-su-casa-y-sospechan-que-habria-sido-victima-de-un-robo" target="_blank" rel="noopener">Ver nota</a>
       </article>
 
       <article class="news-card searchable">
         <div>
           <span class="card-tag">Lomas de Zamora • El Diario Sur • 15/12 12:34 hs</span>
-          <h3 class="card-title">LA NOCHE DE LOS COMERCIOS VUELVE A LOMAS CON PROPUESTAS NAVIDEÑAS EN CINCO LOCALIDADES</h3>
-          <p class="card-summary">Lomas, Banfield, San José, Villa Fiorito y Temperley participarán el martes 22 de diciembre con peatonalización y espectáculos.</p>
+          <h3 class="card-title">VUELVE LA NOCHE DE LOS COMERCIOS A LOMAS CON ACTIVIDADES EN CINCO LOCALIDADES</h3>
+          <p class="card-summary">Lomas, Banfield, San José, Villa Fiorito y Temperley sumarán paseos peatonales y promociones de cara a las fiestas de fin de año.</p>
         </div>
         <a class="btn-nota" href="https://www.eldiariosur.com/articulos/la-noche-de-los-comercios-vuelve-a-lomas-con-propuestas-navidenas-en-cinco-localidades" target="_blank" rel="noopener">Ver nota</a>
       </article>
 
       <article class="news-card searchable">
         <div>
-          <span class="card-tag">Florencio Varela • Perspectiva Sur • 15/12 10:30 hs</span>
-          <h3 class="card-title">DESARTICULARON FIESTAS CLANDESTINAS EN OPERATIVOS CONJUNTOS DE CONTROL EN VARELA</h3>
-          <p class="card-summary">Efectivos policiales, Guardia Comunal e Inspección General clausuraron eventos privados sin habilitación durante el despliegue preventivo.</p>
+          <span class="card-tag">Florencio Varela • Perspectiva Sur • 15/12 10:15 hs</span>
+          <h3 class="card-title">DESARTICULACIÓN DE FIESTAS CLANDESTINAS EN OPERATIVOS CONJUNTOS EN FLORENCIO VARELA</h3>
+          <p class="card-summary">La Policía, Guardia Comunal, Defensa Civil e Inspección General clausuraron eventos privados sin habilitación en distintos barrios.</p>
         </div>
         <a class="btn-nota" href="https://www.perspectivasur.com/" target="_blank" rel="noopener">Ver nota</a>
       </article>
@@ -676,10 +710,10 @@
       <article class="news-card searchable">
         <div>
           <span class="card-tag">Almirante Brown • El Termómetro Web • 15/12 10:05 hs</span>
-          <h3 class="card-title">ALMIRANTE BROWN INCORPORÓ NUEVA MAQUINARIA VIAL PARA EL MANTENIMIENTO DE CALLES</h3>
-          <p class="card-summary">El municipio sumó equipamiento pesado destinado a reforzar el bacheo, nivelación y conservación de la red vial en las localidades.</p>
+          <h3 class="card-title">ALMIRANTE BROWN SUMÓ NUEVA MAQUINARIA VIAL PARA EL MANTENIMIENTO DE CALLES</h3>
+          <p class="card-summary">El municipio incorporó unidades pesadas destinadas a tareas de bacheo, nivelación y mejora de arterias barriales.</p>
         </div>
-        <a class="btn-nota" href="https://eltermometroweb.com/" target="_blank" rel="noopener">Ver nota</a>
+        <a class="btn-nota" href="https://eltermometroweb.com/2026/12/gray-y-kicillof-juntos-en-echeverria/" target="_blank" rel="noopener">Ver nota</a>
       </article>
     </div>
   </section>
@@ -687,7 +721,7 @@
   <!-- SECCIÓN 5 -->
   <section class="block" id="sec-5">
     <div class="section-header">
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#166534" stroke-width="2.2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#166534" stroke-width="2.2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
       <h2>5. Política (Municipal, Provincial y Nacional)</h2>
     </div>
 
@@ -695,89 +729,89 @@
     <div class="cards-grid">
       <article class="news-card searchable">
         <div>
-          <span class="card-tag">Quilmes • El Termómetro Web • 15/12 10:15 hs</span>
-          <h3 class="card-title">EVA MIERI DEFINIÓ SU POSICIÓN POLÍTICA EN QUILMES: “VOY A ESTAR DONDE EL PROYECTO LO NECESITE”</h3>
-          <p class="card-summary">La dirigente quilmeña analizó la coyuntura del peronismo local y provincial de cara a la agenda legislativa y de gestión de 2027.</p>
+          <span class="card-tag">Quilmes / Provincia • Página/12 • 15/12 08:26 hs</span>
+          <h3 class="card-title">MAYRA PRESENTÓ LA GUÍA DE POSVENCIÓN EN SAN MIGUEL DEL MONTE Y ALERTÓ POR LA LUDOPATÍA</h3>
+          <p class="card-summary">La dirigente quilmeña presentó herramientas de acompañamiento comunitario junto a familias y cuestionó el retiro del Estado nacional.</p>
         </div>
-        <a class="btn-nota" href="https://eltermometroweb.com/2026/12/eva-mieri-voy-a-estar-donde-el-proyecto-lo-necesite/" target="_blank" rel="noopener">Ver nota</a>
+        <a class="btn-nota" href="https://www.pagina12.com.ar/2026/12/15/mayra-presento-la-guia-de-posvencion-en-san-miguel-del-monte-hoy-tenemos-un-gobierno-nacional-que-no-esta-cuidando-a-la-poblacion/" target="_blank" rel="noopener">Ver nota</a>
       </article>
 
       <article class="news-card searchable">
         <div>
-          <span class="card-tag">Quilmes • Diario El Sol • 15/12 14:35 hs</span>
-          <h3 class="card-title">MAYRA PRESENTÓ EN SAN MIGUEL DEL MONTE LA GUÍA DE POSVENCIÓN Y CUESTIONÓ EL AJUSTE NACIONAL</h3>
-          <p class="card-summary">La intendenta quilmeña encabezó una actividad provincial sobre prevención del suicidio y acompañó a familiares de víctimas.</p>
+          <span class="card-tag">Quilmes • El Termómetro Web • 15/12 09:40 hs</span>
+          <h3 class="card-title">EVA MIERI DEFINIÓ SU POSICIÓN POLÍTICA EN QUILMES: “VOY A ESTAR DONDE EL PROYECTO LO NECESITE”</h3>
+          <p class="card-summary">La referente quilmeña repasó la agenda legislativa y el ordenamiento del espacio oficialista en el distrito.</p>
         </div>
-        <a class="btn-nota" href="https://elsolnoticias.com.ar/category/ultimas-noticias/" target="_blank" rel="noopener">Ver nota</a>
+        <a class="btn-nota" href="https://eltermometroweb.com/2026/12/el-concejo-deliberante-aprobo-el-presupuesto-2027/" target="_blank" rel="noopener">Ver nota</a>
       </article>
     </div>
 
     <div class="subblock-title prov">5B. Política Provincial</div>
     <div class="cards-grid">
-      <article class="news-card searchable">
+      <article class="news-card tema-blue searchable">
         <div>
-          <span class="card-tag blue">Política Bonaerense • El Termómetro Web • 15/12 15:05 hs</span>
-          <h3 class="card-title">FERNANDO GRAY Y AXEL KICILLOF COMPARTIERON EL PLENARIO DE CAMIONEROS EN ECHEVERRÍA</h3>
-          <p class="card-summary">El intendente de Esteban Echeverría y el Gobernador coincidieron en la convocatoria gremial del sur del conurbano bonaerense.</p>
+          <span class="card-tag blue">Tercera Sección • Página/12 • 15/12 08:48 hs</span>
+          <h3 class="card-title">FERNANDO GRAY PARTICIPÓ DE UN PLENARIO DEL SINDICATO DE CAMIONEROS JUNTO A KICILLOF</h3>
+          <p class="card-summary">El jefe comunal de Esteban Echeverría y el Gobernador compartieron escenario en un encuentro gremial con eje en la defensa del empleo.</p>
         </div>
-        <a class="btn-nota" href="https://eltermometroweb.com/2026/12/gray-y-kicillof-juntos-en-echeverria/" target="_blank" rel="noopener">Ver nota</a>
+        <a class="btn-nota" href="https://www.pagina12.com.ar/2026/12/15/fernando-gray-participo-de-un-plenario-del-sindicato-de-camioneros-junto-a-kicillof-y-los-moyano/" target="_blank" rel="noopener">Ver nota</a>
       </article>
 
-      <article class="news-card searchable">
+      <article class="news-card tema-blue searchable">
         <div>
-          <span class="card-tag blue">Paritarias PBA • Perspectiva Sur • 15/12 10:15 hs</span>
-          <h3 class="card-title">TRAS LOS RECLAMOS SINDICALES, LA PROVINCIA VUELVE A DISCUTIR SUELDOS CON ESTATALES Y MAESTROS</h3>
-          <p class="card-summary">El Ejecutivo bonaerense retomará la mesa paritaria con los gremios docentes y de la administración pública para el cierre salarial del año.</p>
+          <span class="card-tag blue">Legislatura PBA • Perspectiva Sur • 15/12 10:15 hs</span>
+          <h3 class="card-title">LA PROVINCIA RETOMA LA NEGOCIACIÓN PARITARIA CON DOCENTES Y ESTATALES BONAERENSES</h3>
+          <p class="card-summary">El Ejecutivo provincial convocó a los gremios públicos para definir la actualización salarial del cierre de 2026.</p>
         </div>
         <a class="btn-nota" href="https://www.perspectivasur.com/" target="_blank" rel="noopener">Ver nota</a>
       </article>
     </div>
 
-    <div class="subblock-title">5C. Política Nacional (Por Portal de Referencia)</div>
+    <div class="subblock-title prov">5C. Política Nacional (Por Portal de Referencia)</div>
     <div class="cards-grid">
-      <article class="news-card searchable">
+      <article class="news-card tema-blue searchable">
         <div>
-          <span class="card-tag blue">El Destape Web • 15/12 12:40 hs</span>
-          <h3 class="card-title">LULA APADRINA LA UNIDAD DEL PERONISMO EN UNA ASUNCIÓN A LA QUE MILEI NO FUE INVITADO</h3>
-          <p class="card-summary">El mandatario brasileño cursó invitaciones a referentes del peronismo argentino para su ceremonia de asunción sin incluir a la Casa Rosada.</p>
+          <span class="card-tag blue">El Destape Web • 15/12 15:30 hs</span>
+          <h3 class="card-title">SENADO: LLA, ALIADOS Y EL CIN SE REÚNEN EN LA PREVIA AL DEBATE DEL PRESUPUESTO 2027</h3>
+          <p class="card-summary">El oficialismo busca blindar el acuerdo por el financiamiento universitario antes de la sesión prevista para este jueves en la Cámara Alta.</p>
         </div>
-        <a class="btn-nota" href="https://www.eldestapeweb.com/" target="_blank" rel="noopener">Ver nota</a>
+        <a class="btn-nota" href="https://www.eldestapeweb.com/politica/vuelve-adorni-contesto-vocero-ravier-regreso-exfuncionario-20261215125756" target="_blank" rel="noopener">Ver nota</a>
       </article>
 
-      <article class="news-card searchable">
+      <article class="news-card tema-blue searchable">
         <div>
-          <span class="card-tag blue">Página/12 • 15/12 11:10 hs</span>
-          <h3 class="card-title">BULLRICH LE PIDE A MILEI REVISAR LA POLÍTICA ECONÓMICA EN MEDIO DE NUEVAS TENSIONES</h3>
-          <p class="card-summary">El matutino porteño detalla los cortocircuitos internos en el oficialismo nacional por el rumbo cambiario y el impacto en la actividad.</p>
+          <span class="card-tag blue">Página/12 • 14/12 21:10 hs</span>
+          <h3 class="card-title">BULLRICH LE PIDE A MILEI REVISAR LA POLÍTICA ECONÓMICA EN MEDIO DE DEBATES INTERNOS</h3>
+          <p class="card-summary">El diario porteño detalla los planteos dentro del oficialismo sobre el esquema cambiario y el impacto sobre la actividad interna.</p>
         </div>
-        <a class="btn-nota" href="https://www.pagina12.com.ar/" target="_blank" rel="noopener">Ver nota</a>
+        <a class="btn-nota" href="https://www.pagina12.com.ar/2026/12/14/bullrich-le-pide-a-milei-revisar-la-politica-economica/" target="_blank" rel="noopener">Ver nota</a>
       </article>
 
-      <article class="news-card searchable">
+      <article class="news-card tema-blue searchable">
         <div>
           <span class="card-tag blue">Tiempo Argentino • 15/12 12:15 hs</span>
           <h3 class="card-title">EL GOBIERNO ANALIZA SANCIONAR A SU PROPIO DIPUTADO QUE INVOLUCRÓ A SANTIAGO CAPUTO EN EL PAMI</h3>
-          <p class="card-summary">El vocero presidencial confirmó que evalúan medidas disciplinarias tras las declaraciones del legislador oficialista.</p>
+          <p class="card-summary">Desde Casa Rosada confirmaron el rechazo a los dichos del legislador oficialista Jairo Guzmán y no descartaron medidas disciplinarias.</p>
         </div>
-        <a class="btn-nota" href="https://www.tiempoar.com.ar/ta_article/el-gobierno-analiza-sancionar-a-su-propio-diputado-que-involucro-a-santiago-caputo-con-la-muerte-del-funcionario-del-pami/" target="_blank" rel="noopener">Ver nota</a>
+        <a class="btn-nota" href="https://www.tiempoar.com.ar/" target="_blank" rel="noopener">Ver nota</a>
       </article>
 
-      <article class="news-card searchable">
+      <article class="news-card tema-blue searchable">
         <div>
-          <span class="card-tag blue">MinutoUno • 14/12 18:20 hs</span>
-          <h3 class="card-title">JAVIER MILEI APLICA LA LEY 27.399 Y LAS FIESTAS LLEGAN CON DOBLE FERIADO Y FIN DE SEMANA LARGO</h3>
-          <p class="card-summary">El calendario oficial define el esquema de descansos para Navidad y Año Nuevo en todo el territorio nacional.</p>
+          <span class="card-tag blue">MinutoUno • 15/12 13:45 hs</span>
+          <h3 class="card-title">EL GOBIERNO PRORROGA CONCESIONES HIDROELÉCTRICAS Y AVANZA CON PRIVATIZACIONES ESTRATÉGICAS</h3>
+          <p class="card-summary">El Ejecutivo nacional aceleró los plazos administrativos sobre activos energéticos y empresas públicas en el cierre del año.</p>
         </div>
-        <a class="btn-nota" href="https://www.minutouno.com/sociedad/javier-milei-aplica-la-ley-27399-y-las-fiestas-llegan-doble-feriado-y-fin-semana-largo-como-quedan-n6355725" target="_blank" rel="noopener">Ver nota</a>
+        <a class="btn-nota" href="https://www.minutouno.com/" target="_blank" rel="noopener">Ver nota</a>
       </article>
 
-      <article class="news-card searchable">
+      <article class="news-card tema-blue searchable">
         <div>
           <span class="card-tag blue">Clarín • 15/12 15:05 hs</span>
-          <h3 class="card-title">MILEI EN EL G20: EXPONE SOBRE ENERGÍA PARA IMPULSAR VACA MUERTA EN EL CIERRE DE MIAMI</h3>
-          <p class="card-summary">El Canciller Pablo Quirno firmó además un memorando de entendimiento relativo al Pacto de Prosperidad Tecnológica con Estados Unidos.</p>
+          <h3 class="card-title">MILEI EXPONE SOBRE ENERGÍA E INNOVACIÓN EN EL CIERRE DE LA CUMBRE DEL G20 EN MIAMI</h3>
+          <p class="card-summary">El Presidente participa de las sesiones finales del foro internacional mientras Cancillería suscribió un memorando tecnológico con EE.UU.</p>
         </div>
-        <a class="btn-nota" href="https://www.clarin.com/politica/javier-milei-g20-vivo-presidente-expone-energia-innovacion-cierre-cumbre-miami_0_LwbyI0PqND.html" target="_blank" rel="noopener">Ver nota</a>
+        <a class="btn-nota" href="https://www.clarin.com/" target="_blank" rel="noopener">Ver nota</a>
       </article>
     </div>
   </section>
@@ -785,35 +819,35 @@
   <!-- SECCIÓN 6 -->
   <section class="block" id="sec-6">
     <div class="section-header">
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#166534" stroke-width="2.2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#166534" stroke-width="2.2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
       <h2>6. Nación y Economía</h2>
     </div>
     <div class="cards-grid">
-      <article class="news-card searchable">
+      <article class="news-card tema-amber searchable">
         <div>
-          <span class="card-tag amber">Laboral • La Nación • 15/12 13:35 hs</span>
-          <h3 class="card-title">CUÁNDO SE PAGA EL AGUINALDO PARA EMPLEADAS DOMÉSTICAS EN DICIEMBRE DE 2026</h3>
-          <p class="card-summary">La normativa establece la fecha límite de cobro para la segunda cuota del Sueldo Anual Complementario y la forma de cálculo proporcional.</p>
+          <span class="card-tag amber">Finanzas Personales • iProfesional • 15/12 09:43 hs</span>
+          <h3 class="card-title">EL AÑO DEL DÓLAR PERDEDOR: POR QUÉ CAYÓ FRENTE A LA INFLACIÓN EN EL BALANCE DE 2026</h3>
+          <p class="card-summary">La estabilidad cambiaria y las tasas en pesos superaron el rendimiento del billete estadounidense para los ahorristas durante el año.</p>
         </div>
-        <a class="btn-nota" href="https://www.lanacion.com.ar/economia/cuando-se-paga-el-aguinaldo-para-empleadas-domesticas-en-diciembre-2026-nid15122026/" target="_blank" rel="noopener">Ver nota</a>
+        <a class="btn-nota" href="https://www.iprofesional.com/finanzas/472155-ahorrar-dolares-peso-gano-ganancia-inesperada-diciembre-2026" target="_blank" rel="noopener">Ver nota</a>
       </article>
 
-      <article class="news-card searchable">
+      <article class="news-card tema-amber searchable">
         <div>
-          <span class="card-tag amber">Mercados y Consumo • El Destape Web • 15/12 13:10 hs</span>
-          <h3 class="card-title">LOS BANCOS CIERRAN SUCURSALES Y REDUCEN PERSONAL MIENTRAS CRECE LA DISPUTA CON BILLETERAS</h3>
-          <p class="card-summary">Las entidades financieras atribuyen el ajuste a programas de digitalización ante el ingreso de nuevos competidores digitales; el dólar blue opera a $1.705.</p>
+          <span class="card-tag amber">Previsional • La Arena / ANSES • 15/12 09:15 hs</span>
+          <h3 class="card-title">ANSES PAGA HOY JUBILACIONES, PENSIONES Y AUH CON AGUINALDO Y BONO DE $70.000</h3>
+          <p class="card-summary">El organismo previsional acredita este martes la segunda cuota del Sueldo Anual Complementario junto con el refuerzo extraordinario.</p>
         </div>
-        <a class="btn-nota" href="https://www.eldestapeweb.com/economia" target="_blank" rel="noopener">Ver nota</a>
+        <a class="btn-nota" href="https://www.laarena.com.ar/la-region/anses-quienes-cobran-jubilaciones-pensiones-y-auh-este-martes-15-202612158350" target="_blank" rel="noopener">Ver nota</a>
       </article>
 
-      <article class="news-card searchable">
+      <article class="news-card tema-amber searchable">
         <div>
-          <span class="card-tag amber">Consumo Regional • El Diario Sur • 15/12 15:15 hs</span>
-          <h3 class="card-title">PREOCUPACIÓN EN LAS CARNICERÍAS DEL CONURBANO POR EL BAJO MOVIMIENTO DE PEDIDOS PARA LAS FIESTAS</h3>
-          <p class="card-summary">Comerciantes de Zona Sur advierten una caída en las reservas tradicionales de cortes navideños a diez días de Nochebuena.</p>
+          <span class="card-tag amber">Inversiones • El Destape Web • 15/12 15:35 hs</span>
+          <h3 class="card-title">ARGENTINA REDUJO SU RIESGO ECONÓMICO PERO CAYERON LAS RECOMENDACIONES DE INVERSIÓN</h3>
+          <p class="card-summary">Un relevamiento de la Universidad Internacional de Florida ubicó al país segundo en mejora de riesgo, aunque bajó el interés inversor.</p>
         </div>
-        <a class="btn-nota" href="https://www.eldiariosur.com/articulos/preocupacion-en-las-carnicerias-por-los-pedidos-para-fin-de-ano-hay-muy-poco-movimiento" target="_blank" rel="noopener">Ver nota</a>
+        <a class="btn-nota" href="https://www.eldestapeweb.com/espectaculos/maslaton-revelo-desconocido-desastre-hizo-milei-mintiendo-20261215122032" target="_blank" rel="noopener">Ver nota</a>
       </article>
     </div>
   </section>
@@ -821,25 +855,25 @@
   <!-- SECCIÓN 7 -->
   <section class="block" id="sec-7">
     <div class="section-header">
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#166534" stroke-width="2.2"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#166534" stroke-width="2.2"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>
       <h2>7. Clima en Quilmes (SMN / Meteored y Mareas)</h2>
     </div>
     <div class="clima-grid">
       <div class="clima-box">
         <strong>Estado Actual y Alertas</strong>
-        Cielo parcialmente cubierto con 26 °C, humedad del 64% y sin alertas meteorológicas vigentes del SMN para el partido de Quilmes.
+        Cielo parcialmente cubierto con 26 °C (máxima prevista de 28 °C y mínima de 16 °C). Sin alertas meteorológicas vigentes del SMN en Quilmes.
       </div>
       <div class="clima-box">
         <strong>Viento y Precipitaciones</strong>
-        Viento moderado del sector Suroeste a 25 km/h (ráfagas de hasta 36 km/h). Probabilidad de lluvia del 0% hacia la noche (descenso a 20 °C).
+        Viento del Suroeste entre 17 y 38 km/h. Probabilidad de lluvias del 0% durante el resto del martes, con descenso a 22 °C por la noche.
       </div>
       <div class="clima-box">
         <strong>Pronóstico Extendido</strong>
-        Miércoles 16: soleado a algo nublado, mínima 17 °C y máxima 28 °C. Jueves 17: ascenso térmico hasta 31 °C con aire húmedo e inestabilidad hacia el viernes.
+        Miércoles 16: soleado, mínima 16 °C y máxima 28 °C. Jueves 17: inestable con 70% de probabilidad de lluvias aisladas (2,9 mm). Viernes 18: 80% de prob. de precipitaciones leves.
       </div>
       <div class="clima-box">
-        <strong>Tabla de Mareas — Costa de Quilmes</strong>
-        Bajamar vespertina hoy a las 16:45 hs (0,4 m) y próxima pleamar nocturna a las 23:16 hs (1,2 m). Coeficiente medio (48).
+        <strong>Marea Costa de Quilmes (SHN)</strong>
+        Bajamar esta tarde a las 16:16 hs (0,4 m) y próxima pleamar nocturna a las 23:16 hs (1,2 m). Coeficiente medio (48).
       </div>
     </div>
   </section>
@@ -847,20 +881,24 @@
   <!-- SECCIÓN 8 -->
   <section class="block" id="sec-8">
     <div class="section-header">
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#166534" stroke-width="2.2"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/><path d="M18 14h-8"/><path d="M15 18h-5"/><path d="M10 6h8v4h-8V6Z"/></svg>
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#166534" stroke-width="2.2"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/><path d="M18 14h-8"/><path d="M15 18h-5"/><path d="M10 6h8v4h-8V6Z"/></svg>
       <h2>8. Tapas del Día</h2>
     </div>
     <div class="tapas-grid">
 
       <div class="tapa-card">
-        <svg viewBox="0 0 260 110" width="100%" height="110" xmlns="http://www.w3.org/2000/svg">
-          <rect width="260" height="110" fill="#fef2f2"/>
-          <rect width="260" height="28" fill="#b91c1c"/>
-          <text x="14" y="19" fill="#ffffff" font-family="Georgia, serif" font-weight="bold" font-size="13">DIARIO EL SOL</text>
-          <rect x="14" y="38" width="140" height="10" rx="2" fill="#991b1b"/>
-          <rect x="14" y="54" width="232" height="7" rx="2" fill="#cbd5e1"/>
-          <rect x="14" y="66" width="210" height="7" rx="2" fill="#cbd5e1"/>
-          <rect x="14" y="82" width="90" height="16" rx="3" fill="#fee2e2"/>
+        <svg viewBox="0 0 280 148" width="100%" height="148" xmlns="http://www.w3.org/2000/svg">
+          <rect width="280" height="148" fill="#ffffff"/>
+          <rect width="280" height="32" fill="#b91c1c"/>
+          <text x="12" y="21" fill="#ffffff" font-family="Georgia, serif" font-weight="bold" font-size="13">DIARIO EL SOL</text>
+          <text x="268" y="20" fill="#fecaca" font-family="Arial, sans-serif" font-size="9" text-anchor="end">15/12/2026</text>
+          <text x="12" y="49" fill="#991b1b" font-family="Arial, sans-serif" font-weight="bold" font-size="8.5">PORTADA LOCAL • QUILMES</text>
+          <text x="12" y="66" fill="#0f172a" font-family="Arial, sans-serif" font-weight="bold" font-size="11.5">EL CONCEJO APROBÓ EL</text>
+          <text x="12" y="81" fill="#0f172a" font-family="Arial, sans-serif" font-weight="bold" font-size="11.5">PRESUPUESTO 2027 Y EL</text>
+          <text x="12" y="96" fill="#0f172a" font-family="Arial, sans-serif" font-weight="bold" font-size="11.5">CÓDIGO TRIBUTARIO</text>
+          <line x1="12" y1="108" x2="268" y2="108" stroke="#e2e8f0" stroke-width="1"/>
+          <text x="12" y="122" fill="#475569" font-family="Arial, sans-serif" font-size="9.5">• Récord en Berazategui con el chorizo de 517 m</text>
+          <text x="12" y="136" fill="#475569" font-family="Arial, sans-serif" font-size="9.5">• Vuelven Las Noches de Quilmes en 4 centros</text>
         </svg>
         <div class="tapa-body">
           <span class="tapa-name">Diario El Sol</span>
@@ -869,14 +907,18 @@
       </div>
 
       <div class="tapa-card">
-        <svg viewBox="0 0 260 110" width="100%" height="110" xmlns="http://www.w3.org/2000/svg">
-          <rect width="260" height="110" fill="#eff6ff"/>
-          <rect width="260" height="28" fill="#1d4ed8"/>
-          <text x="14" y="19" fill="#ffffff" font-family="Arial, sans-serif" font-weight="bold" font-size="13">PERSPECTIVA SUR</text>
-          <rect x="14" y="38" width="155" height="10" rx="2" fill="#1e40af"/>
-          <rect x="14" y="54" width="232" height="7" rx="2" fill="#cbd5e1"/>
-          <rect x="14" y="66" width="195" height="7" rx="2" fill="#cbd5e1"/>
-          <rect x="14" y="82" width="90" height="16" rx="3" fill="#dbeafe"/>
+        <svg viewBox="0 0 280 148" width="100%" height="148" xmlns="http://www.w3.org/2000/svg">
+          <rect width="280" height="148" fill="#ffffff"/>
+          <rect width="280" height="32" fill="#1d4ed8"/>
+          <text x="12" y="21" fill="#ffffff" font-family="Arial, sans-serif" font-weight="bold" font-size="13">PERSPECTIVA SUR</text>
+          <text x="268" y="20" fill="#bfdbfe" font-family="Arial, sans-serif" font-size="9" text-anchor="end">15/12/2026</text>
+          <text x="12" y="49" fill="#1e40af" font-family="Arial, sans-serif" font-weight="bold" font-size="8.5">EDICIÓN IMPRESA • ZONA SUR</text>
+          <text x="12" y="66" fill="#0f172a" font-family="Arial, sans-serif" font-weight="bold" font-size="11.5">VUELVEN LAS NOCHES DE</text>
+          <text x="12" y="81" fill="#0f172a" font-family="Arial, sans-serif" font-weight="bold" font-size="11.5">QUILMES CON DESCUENTOS</text>
+          <text x="12" y="96" fill="#0f172a" font-family="Arial, sans-serif" font-weight="bold" font-size="11.5">EN CUATRO CENTROS</text>
+          <line x1="12" y1="108" x2="268" y2="108" stroke="#e2e8f0" stroke-width="1"/>
+          <text x="12" y="122" fill="#475569" font-family="Arial, sans-serif" font-size="9.5">• Extendieron por 20 años la concesión de Metrogas</text>
+          <text x="12" y="136" fill="#475569" font-family="Arial, sans-serif" font-size="9.5">• Desarticulan fiestas clandestinas en Varela</text>
         </svg>
         <div class="tapa-body">
           <span class="tapa-name">Perspectiva Sur</span>
@@ -885,14 +927,18 @@
       </div>
 
       <div class="tapa-card">
-        <svg viewBox="0 0 260 110" width="100%" height="110" xmlns="http://www.w3.org/2000/svg">
-          <rect width="260" height="110" fill="#ecfeff"/>
-          <rect width="260" height="28" fill="#0e7490"/>
-          <text x="14" y="19" fill="#ffffff" font-family="Arial, sans-serif" font-weight="bold" font-size="13">PÁGINA/12</text>
-          <rect x="14" y="38" width="130" height="10" rx="2" fill="#155e75"/>
-          <rect x="14" y="54" width="232" height="7" rx="2" fill="#cbd5e1"/>
-          <rect x="14" y="66" width="205" height="7" rx="2" fill="#cbd5e1"/>
-          <rect x="14" y="82" width="90" height="16" rx="3" fill="#cffafe"/>
+        <svg viewBox="0 0 280 148" width="100%" height="148" xmlns="http://www.w3.org/2000/svg">
+          <rect width="280" height="148" fill="#ffffff"/>
+          <rect width="280" height="32" fill="#0e7490"/>
+          <text x="12" y="21" fill="#ffffff" font-family="Arial, sans-serif" font-weight="bold" font-size="13">PÁGINA/12</text>
+          <text x="268" y="20" fill="#cffafe" font-family="Arial, sans-serif" font-size="9" text-anchor="end">15/12/2026</text>
+          <text x="12" y="49" fill="#155e75" font-family="Arial, sans-serif" font-weight="bold" font-size="8.5">TAPA DEL DÍA • NACIONAL</text>
+          <text x="12" y="66" fill="#0f172a" font-family="Arial, sans-serif" font-weight="bold" font-size="11.5">LULA ABRAZA A CRISTINA Y</text>
+          <text x="12" y="81" fill="#0f172a" font-family="Arial, sans-serif" font-weight="bold" font-size="11.5">LE CIERRA LA PUERTA A</text>
+          <text x="12" y="96" fill="#0f172a" font-family="Arial, sans-serif" font-weight="bold" font-size="11.5">MILEI EN SU ASUNCIÓN</text>
+          <line x1="12" y1="108" x2="268" y2="108" stroke="#e2e8f0" stroke-width="1"/>
+          <text x="12" y="122" fill="#475569" font-family="Arial, sans-serif" font-size="9.5">• Kicillof inauguró la doble calzada en Ruta 11</text>
+          <text x="12" y="136" fill="#475569" font-family="Arial, sans-serif" font-size="9.5">• Bullrich pide revisar la política económica</text>
         </svg>
         <div class="tapa-body">
           <span class="tapa-name">Página/12</span>
@@ -901,14 +947,18 @@
       </div>
 
       <div class="tapa-card">
-        <svg viewBox="0 0 260 110" width="100%" height="110" xmlns="http://www.w3.org/2000/svg">
-          <rect width="260" height="110" fill="#f0f9ff"/>
-          <rect width="260" height="28" fill="#0369a1"/>
-          <text x="14" y="19" fill="#ffffff" font-family="Arial, sans-serif" font-weight="bold" font-size="13">TIEMPO ARGENTINO</text>
-          <rect x="14" y="38" width="165" height="10" rx="2" fill="#075985"/>
-          <rect x="14" y="54" width="232" height="7" rx="2" fill="#cbd5e1"/>
-          <rect x="14" y="66" width="215" height="7" rx="2" fill="#cbd5e1"/>
-          <rect x="14" y="82" width="90" height="16" rx="3" fill="#e0f2fe"/>
+        <svg viewBox="0 0 280 148" width="100%" height="148" xmlns="http://www.w3.org/2000/svg">
+          <rect width="280" height="148" fill="#ffffff"/>
+          <rect width="280" height="32" fill="#0369a1"/>
+          <text x="12" y="21" fill="#ffffff" font-family="Arial, sans-serif" font-weight="bold" font-size="13">TIEMPO ARGENTINO</text>
+          <text x="268" y="20" fill="#bae6fd" font-family="Arial, sans-serif" font-size="9" text-anchor="end">15/12/2026</text>
+          <text x="12" y="49" fill="#075985" font-family="Arial, sans-serif" font-weight="bold" font-size="8.5">EDICIÓN N° 3887 • POLÍTICA</text>
+          <text x="12" y="66" fill="#0f172a" font-family="Arial, sans-serif" font-weight="bold" font-size="11.5">EL GOBIERNO ANALIZA</text>
+          <text x="12" y="81" fill="#0f172a" font-family="Arial, sans-serif" font-weight="bold" font-size="11.5">SANCIONAR AL DIPUTADO QUE</text>
+          <text x="12" y="96" fill="#0f172a" font-family="Arial, sans-serif" font-weight="bold" font-size="11.5">INVOLUCRÓ A CAPUTO EN PAMI</text>
+          <line x1="12" y1="108" x2="268" y2="108" stroke="#e2e8f0" stroke-width="1"/>
+          <text x="12" y="122" fill="#475569" font-family="Arial, sans-serif" font-size="9.5">• Tensión sindical por el alcance del paro de CGT</text>
+          <text x="12" y="136" fill="#475569" font-family="Arial, sans-serif" font-size="9.5">• Senado debate el Presupuesto Universitario</text>
         </svg>
         <div class="tapa-body">
           <span class="tapa-name">Tiempo Argentino</span>
@@ -917,14 +967,18 @@
       </div>
 
       <div class="tapa-card">
-        <svg viewBox="0 0 260 110" width="100%" height="110" xmlns="http://www.w3.org/2000/svg">
-          <rect width="260" height="110" fill="#fff1f2"/>
-          <rect width="260" height="28" fill="#e11d48"/>
-          <text x="14" y="19" fill="#ffffff" font-family="Arial, sans-serif" font-weight="bold" font-size="13">MINUTOUNO</text>
-          <rect x="14" y="38" width="135" height="10" rx="2" fill="#be123c"/>
-          <rect x="14" y="54" width="232" height="7" rx="2" fill="#cbd5e1"/>
-          <rect x="14" y="66" width="190" height="7" rx="2" fill="#cbd5e1"/>
-          <rect x="14" y="82" width="90" height="16" rx="3" fill="#ffe4e6"/>
+        <svg viewBox="0 0 280 148" width="100%" height="148" xmlns="http://www.w3.org/2000/svg">
+          <rect width="280" height="148" fill="#ffffff"/>
+          <rect width="280" height="32" fill="#e11d48"/>
+          <text x="12" y="21" fill="#ffffff" font-family="Arial, sans-serif" font-weight="bold" font-size="13">MINUTOUNO</text>
+          <text x="268" y="20" fill="#ffe4e6" font-family="Arial, sans-serif" font-size="9" text-anchor="end">15/12/2026</text>
+          <text x="12" y="49" fill="#be123c" font-family="Arial, sans-serif" font-weight="bold" font-size="8.5">PORTADA DIGITAL • ÚLTIMO MOMENTO</text>
+          <text x="12" y="66" fill="#0f172a" font-family="Arial, sans-serif" font-weight="bold" font-size="11.5">EL GOBIERNO ACELERA EL</text>
+          <text x="12" y="81" fill="#0f172a" font-family="Arial, sans-serif" font-weight="bold" font-size="11.5">REMATE DE ACTIVOS Y</text>
+          <text x="12" y="96" fill="#0f172a" font-family="Arial, sans-serif" font-weight="bold" font-size="11.5">AVANZA CON PRIVATIZACIONES</text>
+          <line x1="12" y1="108" x2="268" y2="108" stroke="#e2e8f0" stroke-width="1"/>
+          <text x="12" y="122" fill="#475569" font-family="Arial, sans-serif" font-size="9.5">• Cambios en el régimen de casas particulares</text>
+          <text x="12" y="136" fill="#475569" font-family="Arial, sans-serif" font-size="9.5">• Dólar blue opera por encima de los $1.700</text>
         </svg>
         <div class="tapa-body">
           <span class="tapa-name">MinutoUno</span>
@@ -933,14 +987,18 @@
       </div>
 
       <div class="tapa-card">
-        <svg viewBox="0 0 260 110" width="100%" height="110" xmlns="http://www.w3.org/2000/svg">
-          <rect width="260" height="110" fill="#f5f3ff"/>
-          <rect width="260" height="28" fill="#6d28d9"/>
-          <text x="14" y="19" fill="#ffffff" font-family="Arial, sans-serif" font-weight="bold" font-size="13">EL DESTAPE WEB</text>
-          <rect x="14" y="38" width="150" height="10" rx="2" fill="#5b21b6"/>
-          <rect x="14" y="54" width="232" height="7" rx="2" fill="#cbd5e1"/>
-          <rect x="14" y="66" width="208" height="7" rx="2" fill="#cbd5e1"/>
-          <rect x="14" y="82" width="90" height="16" rx="3" fill="#ede9fe"/>
+        <svg viewBox="0 0 280 148" width="100%" height="148" xmlns="http://www.w3.org/2000/svg">
+          <rect width="280" height="148" fill="#ffffff"/>
+          <rect width="280" height="32" fill="#6d28d9"/>
+          <text x="12" y="21" fill="#ffffff" font-family="Arial, sans-serif" font-weight="bold" font-size="13">EL DESTAPE WEB</text>
+          <text x="268" y="20" fill="#ede9fe" font-family="Arial, sans-serif" font-size="9" text-anchor="end">15/12/2026</text>
+          <text x="12" y="49" fill="#5b21b6" font-family="Arial, sans-serif" font-weight="bold" font-size="8.5">TAPA EN VIVO • ECONOMÍA Y POLÍTICA</text>
+          <text x="12" y="66" fill="#0f172a" font-family="Arial, sans-serif" font-weight="bold" font-size="11.5">CAPUTO SE REUNIÓ CON</text>
+          <text x="12" y="81" fill="#0f172a" font-family="Arial, sans-serif" font-weight="bold" font-size="11.5">SCOTT BESSENT EN EE.UU. Y</text>
+          <text x="12" y="96" fill="#0f172a" font-family="Arial, sans-serif" font-weight="bold" font-size="11.5">DARÁ PRECISIONES HOY</text>
+          <line x1="12" y1="108" x2="268" y2="108" stroke="#e2e8f0" stroke-width="1"/>
+          <text x="12" y="122" fill="#475569" font-family="Arial, sans-serif" font-size="9.5">• Gremios reclaman huelga de 24 horas a la CGT</text>
+          <text x="12" y="136" fill="#475569" font-family="Arial, sans-serif" font-size="9.5">• Designan nuevo embajador argentino en Chile</text>
         </svg>
         <div class="tapa-body">
           <span class="tapa-name">El Destape Web</span>
@@ -949,30 +1007,38 @@
       </div>
 
       <div class="tapa-card">
-        <svg viewBox="0 0 260 110" width="100%" height="110" xmlns="http://www.w3.org/2000/svg">
-          <rect width="260" height="110" fill="#fef2f2"/>
-          <rect width="260" height="28" fill="#dc2626"/>
-          <text x="14" y="19" fill="#ffffff" font-family="Georgia, serif" font-weight="bold" font-size="14">CLARÍN</text>
-          <rect x="14" y="38" width="120" height="10" rx="2" fill="#b91c1c"/>
-          <rect x="14" y="54" width="232" height="7" rx="2" fill="#cbd5e1"/>
-          <rect x="14" y="66" width="212" height="7" rx="2" fill="#cbd5e1"/>
-          <rect x="14" y="82" width="90" height="16" rx="3" fill="#fee2e2"/>
+        <svg viewBox="0 0 280 148" width="100%" height="148" xmlns="http://www.w3.org/2000/svg">
+          <rect width="280" height="148" fill="#ffffff"/>
+          <rect width="280" height="32" fill="#dc2626"/>
+          <text x="12" y="21" fill="#ffffff" font-family="Georgia, serif" font-weight="bold" font-size="14">CLARÍN</text>
+          <text x="268" y="20" fill="#fee2e2" font-family="Arial, sans-serif" font-size="9" text-anchor="end">15/12/2026</text>
+          <text x="12" y="49" fill="#b91c1c" font-family="Arial, sans-serif" font-weight="bold" font-size="8.5">EDICIÓN IMPRESA • G20 MIAMI</text>
+          <text x="12" y="66" fill="#0f172a" font-family="Arial, sans-serif" font-weight="bold" font-size="11.5">MILEI EXPONE SOBRE ENERGÍA</text>
+          <text x="12" y="81" fill="#0f172a" font-family="Arial, sans-serif" font-weight="bold" font-size="11.5">E INNOVACIÓN EN EL CIERRE</text>
+          <text x="12" y="96" fill="#0f172a" font-family="Arial, sans-serif" font-weight="bold" font-size="11.5">DE LA CUMBRE DEL G20</text>
+          <line x1="12" y1="108" x2="268" y2="108" stroke="#e2e8f0" stroke-width="1"/>
+          <text x="12" y="122" fill="#475569" font-family="Arial, sans-serif" font-size="9.5">• Acuerdo tecnológico firmado con Estados Unidos</text>
+          <text x="12" y="136" fill="#475569" font-family="Arial, sans-serif" font-size="9.5">• Expectativa por el dato de inflación de noviembre</text>
         </svg>
         <div class="tapa-body">
           <span class="tapa-name">Clarín</span>
-          <a class="btn-nota" href="https://www.clarin.com/" target="_blank" rel="noopener">Ver tapa</a>
+          <a class="btn-nota" href="https://www.clarin.com/edicion-impresa" target="_blank" rel="noopener">Ver tapa</a>
         </div>
       </div>
 
       <div class="tapa-card">
-        <svg viewBox="0 0 260 110" width="100%" height="110" xmlns="http://www.w3.org/2000/svg">
-          <rect width="260" height="110" fill="#f8fafc"/>
-          <rect width="260" height="28" fill="#0f172a"/>
-          <text x="14" y="19" fill="#ffffff" font-family="Georgia, serif" font-weight="bold" font-size="13">LA NACIÓN</text>
-          <rect x="14" y="38" width="135" height="10" rx="2" fill="#1e293b"/>
-          <rect x="14" y="54" width="232" height="7" rx="2" fill="#cbd5e1"/>
-          <rect x="14" y="66" width="200" height="7" rx="2" fill="#cbd5e1"/>
-          <rect x="14" y="82" width="90" height="16" rx="3" fill="#e2e8f0"/>
+        <svg viewBox="0 0 280 148" width="100%" height="148" xmlns="http://www.w3.org/2000/svg">
+          <rect width="280" height="148" fill="#ffffff"/>
+          <rect width="280" height="32" fill="#0f172a"/>
+          <text x="12" y="21" fill="#ffffff" font-family="Georgia, serif" font-weight="bold" font-size="13">LA NACIÓN</text>
+          <text x="268" y="20" fill="#cbd5e1" font-family="Arial, sans-serif" font-size="9" text-anchor="end">15/12/2026</text>
+          <text x="12" y="49" fill="#334155" font-family="Arial, sans-serif" font-weight="bold" font-size="8.5">TAPA DEL DÍA • POLÍTICA Y ECONOMÍA</text>
+          <text x="12" y="66" fill="#0f172a" font-family="Arial, sans-serif" font-weight="bold" font-size="11.5">KICILLOF REFORZÓ SINTONÍA</text>
+          <text x="12" y="81" fill="#0f172a" font-family="Arial, sans-serif" font-weight="bold" font-size="11.5">CON EL GREMIO CAMIONERO EN</text>
+          <text x="12" y="96" fill="#0f172a" font-family="Arial, sans-serif" font-weight="bold" font-size="11.5">ESTEBAN ECHEVERRÍA</text>
+          <line x1="12" y1="108" x2="268" y2="108" stroke="#e2e8f0" stroke-width="1"/>
+          <text x="12" y="122" fill="#475569" font-family="Arial, sans-serif" font-size="9.5">• El riesgo país sube a 975 puntos en la rueda</text>
+          <text x="12" y="136" fill="#475569" font-family="Arial, sans-serif" font-size="9.5">• Fechas de pago del aguinaldo en diciembre</text>
         </svg>
         <div class="tapa-body">
           <span class="tapa-name">La Nación</span>
@@ -985,18 +1051,30 @@
 
 </main>
 
+<button class="back-top" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="Volver arriba">↑</button>
+
 <footer class="inst-footer">
   Secretaría de Ambiente y GIRSU — Municipio de Quilmes
 </footer>
 
 <script>
   const searchInput = document.getElementById('liveSearch');
+  const searchCount = document.getElementById('searchCount');
   searchInput.addEventListener('input', function () {
     const query = this.value.toLowerCase().trim();
-    document.querySelectorAll('.searchable').forEach(card => {
-      const text = card.textContent.toLowerCase();
-      card.classList.toggle('hidden-card', query !== '' && !text.includes(query));
+    const cards = document.querySelectorAll('.searchable');
+    let visible = 0;
+    cards.forEach(card => {
+      const match = query === '' || card.textContent.toLowerCase().includes(query);
+      card.classList.toggle('hidden-card', !match);
+      if (match) visible++;
     });
+    if (query === '') {
+      searchCount.style.display = 'none';
+    } else {
+      searchCount.style.display = 'inline-block';
+      searchCount.textContent = visible;
+    }
   });
 </script>
 </body>
