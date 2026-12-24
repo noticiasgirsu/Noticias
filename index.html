@@ -3,12 +3,15 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Informe Diario de Prensa (09:00 hs) | Secretaría de Ambiente y GIRSU — Municipio de Quilmes</title>
+<title>Informe Diario de Prensa (24/12/2026) | Secretaría de Ambiente y GIRSU — Municipio de Quilmes</title>
 <style>
   :root {
-    --forest: #166534;
-    --forest-dark: #14532d;
-    --forest-light: #dcfce7;
+    --violet-dark: #4c1d95;
+    --violet: #6d28d9;
+    --violet-mid: #7c3aed;
+    --violet-light: #ede9fe;
+    --violet-soft: #f5f3ff;
+    --violet-border: #ddd6fe;
     --slate-bg: #f8fafc;
     --card-bg: #ffffff;
     --text-main: #0f172a;
@@ -27,10 +30,10 @@
     line-height: 1.48;
   }
   header.inst-header {
-    background: linear-gradient(135deg, var(--forest-dark) 0%, var(--forest) 100%);
+    background: linear-gradient(135deg, var(--violet-dark) 0%, var(--violet) 100%);
     color: #ffffff;
     padding: 16px 20px 14px;
-    border-bottom: 4px solid #22c55e;
+    border-bottom: 4px solid #a78bfa;
   }
   .header-inner {
     max-width: 1180px;
@@ -43,14 +46,14 @@
   }
   .brand-box { display: flex; align-items: center; gap: 12px; }
   .brand-titles h1 { font-size: 1.22rem; font-weight: 800; letter-spacing: 0.4px; text-transform: uppercase; }
-  .brand-titles p { font-size: 0.84rem; color: #dcfce7; font-weight: 500; }
+  .brand-titles p { font-size: 0.84rem; color: #ede9fe; font-weight: 500; }
   .meta-badge {
-    background: rgba(255, 255, 255, 0.14);
-    border: 1px solid rgba(255, 255, 255, 0.25);
+    background: rgba(255, 255, 255, 0.16);
+    border: 1px solid rgba(255, 255, 255, 0.28);
     border-radius: 8px;
     padding: 6px 12px;
     font-size: 0.78rem;
-    color: #f0fdf4;
+    color: #f5f3ff;
   }
   .meta-badge strong { color: #ffffff; }
 
@@ -73,10 +76,10 @@
     display: flex;
     align-items: center;
     gap: 8px;
-    background: #f1f5f9;
+    background: var(--violet-soft);
     padding: 6px 9px;
     border-radius: 8px;
-    border-left: 3px solid var(--forest);
+    border-left: 3px solid var(--violet);
     font-size: 0.78rem;
   }
   .kpi-item span.kpi-label {
@@ -119,17 +122,17 @@
   .nav-links::-webkit-scrollbar { display: none; }
   .nav-links a {
     text-decoration: none;
-    color: var(--forest-dark);
+    color: var(--violet-dark);
     font-size: 0.75rem;
     font-weight: 700;
     padding: 4px 9px;
     border-radius: 6px;
-    background: #f0fdf4;
-    border: 1px solid #bbf7d0;
+    background: var(--violet-soft);
+    border: 1px solid var(--violet-border);
     flex-shrink: 0;
     transition: all 0.15s ease;
   }
-  .nav-links a:hover { background: var(--forest); color: #ffffff; }
+  .nav-links a:hover { background: var(--violet); color: #ffffff; }
 
   .search-box {
     position: relative;
@@ -146,8 +149,8 @@
     outline: none;
   }
   .search-box input:focus {
-    border-color: var(--forest);
-    box-shadow: 0 0 0 3px rgba(22, 101, 52, 0.12);
+    border-color: var(--violet);
+    box-shadow: 0 0 0 3px rgba(109, 40, 217, 0.14);
   }
   .search-box svg {
     position: absolute;
@@ -163,8 +166,8 @@
     transform: translateY(-50%);
     font-size: 0.69rem;
     font-weight: 700;
-    color: var(--forest);
-    background: var(--forest-light);
+    color: var(--violet-dark);
+    background: var(--violet-light);
     padding: 1px 6px;
     border-radius: 999px;
     display: none;
@@ -198,34 +201,34 @@
     gap: 8px;
     padding-bottom: 10px;
     margin-bottom: 14px;
-    border-bottom: 2px solid var(--forest-light);
+    border-bottom: 2px solid var(--violet-light);
   }
   .section-title-wrap { display: flex; align-items: center; gap: 8px; }
   .section-header h2 {
     font-size: 1.02rem;
     font-weight: 800;
-    color: var(--forest-dark);
+    color: var(--violet-dark);
     text-transform: uppercase;
     letter-spacing: 0.3px;
   }
   .monitor-badge {
     font-size: 0.72rem;
     font-weight: 800;
-    color: var(--forest-dark);
-    background: var(--forest-light);
-    border: 1px solid #86efac;
+    color: var(--violet-dark);
+    background: var(--violet-light);
+    border: 1px solid #c4b5fd;
     padding: 3px 9px;
     border-radius: 999px;
   }
   .subblock-title {
     font-size: 0.85rem;
     font-weight: 800;
-    color: var(--forest);
+    color: var(--violet-dark);
     text-transform: uppercase;
     margin: 16px 0 10px;
     padding: 5px 10px;
-    background: #f0fdf4;
-    border-left: 4px solid var(--forest);
+    background: var(--violet-soft);
+    border-left: 4px solid var(--violet);
     border-radius: 4px;
   }
   .subblock-title.prov { color: var(--accent-blue); background: #eff6ff; border-left-color: var(--accent-blue); }
@@ -238,7 +241,7 @@
   article.news-card {
     background: #ffffff;
     border: 1px solid var(--border-light);
-    border-top: 3px solid var(--forest);
+    border-top: 3px solid var(--violet);
     border-radius: 10px;
     padding: 13px 14px;
     display: flex;
@@ -251,14 +254,14 @@
   article.news-card.tema-amber { border-top-color: var(--accent-amber); }
   article.news-card:hover {
     transform: translateY(-2px);
-    box-shadow: 0 6px 16px rgba(15, 23, 42, 0.07);
+    box-shadow: 0 6px 16px rgba(76, 29, 149, 0.08);
   }
   .card-tag {
     display: inline-block;
     font-size: 0.7rem;
     font-weight: 700;
-    color: var(--forest-dark);
-    background: var(--forest-light);
+    color: var(--violet-dark);
+    background: var(--violet-light);
     padding: 3px 8px;
     border-radius: 999px;
     width: fit-content;
@@ -289,7 +292,7 @@
     width: fit-content;
     margin-top: 2px;
     padding: 5px 12px;
-    background: var(--forest);
+    background: var(--violet);
     color: #ffffff;
     text-decoration: none;
     font-size: 0.76rem;
@@ -297,11 +300,11 @@
     border-radius: 6px;
     transition: background 0.15s ease;
   }
-  .btn-nota:hover { background: var(--forest-dark); }
+  .btn-nota:hover { background: var(--violet-dark); }
 
   .sobria-note {
-    background: #f8fafc;
-    border: 1px dashed #cbd5e1;
+    background: var(--violet-soft);
+    border: 1px dashed var(--violet-border);
     border-radius: 8px;
     padding: 10px 13px;
     font-size: 0.84rem;
@@ -325,9 +328,9 @@
     border-radius: 5px;
   }
   .media-pill.extra {
-    background: #f0fdf4;
-    border-color: #bbf7d0;
-    color: var(--forest-dark);
+    background: var(--violet-soft);
+    border-color: var(--violet-border);
+    color: var(--violet-dark);
   }
 
   .clima-grid {
@@ -369,7 +372,7 @@
   }
   .tapa-card:hover {
     transform: translateY(-2px);
-    box-shadow: 0 8px 18px rgba(15, 23, 42, 0.09);
+    box-shadow: 0 8px 18px rgba(76, 29, 149, 0.09);
   }
   .tapa-body {
     padding: 10px 13px;
@@ -386,7 +389,7 @@
     position: fixed;
     right: 16px;
     bottom: 18px;
-    background: var(--forest);
+    background: var(--violet);
     color: #ffffff;
     border: none;
     border-radius: 999px;
@@ -395,17 +398,17 @@
     font-size: 1rem;
     font-weight: 800;
     cursor: pointer;
-    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.2);
+    box-shadow: 0 4px 12px rgba(76, 29, 149, 0.28);
     z-index: 60;
   }
   footer.inst-footer {
     background: #ffffff;
-    border-top: 2px solid var(--forest);
+    border-top: 2px solid var(--violet);
     padding: 15px 20px;
     text-align: center;
     font-size: 0.82rem;
     font-weight: 700;
-    color: var(--forest-dark);
+    color: var(--violet-dark);
   }
   .hidden-card { display: none !important; }
 </style>
@@ -417,9 +420,9 @@
     <div class="brand-box">
       <svg width="42" height="42" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Escudo Institucional">
         <rect width="44" height="44" rx="10" fill="#ffffff"/>
-        <path d="M22 6L35 11.5V21.5C35 29.8 29.4 36.6 22 39C14.6 36.6 9 29.8 9 21.5V11.5L22 6Z" fill="#166534"/>
-        <path d="M22 13C18.5 16.5 17 20.2 17 23.5C17 26.5 19.2 28.5 22 28.5C24.8 28.5 27 26.5 27 23.5C27 20.2 25.5 16.5 22 13Z" fill="#dcfce7"/>
-        <path d="M22 17V28.5" stroke="#166534" stroke-width="2" stroke-linecap="round"/>
+        <path d="M22 6L35 11.5V21.5C35 29.8 29.4 36.6 22 39C14.6 36.6 9 29.8 9 21.5V11.5L22 6Z" fill="#6d28d9"/>
+        <path d="M22 13C18.5 16.5 17 20.2 17 23.5C17 26.5 19.2 28.5 22 28.5C24.8 28.5 27 26.5 27 23.5C27 20.2 25.5 16.5 22 13Z" fill="#ede9fe"/>
+        <path d="M22 17V28.5" stroke="#6d28d9" stroke-width="2" stroke-linecap="round"/>
       </svg>
       <div class="brand-titles">
         <h1>Informe Diario de Prensa</h1>
@@ -435,19 +438,19 @@
 <div class="kpi-strip">
   <div class="kpi-inner">
     <div class="kpi-item">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#166534" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6d28d9" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
       <div><span class="kpi-label">Temperatura Quilmes</span><strong>22 °C (Máx. 28° / Mín. 20°)</strong></div>
     </div>
     <div class="kpi-item">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#166534" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6d28d9" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
       <div><span class="kpi-label">Alerta SMN</span><strong>Sin alertas vigentes</strong></div>
     </div>
     <div class="kpi-item">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#166534" stroke-width="2"><path d="M9.59 4.59A2 2 0 1 1 11 8H2m10.59 11.41A2 2 0 1 0 14 16H2m15.73-8.27A2.5 2.5 0 1 1 19.5 12H2"/></svg>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6d28d9" stroke-width="2"><path d="M9.59 4.59A2 2 0 1 1 11 8H2m10.59 11.41A2 2 0 1 0 14 16H2m15.73-8.27A2.5 2.5 0 1 1 19.5 12H2"/></svg>
       <div><span class="kpi-label">Viento y Lluvias</span><strong>E 12–18 km/h | 5% hoy</strong></div>
     </div>
     <div class="kpi-item">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#166534" stroke-width="2"><path d="M2 6c.6.5 1.2 1 2.5 1C7 7 7 5 9.5 5c2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/><path d="M2 12c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/><path d="M2 18c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/></svg>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6d28d9" stroke-width="2"><path d="M2 6c.6.5 1.2 1 2.5 1C7 7 7 5 9.5 5c2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/><path d="M2 12c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/><path d="M2 18c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/></svg>
       <div><span class="kpi-label">Marea Costa Quilmes</span><strong>Pleamar 16:05 hs (1,0 m)</strong></div>
     </div>
   </div>
@@ -478,7 +481,7 @@
   <section class="block" id="sec-1">
     <div class="section-header">
       <div class="section-title-wrap">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#166534" stroke-width="2.2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#6d28d9" stroke-width="2.2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
         <h2>1. Lo Más Importante del Día (5 Puntos Clave)</h2>
       </div>
     </div>
@@ -533,7 +536,7 @@
   <section class="block" id="sec-2">
     <div class="section-header">
       <div class="section-title-wrap">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#166534" stroke-width="2.2"><path d="M3 21h18"/><path d="M5 21V7l8-4v18"/><path d="M19 21V11l-6-4"/></svg>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#6d28d9" stroke-width="2.2"><path d="M3 21h18"/><path d="M5 21V7l8-4v18"/><path d="M19 21V11l-6-4"/></svg>
         <h2>2. Quilmes (Gestión y Ambiente)</h2>
       </div>
     </div>
@@ -562,7 +565,7 @@
   <section class="block" id="sec-3">
     <div class="section-header">
       <div class="section-title-wrap">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#166534" stroke-width="2.2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#6d28d9" stroke-width="2.2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
         <h2>3. Redes y Pulso Social de Quilmes</h2>
       </div>
       <span class="monitor-badge">28 medios locales monitoreados • 2 temas en simultáneo</span>
@@ -624,7 +627,7 @@
   <section class="block" id="sec-4">
     <div class="section-header">
       <div class="section-title-wrap">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#166534" stroke-width="2.2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#6d28d9" stroke-width="2.2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
         <h2>4. Provincia de Buenos Aires y Zona Sur</h2>
       </div>
     </div>
@@ -720,7 +723,7 @@
   <section class="block" id="sec-5">
     <div class="section-header">
       <div class="section-title-wrap">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#166534" stroke-width="2.2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#6d28d9" stroke-width="2.2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
         <h2>5. Política (Municipal, Provincial y Nacional)</h2>
       </div>
     </div>
@@ -801,7 +804,7 @@
   <section class="block" id="sec-6">
     <div class="section-header">
       <div class="section-title-wrap">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#166534" stroke-width="2.2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#6d28d9" stroke-width="2.2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
         <h2>6. Nación y Economía</h2>
       </div>
     </div>
@@ -829,7 +832,7 @@
   <section class="block" id="sec-7">
     <div class="section-header">
       <div class="section-title-wrap">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#166534" stroke-width="2.2"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#6d28d9" stroke-width="2.2"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>
         <h2>7. Clima en Quilmes (SMN / Meteored y Mareas)</h2>
       </div>
     </div>
@@ -856,7 +859,7 @@
   <section class="block" id="sec-8">
     <div class="section-header">
       <div class="section-title-wrap">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#166534" stroke-width="2.2"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/><path d="M18 14h-8"/><path d="M15 18h-5"/><path d="M10 6h8v4h-8V6Z"/></svg>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#6d28d9" stroke-width="2.2"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/><path d="M18 14h-8"/><path d="M15 18h-5"/><path d="M10 6h8v4h-8V6Z"/></svg>
         <h2>8. Tapas del Día</h2>
       </div>
     </div>
