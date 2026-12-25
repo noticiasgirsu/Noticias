@@ -12,6 +12,11 @@
     --violet-soft: #f6f2fa;
     --violet-border: #dfd3ea;
     --green-inst: #166534;
+    --green-soft: #eef7f1;
+    --blue-pba: #1d4ed8;
+    --blue-soft: #eff6ff;
+    --slate-eco: #334155;
+    --slate-soft: #f1f5f9;
     --bg-page: #f5f3f7;
     --card-bg: #ffffff;
     --text-main: #222026;
@@ -146,6 +151,18 @@
     align-items: center;
     gap: 9px;
   }
+  .kpi-icon {
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    background: #ffffff;
+    border: 1px solid var(--violet-border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    color: var(--violet);
+  }
   .kpi-item span { display: block; font-size: 0.64rem; text-transform: uppercase; color: var(--text-muted); font-weight: 700; }
   .kpi-item strong { color: var(--text-main); font-size: 0.8rem; display: block; }
   nav.sticky-nav {
@@ -256,15 +273,83 @@
     border-left: 4px solid var(--violet);
     border-radius: 4px;
   }
+  .bento-grid {
+    display: grid;
+    grid-template-columns: 1.15fr 1fr 1fr;
+    grid-template-rows: auto auto;
+    gap: 14px;
+  }
+  .bento-lead { grid-row: span 2; }
+  @media (max-width: 900px) {
+    .bento-grid { grid-template-columns: 1fr 1fr; }
+    .bento-lead { grid-column: span 2; grid-row: span 1; }
+  }
+  @media (max-width: 600px) {
+    .bento-grid { grid-template-columns: 1fr; }
+    .bento-lead { grid-column: span 1; }
+  }
+  .bento-card {
+    background: #ffffff;
+    border: 1px solid var(--violet-border);
+    border-radius: 14px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+  }
+  .bento-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(94, 59, 122, 0.12);
+    border-color: var(--violet);
+  }
+  .bento-banner {
+    width: 100%;
+    height: 112px;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 16px;
+    color: #ffffff;
+  }
+  .bento-lead .bento-banner { height: 195px; align-items: flex-end; padding: 18px; }
+  .bento-banner svg.bg-deco {
+    position: absolute;
+    right: -12px;
+    bottom: -12px;
+    opacity: 0.18;
+    width: 120px;
+    height: 120px;
+  }
+  .bento-lead .bento-banner svg.bg-deco { width: 190px; height: 190px; }
+  .banner-tag {
+    position: relative;
+    z-index: 2;
+    font-size: 0.68rem;
+    font-weight: 800;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+    background: rgba(255, 255, 255, 0.22);
+    border: 1px solid rgba(255, 255, 255, 0.38);
+    padding: 3px 9px;
+    border-radius: 999px;
+  }
+  .bento-content { padding: 13px 14px 14px; display: flex; flex-direction: column; gap: 6px; flex-grow: 1; }
+  .bento-lead .bento-content { padding: 16px 18px 18px; }
+  .bento-lead .card-title { font-size: 1.08rem; line-height: 1.25; }
   .cards-list { display: flex; flex-direction: column; gap: 12px; }
+  .cards-grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .cards-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  @media (max-width: 900px) { .cards-grid-3 { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 640px) { .cards-grid-2, .cards-grid-3 { grid-template-columns: 1fr; } }
   article.news-card {
     background: #ffffff;
     border: 1px solid var(--violet-border);
     border-radius: 14px;
-    padding: 14px;
+    overflow: hidden;
     display: flex;
     flex-direction: column;
-    gap: 6px;
     transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
   }
   article.news-card:hover {
@@ -272,15 +357,44 @@
     box-shadow: 0 6px 16px rgba(94, 59, 122, 0.10);
     border-color: var(--violet);
   }
-  .card-meta { font-size: 0.72rem; font-weight: 700; color: var(--violet); }
-  .card-title { font-size: 0.92rem; font-weight: 800; color: var(--text-main); text-transform: uppercase; line-height: 1.3; }
-  .card-summary { font-size: 0.83rem; color: var(--text-muted); }
+  .card-strip {
+    height: 40px;
+    padding: 0 13px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color: #ffffff;
+    font-size: 0.67rem;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+  }
+  .strip-violet { background: linear-gradient(90deg, #5e3b7a 0%, #8b5fb0 100%); }
+  .strip-blue { background: linear-gradient(90deg, #1e3a8a 0%, #2563eb 100%); }
+  .strip-green { background: linear-gradient(90deg, #065f46 0%, #10b981 100%); }
+  .strip-slate { background: linear-gradient(90deg, #1e293b 0%, #475569 100%); }
+  .card-body { padding: 12px 14px 14px; display: flex; flex-direction: column; gap: 6px; flex-grow: 1; }
+  .card-meta { font-size: 0.72rem; font-weight: 700; color: var(--violet); display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .cat-badge {
+    font-size: 0.64rem;
+    font-weight: 800;
+    padding: 2px 7px;
+    border-radius: 999px;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+  }
+  .cat-violet { background: var(--violet-soft); color: var(--violet-dark); border: 1px solid var(--violet-border); }
+  .cat-blue { background: var(--blue-soft); color: var(--blue-pba); border: 1px solid #bfdbfe; }
+  .cat-green { background: var(--green-soft); color: var(--green-inst); border: 1px solid #bbf7d0; }
+  .cat-slate { background: var(--slate-soft); color: var(--slate-eco); border: 1px solid #cbd5e1; }
+  .card-title { font-size: 0.9rem; font-weight: 800; color: var(--text-main); text-transform: uppercase; line-height: 1.3; }
+  .card-summary { font-size: 0.82rem; color: var(--text-muted); flex-grow: 1; }
   .btn-nota {
     display: inline-flex;
     align-items: center;
     width: fit-content;
     gap: 5px;
-    margin-top: 4px;
+    margin-top: 6px;
     padding: 7px 14px;
     background: var(--violet-soft);
     color: var(--violet-dark);
@@ -289,7 +403,7 @@
     font-size: 0.76rem;
     font-weight: 800;
     border-radius: 8px;
-    transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
   }
   .btn-nota:hover,
   .btn-nota:focus,
@@ -297,14 +411,15 @@
     background: var(--violet);
     color: #ffffff;
     border-color: var(--violet);
+    transform: translateY(-1px);
   }
   .sobria-note {
-    background: var(--violet-soft);
-    border: 1px dashed var(--violet-border);
+    background: var(--green-soft);
+    border: 1px dashed #86efac;
     border-radius: 10px;
     padding: 10px 13px;
     font-size: 0.83rem;
-    color: var(--text-muted);
+    color: var(--green-inst);
     margin-top: 12px;
   }
   .media-pills { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 12px; }
@@ -327,32 +442,103 @@
     font-size: 0.83rem;
   }
   .clima-box strong { display: block; font-size: 0.72rem; color: var(--violet-dark); text-transform: uppercase; margin-bottom: 3px; }
-  .tapas-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 14px; }
-  .tapa-card {
+  .tapas-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(238px, 1fr));
+    gap: 18px;
+  }
+  .paper-card {
+    position: relative;
+    background: linear-gradient(90deg, #e6e0d6 0%, #fdfcfa 10px, #fdfcfa 100%);
     border: 1px solid var(--violet-border);
     border-radius: 12px;
     overflow: hidden;
-    background: #ffffff;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    box-shadow: 0 2px 6px rgba(94, 59, 122, 0.05);
-    transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+    box-shadow: -3px 4px 12px rgba(34, 32, 38, 0.10);
+    transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
   }
-  .tapa-card:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 8px 18px rgba(94, 59, 122, 0.14);
+  .paper-card:hover {
+    transform: translateY(-5px);
+    box-shadow: -4px 14px 26px rgba(94, 59, 122, 0.20);
     border-color: var(--violet);
   }
-  .tapa-body {
-    padding: 10px 13px;
+  .paper-masthead {
+    padding: 10px 12px 9px;
+    color: #ffffff;
+    text-align: center;
+    border-bottom: 2px solid rgba(255,255,255,0.35);
+  }
+  .paper-brand { font-size: 1.04rem; font-weight: 900; letter-spacing: 0.6px; line-height: 1.1; }
+  .font-serif { font-family: Georgia, "Times New Roman", serif; }
+  .font-sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  .paper-date { font-size: 0.62rem; font-weight: 700; opacity: 0.92; margin-top: 2px; letter-spacing: 0.7px; text-transform: uppercase; }
+  .paper-front {
+    padding: 12px 13px 13px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    flex-grow: 1;
+  }
+  .paper-kicker {
+    font-size: 0.61rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    padding-bottom: 4px;
+    border-bottom: 1px solid #e2ddd5;
+  }
+  .paper-headline {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 0.95rem;
+    font-weight: 800;
+    color: #16141a;
+    line-height: 1.2;
+  }
+  .paper-art {
+    width: 100%;
+    height: 82px;
+    border-radius: 8px;
+    overflow: hidden;
+    position: relative;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    border-top: 1px solid var(--violet-border);
-    background: #ffffff;
+    padding: 10px 12px;
+    color: #ffffff;
+    border: 1px solid rgba(0,0,0,0.08);
   }
-  .tapa-name { font-size: 0.85rem; font-weight: 800; color: var(--text-main); }
+  .paper-art .art-label {
+    position: relative;
+    z-index: 2;
+    font-size: 0.63rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    background: rgba(0,0,0,0.24);
+    padding: 3px 8px;
+    border-radius: 6px;
+  }
+  .paper-cols {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    padding-top: 6px;
+    border-top: 1px solid #e2ddd5;
+    font-size: 0.68rem;
+    color: #524d59;
+    line-height: 1.3;
+  }
+  .paper-footer {
+    padding: 9px 13px 9px 16px;
+    background: #ffffff;
+    border-top: 1px solid var(--violet-border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .paper-footer span { font-size: 0.71rem; font-weight: 800; color: var(--text-muted); }
   footer.inst-footer {
     background: #ffffff;
     border-top: 2px solid var(--violet);
@@ -366,7 +552,7 @@
   @media print {
     nav.sticky-nav, .header-actions { display: none !important; }
     body { background: #ffffff; }
-    section.block, article.news-card, .tapa-card { break-inside: avoid; box-shadow: none; }
+    section.block, article.news-card, .bento-card, .paper-card { break-inside: avoid; box-shadow: none; }
   }
 </style>
 </head>
@@ -412,24 +598,36 @@
 
     <div class="kpi-grid">
       <div class="kpi-item">
+        <div class="kpi-icon">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0z"/></svg>
+        </div>
         <div>
           <span>Temperatura Quilmes</span>
           <strong>21 °C (Máx. 29° / Mín. 19°)</strong>
         </div>
       </div>
       <div class="kpi-item">
+        <div class="kpi-icon">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
         <div>
           <span>Alerta SMN</span>
           <strong>Sin alertas vigentes</strong>
         </div>
       </div>
       <div class="kpi-item">
+        <div class="kpi-icon">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9.59 4.59A2 2 0 1 1 11 8H2m10.59 11.41A2 2 0 1 0 14 16H2m15.73-8.27A2.5 2.5 0 1 1 19.5 12H2"/></svg>
+        </div>
         <div>
           <span>Viento y Lluvias</span>
           <strong>NE 8–14 km/h | 0% hoy</strong>
         </div>
       </div>
       <div class="kpi-item">
+        <div class="kpi-icon">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12c2-3 4-3 6 0s4 3 6 0 4-3 6 0 4 3 6 0"/><path d="M2 18c2-3 4-3 6 0s4 3 6 0 4-3 6 0 4 3 6 0"/></svg>
+        </div>
         <div>
           <span>Marea Costa Quilmes</span>
           <strong>Pleamar 11:15 hs (1,2 m)</strong>
@@ -460,54 +658,94 @@
 
   <section class="block" id="sec-1">
     <div class="section-header"><h2>1. Lo Más Importante del Día (5 Puntos Clave)</h2></div>
-    <div class="cards-list">
-      <article class="news-card searchable">
-        <div class="card-meta">Quilmes · Municipio de Quilmes · 25/12 08:15 hs</div>
-        <h3 class="card-title">QUILMES SOSTIENE EL OPERATIVO DE GUARDIAS DE NAVIDAD EN HOSPITALES, DEFENSA CIVIL Y SEGURIDAD URBANA</h3>
-        <p class="card-summary">Durante este viernes 25 se mantienen activas las guardias médicas, líneas de emergencia y patrullajes preventivos en todo el distrito.</p>
-        <a class="btn-nota" href="https://www.quilmes.gov.ar/noticias/noticia.php?id_noti=6362" target="_blank" rel="noopener">Ver nota ›</a>
+    <div class="bento-grid">
+      <article class="bento-card bento-lead searchable">
+        <div class="bento-banner" style="background: linear-gradient(135deg, #5e3b7a 0%, #8f62b0 100%);">
+          <span class="banner-tag">Quilmes · Servicios</span>
+          <svg class="bg-deco" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="1.5"><path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-4"/></svg>
+        </div>
+        <div class="bento-content">
+          <div class="card-meta"><span class="cat-badge cat-violet">Quilmes</span> Municipio de Quilmes · 25/12 08:15 hs</div>
+          <h3 class="card-title">QUILMES SOSTIENE EL OPERATIVO DE GUARDIAS DE NAVIDAD EN HOSPITALES, DEFENSA CIVIL Y SEGURIDAD URBANA</h3>
+          <p class="card-summary">Durante este viernes 25 se mantienen activas las guardias médicas, líneas de emergencia y patrullajes preventivos en todo el distrito.</p>
+          <a class="btn-nota" href="https://www.quilmes.gov.ar/noticias/noticia.php?id_noti=6362" target="_blank" rel="noopener">Ver nota ›</a>
+        </div>
       </article>
-      <article class="news-card searchable">
-        <div class="card-meta">Provincia · Página/12 · 25/12 08:05 hs</div>
-        <h3 class="card-title">OPERATIVO SOL A SOL REFUERZA CONTROLES VIALES Y ASISTENCIA SANITARIA EN LAS RUTAS HACIA LA COSTA ATLÁNTICA</h3>
-        <p class="card-summary">Puestos de prevención, postas de salud y grúas acompañan el tránsito de este viernes de Navidad hacia los destinos bonaerenses.</p>
-        <a class="btn-nota" href="https://www.pagina12.com.ar/2026/12/25/operativo-sol-a-sol-controles-viales-navidad/" target="_blank" rel="noopener">Ver nota ›</a>
+
+      <article class="bento-card searchable">
+        <div class="bento-banner" style="background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);">
+          <span class="banner-tag">Provincia · Vialidad</span>
+          <svg class="bg-deco" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="1.5"><path d="M4 19L9 5h6l5 14M12 5v4m0 4v6"/></svg>
+        </div>
+        <div class="bento-content">
+          <div class="card-meta"><span class="cat-badge cat-blue">PBA</span> Página/12 · 25/12 08:05 hs</div>
+          <h3 class="card-title">OPERATIVO SOL A SOL REFUERZA CONTROLES VIALES Y ASISTENCIA SANITARIA EN RUTAS</h3>
+          <p class="card-summary">Puestos de prevención, postas de salud y grúas acompañan el tránsito de Navidad.</p>
+          <a class="btn-nota" href="https://www.pagina12.com.ar/2026/12/25/operativo-sol-a-sol-controles-viales-navidad/" target="_blank" rel="noopener">Ver nota ›</a>
+        </div>
       </article>
-      <article class="news-card searchable">
-        <div class="card-meta">Zona Sur · Perspectiva Sur · 25/12 08:25 hs</div>
-        <h3 class="card-title">ASÍ FUNCIONAN LOS SERVICIOS PÚBLICOS, EL TREN ROCA Y LOS COLECTIVOS EN ZONA SUR DURANTE ESTE FERIADO DE NAVIDAD</h3>
-        <p class="card-summary">El transporte ferroviario y automotor opera con cronograma de domingos y feriados en Quilmes, Berazategui, Avellaneda y Lanús.</p>
-        <a class="btn-nota" href="https://www.perspectivasur.com/1048367302-servicios-tren-roca-colectivos-navidad-zona-sur" target="_blank" rel="noopener">Ver nota ›</a>
+
+      <article class="bento-card searchable">
+        <div class="bento-banner" style="background: linear-gradient(135deg, #065f46 0%, #10b981 100%);">
+          <span class="banner-tag">Zona Sur · Transporte</span>
+          <svg class="bg-deco" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="1.5"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 12h18"/></svg>
+        </div>
+        <div class="bento-content">
+          <div class="card-meta"><span class="cat-badge cat-green">Región</span> Perspectiva Sur · 25/12 08:25 hs</div>
+          <h3 class="card-title">TREN ROCA Y COLECTIVOS OPERAN CON HORARIO DE FERIADO EN ZONA SUR</h3>
+          <p class="card-summary">Cronograma de domingos y feriados en Quilmes, Berazategui, Avellaneda y Lanús.</p>
+          <a class="btn-nota" href="https://www.perspectivasur.com/1048367302-servicios-tren-roca-colectivos-navidad-zona-sur" target="_blank" rel="noopener">Ver nota ›</a>
+        </div>
       </article>
-      <article class="news-card searchable">
-        <div class="card-meta">Política · El Destape Web · 25/12 08:10 hs</div>
-        <h3 class="card-title">FERIADO NACIONAL DE NAVIDAD: CÓMO OPERAN LOS PASOS FRONTERIZOS, AEROPUERTOS Y GUARDIAS ESENCIALES</h3>
-        <p class="card-summary">Las dependencias nacionales mantienen únicamente personal de guardia en salud, seguridad, migraciones y servicios estratégicos.</p>
-        <a class="btn-nota" href="https://www.eldestapeweb.com/politica/feriado-navidad-servicios-esenciales-fronteras-20261225081012" target="_blank" rel="noopener">Ver nota ›</a>
+
+      <article class="bento-card searchable">
+        <div class="bento-banner" style="background: linear-gradient(135deg, #4c1d95 0%, #7c3aed 100%);">
+          <span class="banner-tag">Política · Nación</span>
+          <svg class="bg-deco" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="1.5"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5"/></svg>
+        </div>
+        <div class="bento-content">
+          <div class="card-meta"><span class="cat-badge cat-violet">Política</span> El Destape Web · 25/12 08:10 hs</div>
+          <h3 class="card-title">FERIADO NACIONAL: PASOS FRONTERIZOS Y GUARDIAS ESENCIALES ACTIVAS</h3>
+          <p class="card-summary">Salud, seguridad, migraciones y servicios estratégicos mantienen dotación de guardia.</p>
+          <a class="btn-nota" href="https://www.eldestapeweb.com/politica/feriado-navidad-servicios-esenciales-fronteras-20261225081012" target="_blank" rel="noopener">Ver nota ›</a>
+        </div>
       </article>
-      <article class="news-card searchable">
-        <div class="card-meta">Economía · Clarín · 25/12 08:20 hs</div>
-        <h3 class="card-title">FERIADO BANCARIO Y BURSÁTIL: NO HAY ATENCIÓN PRESENCIAL Y LAS OPERACIONES SIGUEN VÍA CANALES DIGITALES</h3>
-        <p class="card-summary">Bancos y mercados retomarán la actividad habitual el lunes; home banking, billeteras y cajeros continúan plenamente operativos.</p>
-        <a class="btn-nota" href="https://www.clarin.com/economia/feriado-navidad-bancos-canales-digitales_0_8xLmP4vNrT.html" target="_blank" rel="noopener">Ver nota ›</a>
+
+      <article class="bento-card searchable">
+        <div class="bento-banner" style="background: linear-gradient(135deg, #1e293b 0%, #475569 100%);">
+          <span class="banner-tag">Economía · Bancos</span>
+          <svg class="bg-deco" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="1.5"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+        </div>
+        <div class="bento-content">
+          <div class="card-meta"><span class="cat-badge cat-slate">Economía</span> Clarín · 25/12 08:20 hs</div>
+          <h3 class="card-title">FERIADO BANCARIO Y BURSÁTIL: CANALES DIGITALES OPERATIVOS</h3>
+          <p class="card-summary">Sin atención presencial hasta el lunes; activos home banking, billeteras y cajeros.</p>
+          <a class="btn-nota" href="https://www.clarin.com/economia/feriado-navidad-bancos-canales-digitales_0_8xLmP4vNrT.html" target="_blank" rel="noopener">Ver nota ›</a>
+        </div>
       </article>
     </div>
   </section>
 
   <section class="block" id="sec-2">
     <div class="section-header"><h2>2. Quilmes (Gestión y Ambiente)</h2></div>
-    <div class="cards-list">
+    <div class="cards-grid-2">
       <article class="news-card searchable">
-        <div class="card-meta">Salud · Info Quilmes · 25/12 08:00 hs</div>
-        <h3 class="card-title">LISTADO ACTUALIZADO DE FARMACIAS DE TURNO ACTIVAS DURANTE TODA LA JORNADA DE NAVIDAD EN QUILMES</h3>
-        <p class="card-summary">El cronograma abarca sucursales de guardia en Quilmes Centro, Oeste, Bernal, Ezpeleta, Don Bosco y San Francisco Solano.</p>
-        <a class="btn-nota" href="https://www.infoquilmes.com.ar/noticias/57642-farmacias-de-turno-navidad-25-diciembre-quilmes/" target="_blank" rel="noopener">Ver nota ›</a>
+        <div class="card-strip strip-violet"><span>Salud · Quilmes</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M2 12h20"/></svg></div>
+        <div class="card-body">
+          <div class="card-meta"><span class="cat-badge cat-violet">Salud</span> Info Quilmes · 25/12 08:00 hs</div>
+          <h3 class="card-title">LISTADO ACTUALIZADO DE FARMACIAS DE TURNO ACTIVAS DURANTE TODA LA JORNADA DE NAVIDAD EN QUILMES</h3>
+          <p class="card-summary">Cobertura en Quilmes Centro, Oeste, Bernal, Ezpeleta, Don Bosco y San Francisco Solano.</p>
+          <a class="btn-nota" href="https://www.infoquilmes.com.ar/noticias/57642-farmacias-de-turno-navidad-25-diciembre-quilmes/" target="_blank" rel="noopener">Ver nota ›</a>
+        </div>
       </article>
       <article class="news-card searchable">
-        <div class="card-meta">Cultura y Recreación · Diario El Sol · 25/12 08:30 hs</div>
-        <h3 class="card-title">ESPACIOS VERDES Y PARQUES MUNICIPALES ABIERTOS PARA FAMILIAS DURANTE EL FERIADO DE NAVIDAD</h3>
-        <p class="card-summary">El Parque de la Ciudad y la Ribera recibieron visitantes desde temprano en una mañana despejada y templada.</p>
-        <a class="btn-nota" href="https://elsolnoticias.com.ar/parques-espacios-verdes-quilmes-navidad-2026/" target="_blank" rel="noopener">Ver nota ›</a>
+        <div class="card-strip strip-violet"><span>Cultura · Quilmes</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></div>
+        <div class="card-body">
+          <div class="card-meta"><span class="cat-badge cat-violet">Recreación</span> Diario El Sol · 25/12 08:30 hs</div>
+          <h3 class="card-title">ESPACIOS VERDES Y PARQUES MUNICIPALES ABIERTOS PARA FAMILIAS DURANTE EL FERIADO DE NAVIDAD</h3>
+          <p class="card-summary">Parque de la Ciudad y Ribera abiertos desde temprano con jornada despejada.</p>
+          <a class="btn-nota" href="https://elsolnoticias.com.ar/parques-espacios-verdes-quilmes-navidad-2026/" target="_blank" rel="noopener">Ver nota ›</a>
+        </div>
       </article>
     </div>
     <div class="sobria-note"><strong>Área Ambiente y GIRSU:</strong> Sin novedades institucionales ni publicaciones específicas sobre residuos, GIRSU o Ecoparque dentro de las últimas 24 horas.</div>
@@ -530,18 +768,24 @@
       <span class="media-pill">Radio Quilmes FM 106.5</span><span class="media-pill">El Diario de Quilmes</span><span class="media-pill">El Megáfono de Quilmes</span>
       <span class="media-pill">La Noticia Sur</span><span class="media-pill">+ Portales barriales y redes sociales locales</span>
     </div>
-    <div class="cards-list">
+    <div class="cards-grid-2">
       <article class="news-card searchable">
-        <div class="card-meta">Rebote en 5 medios locales · La Noticia de Quilmes · 25/12 08:22 hs</div>
-        <h3 class="card-title">BAJA INCIDENCIA DE EMERGENCIAS DURANTE LA MADRUGADA DE NAVIDAD EN GUARDIAS DE QUILMES</h3>
-        <p class="card-summary">Los reportes de hospitales y cuarteles de bomberos locales reflejaron una noche tranquila y sin incidentes de gravedad.</p>
-        <a class="btn-nota" href="https://lanoticiadequilmes.com.ar/nota.php?id_noticia=14275" target="_blank" rel="noopener">Ver nota ›</a>
+        <div class="card-strip strip-violet"><span>Rebote · 5 medios</span><span>25/12 08:22 hs</span></div>
+        <div class="card-body">
+          <div class="card-meta"><span class="cat-badge cat-violet">5 medios locales</span> La Noticia de Quilmes</div>
+          <h3 class="card-title">BAJA INCIDENCIA DE EMERGENCIAS DURANTE LA MADRUGADA DE NAVIDAD EN GUARDIAS DE QUILMES</h3>
+          <p class="card-summary">Hospitales y bomberos locales reportaron una noche tranquila y sin incidentes graves.</p>
+          <a class="btn-nota" href="https://lanoticiadequilmes.com.ar/nota.php?id_noticia=14275" target="_blank" rel="noopener">Ver nota ›</a>
+        </div>
       </article>
       <article class="news-card searchable">
-        <div class="card-meta">Rebote en 3 medios locales · Hecho en Quilmes · 25/12 08:08 hs</div>
-        <h3 class="card-title">COMERCIOS Y ESTACIONES DE SERVICIO RETOMAN HORARIOS GRADUALES DESDE MEDIA MAÑANA</h3>
-        <p class="card-summary">Las estaciones reabrieron el despacho tras el cierre nocturno y los comercios barriales normalizan atención según cada rubro.</p>
-        <a class="btn-nota" href="https://hechoenquilmes.com/estaciones-de-servicio-horarios-navidad-quilmes/" target="_blank" rel="noopener">Ver nota ›</a>
+        <div class="card-strip strip-green"><span>Rebote · 3 medios</span><span>25/12 08:08 hs</span></div>
+        <div class="card-body">
+          <div class="card-meta"><span class="cat-badge cat-green">3 medios locales</span> Hecho en Quilmes</div>
+          <h3 class="card-title">COMERCIOS Y ESTACIONES DE SERVICIO RETOMAN HORARIOS GRADUALES DESDE MEDIA MAÑANA</h3>
+          <p class="card-summary">Reapertura gradual tras el cierre nocturno con atención según rubro.</p>
+          <a class="btn-nota" href="https://hechoenquilmes.com/estaciones-de-servicio-horarios-navidad-quilmes/" target="_blank" rel="noopener">Ver nota ›</a>
+        </div>
       </article>
     </div>
   </section>
@@ -549,63 +793,83 @@
   <section class="block" id="sec-4">
     <div class="section-header"><h2>4. Provincia de Buenos Aires y Zona Sur</h2></div>
     <div class="subblock-title">4A. Provincia de Buenos Aires</div>
-    <div class="cards-list">
+    <div class="cards-grid-2">
       <article class="news-card searchable">
-        <div class="card-meta">Salud PBA · Tiempo Argentino · 25/12 08:00 hs</div>
-        <h3 class="card-title">GUARDIAS PEDIÁTRICAS Y DE TRAUMA DE LA PROVINCIA TRABAJAN CON REFUERZOS EN ESTE 25 DE DICIEMBRE</h3>
-        <p class="card-summary">El Ministerio de Salud bonaerense mantiene operativos los equipos de respuesta rápida y la red de derivación de emergencias.</p>
-        <a class="btn-nota" href="https://www.tiempoar.com.ar/ta_article/salud-pba-guardias-navidad-25-diciembre/" target="_blank" rel="noopener">Ver nota ›</a>
+        <div class="card-strip strip-blue"><span>Salud PBA</span><span>25/12 08:00 hs</span></div>
+        <div class="card-body">
+          <div class="card-meta"><span class="cat-badge cat-blue">Salud PBA</span> Tiempo Argentino</div>
+          <h3 class="card-title">GUARDIAS PEDIÁTRICAS Y DE TRAUMA DE LA PROVINCIA TRABAJAN CON REFUERZOS EN ESTE 25 DE DICIEMBRE</h3>
+          <p class="card-summary">Equipos de respuesta rápida y red de derivación operativos en todo el territorio.</p>
+          <a class="btn-nota" href="https://www.tiempoar.com.ar/ta_article/salud-pba-guardias-navidad-25-diciembre/" target="_blank" rel="noopener">Ver nota ›</a>
+        </div>
       </article>
       <article class="news-card searchable">
-        <div class="card-meta">Turismo PBA · Infobae · 25/12 08:18 hs</div>
-        <h3 class="card-title">BUEN NIVEL DE OCUPACIÓN Y CLIMA SOLEADO EN EL INICIO DEL FIN DE SEMANA LARGO DE NAVIDAD EN LA COSTA</h3>
-        <p class="card-summary">Mar del Plata, Villa Gesell y el Partido de la Costa amanecieron con cielo despejado y temperaturas agradables.</p>
-        <a class="btn-nota" href="https://www.infobae.com/sociedad/2026/12/25/ocupacion-clima-soleado-costa-atlantica-navidad/" target="_blank" rel="noopener">Ver nota ›</a>
+        <div class="card-strip strip-blue"><span>Turismo PBA</span><span>25/12 08:18 hs</span></div>
+        <div class="card-body">
+          <div class="card-meta"><span class="cat-badge cat-blue">Turismo PBA</span> Infobae</div>
+          <h3 class="card-title">BUEN NIVEL DE OCUPACIÓN Y CLIMA SOLEADO EN EL INICIO DEL FIN DE SEMANA LARGO DE NAVIDAD EN LA COSTA</h3>
+          <p class="card-summary">Mar del Plata, Villa Gesell y Partido de la Costa con cielo despejado.</p>
+          <a class="btn-nota" href="https://www.infobae.com/sociedad/2026/12/25/ocupacion-clima-soleado-costa-atlantica-navidad/" target="_blank" rel="noopener">Ver nota ›</a>
+        </div>
       </article>
     </div>
     <div class="subblock-title">4B. Zona Sur (Municipio por Municipio)</div>
-    <div class="cards-list">
+    <div class="cards-grid-3">
       <article class="news-card searchable">
-        <div class="card-meta">Quilmes · FM Sur · 25/12 08:12 hs</div>
-        <h3 class="card-title">CLUBES Y PILETAS DE QUILMES PREPARAN SUS INSTALACIONES PARA RECIBIR SOCIOS DESDE MAÑANA SÁBADO</h3>
-        <p class="card-summary">Las instituciones deportivas ultiman revisiones médicas y controles de agua para el fin de semana veraniego.</p>
-        <a class="btn-nota" href="https://fmsur889.com.ar/clubes-piletas-quilmes-temporada-navidad/" target="_blank" rel="noopener">Ver nota ›</a>
+        <div class="card-strip strip-violet"><span>Quilmes</span><span>FM Sur</span></div>
+        <div class="card-body">
+          <h3 class="card-title">CLUBES Y PILETAS DE QUILMES PREPARAN SUS INSTALACIONES PARA RECIBIR SOCIOS DESDE MAÑANA</h3>
+          <p class="card-summary">Controles médicos y de agua para el fin de semana veraniego.</p>
+          <a class="btn-nota" href="https://fmsur889.com.ar/clubes-piletas-quilmes-temporada-navidad/" target="_blank" rel="noopener">Ver nota ›</a>
+        </div>
       </article>
       <article class="news-card searchable">
-        <div class="card-meta">Berazategui · Periódico El Progreso · 25/12 08:05 hs</div>
-        <h3 class="card-title">BERAZATEGUI INFORMA LOS TELÉFONOS DE GUARDIA DEL CENTRO DE ATENCIÓN AL VECINO PARA HOY</h3>
-        <p class="card-summary">Se mantienen activos los móviles de emergencias médicas y cuadrillas de asistencia inmediata en el distrito.</p>
-        <a class="btn-nota" href="https://periodicoelprogreso.com/berazategui-guardias-navidad-25-diciembre/" target="_blank" rel="noopener">Ver nota ›</a>
+        <div class="card-strip strip-blue"><span>Berazategui</span><span>El Progreso</span></div>
+        <div class="card-body">
+          <h3 class="card-title">BERAZATEGUI INFORMA LOS TELÉFONOS DE GUARDIA DEL CENTRO DE ATENCIÓN AL VECINO</h3>
+          <p class="card-summary">Móviles médicos y cuadrillas de asistencia inmediata activos.</p>
+          <a class="btn-nota" href="https://periodicoelprogreso.com/berazategui-guardias-navidad-25-diciembre/" target="_blank" rel="noopener">Ver nota ›</a>
+        </div>
       </article>
       <article class="news-card searchable">
-        <div class="card-meta">Avellaneda · El Termómetro Web · 25/12 08:20 hs</div>
-        <h3 class="card-title">TRÁNSITO DESPEJADO EN PUENTE PUEYRREDÓN Y AVENIDAS PRINCIPALES DE AVELLANEDA EN NAVIDAD</h3>
-        <p class="card-summary">Los accesos hacia CABA y zona sur operan con circulación fluida durante las primeras horas de la mañana.</p>
-        <a class="btn-nota" href="https://eltermometroweb.com/2026/12/avellaneda-transito-despejado-navidad-puente-pueyrredon/" target="_blank" rel="noopener">Ver nota ›</a>
+        <div class="card-strip strip-blue"><span>Avellaneda</span><span>El Termómetro</span></div>
+        <div class="card-body">
+          <h3 class="card-title">TRÁNSITO DESPEJADO EN PUENTE PUEYRREDÓN Y AVENIDAS PRINCIPALES DE AVELLANEDA</h3>
+          <p class="card-summary">Circulación fluida hacia CABA y zona sur durante la mañana.</p>
+          <a class="btn-nota" href="https://eltermometroweb.com/2026/12/avellaneda-transito-despejado-navidad-puente-pueyrredon/" target="_blank" rel="noopener">Ver nota ›</a>
+        </div>
       </article>
       <article class="news-card searchable">
-        <div class="card-meta">Lanús · Diario Conurbano · 25/12 07:55 hs</div>
-        <h3 class="card-title">GUARDIAS MUNICIPALES Y CENTROS DE SALUD DE LANÚS ATIENDEN CON NORMALIDAD DURANTE EL FERIADO</h3>
-        <p class="card-summary">Las líneas de Defensa Civil y Seguridad Ciudadana permanecen operativas las 24 horas en todo el partido.</p>
-        <a class="btn-nota" href="https://diarioconurbano.com.ar/sociedad/lanus-guardias-salud-feriado-navidad/" target="_blank" rel="noopener">Ver nota ›</a>
+        <div class="card-strip strip-blue"><span>Lanús</span><span>Diario Conurbano</span></div>
+        <div class="card-body">
+          <h3 class="card-title">GUARDIAS MUNICIPALES Y CENTROS DE SALUD DE LANÚS ATIENDEN CON NORMALIDAD</h3>
+          <p class="card-summary">Defensa Civil y Seguridad Ciudadana operativas las 24 horas.</p>
+          <a class="btn-nota" href="https://diarioconurbano.com.ar/sociedad/lanus-guardias-salud-feriado-navidad/" target="_blank" rel="noopener">Ver nota ›</a>
+        </div>
       </article>
       <article class="news-card searchable">
-        <div class="card-meta">Lomas de Zamora · El Diario Sur · 25/12 08:28 hs</div>
-        <h3 class="card-title">EL PARQUE DE LOMAS ABRE SUS PUERTAS CON HORARIO HABITUAL DE FERIADO PARA DISFRUTAR AL AIRE LIBRE</h3>
-        <p class="card-summary">Vecinos se acercan desde la mañana para actividades recreativas y caminatas con clima templado.</p>
-        <a class="btn-nota" href="https://www.eldiariosur.com/lomas-de-zamora/2026/12/25/parque-lomas-abierto-navidad-75210.html" target="_blank" rel="noopener">Ver nota ›</a>
+        <div class="card-strip strip-blue"><span>Lomas</span><span>El Diario Sur</span></div>
+        <div class="card-body">
+          <h3 class="card-title">EL PARQUE DE LOMAS ABRE SUS PUERTAS CON HORARIO HABITUAL DE FERIADO</h3>
+          <p class="card-summary">Actividades recreativas y caminatas con clima templado.</p>
+          <a class="btn-nota" href="https://www.eldiariosur.com/lomas-de-zamora/2026/12/25/parque-lomas-abierto-navidad-75210.html" target="_blank" rel="noopener">Ver nota ›</a>
+        </div>
       </article>
       <article class="news-card searchable">
-        <div class="card-meta">Florencio Varela · Infosur Diario · 25/12 08:14 hs</div>
-        <h3 class="card-title">VARELA SOSTIENE LA ATENCIÓN DE EMERGENCIAS Y DEFENSA CIVIL DURANTE TODO EL 25 DE DICIEMBRE</h3>
-        <p class="card-summary">El municipio recuerda las líneas gratuitas de contacto ante cualquier urgencia en la vía pública.</p>
-        <a class="btn-nota" href="https://infosurdiario.com.ar/varela-emergencias-defensa-civil-25-diciembre/" target="_blank" rel="noopener">Ver nota ›</a>
+        <div class="card-strip strip-blue"><span>F. Varela</span><span>Infosur Diario</span></div>
+        <div class="card-body">
+          <h3 class="card-title">VARELA SOSTIENE LA ATENCIÓN DE EMERGENCIAS Y DEFENSA CIVIL DURANTE TODO EL 25</h3>
+          <p class="card-summary">Líneas gratuitas vigentes ante urgencias en la vía pública.</p>
+          <a class="btn-nota" href="https://infosurdiario.com.ar/varela-emergencias-defensa-civil-25-diciembre/" target="_blank" rel="noopener">Ver nota ›</a>
+        </div>
       </article>
       <article class="news-card searchable">
-        <div class="card-meta">Almirante Brown · La Noticia Sur · 25/12 08:02 hs</div>
-        <h3 class="card-title">CRONOGRAMA DE SERVICIOS DE GUARDIA Y CEMENTERIO MUNICIPAL EN ALMIRANTE BROWN PARA HOY</h3>
-        <p class="card-summary">La comuna detalló los horarios reducidos de atención presencial y los teléfonos de emergencias vigentes.</p>
-        <a class="btn-nota" href="https://lanoticiasur.com.ar/almirante-brown-guardias-navidad-2026/" target="_blank" rel="noopener">Ver nota ›</a>
+        <div class="card-strip strip-blue"><span>Alte. Brown</span><span>La Noticia Sur</span></div>
+        <div class="card-body">
+          <h3 class="card-title">CRONOGRAMA DE SERVICIOS DE GUARDIA Y CEMENTERIO MUNICIPAL EN ALMIRANTE BROWN</h3>
+          <p class="card-summary">Horarios reducidos de atención presencial y teléfonos activos.</p>
+          <a class="btn-nota" href="https://lanoticiasur.com.ar/almirante-brown-guardias-navidad-2026/" target="_blank" rel="noopener">Ver nota ›</a>
+        </div>
       </article>
     </div>
   </section>
@@ -615,70 +879,88 @@
     <div class="subblock-title">5A. Política Municipal</div>
     <div class="cards-list">
       <article class="news-card searchable">
-        <div class="card-meta">Quilmes · Quilmes a Diario · 25/12 08:16 hs</div>
-        <h3 class="card-title">AUTORIDADES Y REFERENTES LOCALES DE QUILMES RENOVARON EL SALUDO NAVIDEÑO A LAS FAMILIAS DEL DISTRITO</h3>
-        <p class="card-summary">En redes sociales, dirigentes de distintos sectores compartieron mensajes de paz, encuentro y trabajo conjunto para el año próximo.</p>
-        <a class="btn-nota" href="https://quilmesadiario.com.ar/quilmes-saludos-navidad-25-diciembre-2026/" target="_blank" rel="noopener">Ver nota ›</a>
+        <div class="card-strip strip-violet"><span>Política Municipal · Quilmes</span><span>25/12 08:16 hs</span></div>
+        <div class="card-body">
+          <h3 class="card-title">AUTORIDADES Y REFERENTES LOCALES DE QUILMES RENOVARON EL SALUDO NAVIDEÑO A LAS FAMILIAS</h3>
+          <p class="card-summary">Mensajes de encuentro y trabajo conjunto compartidos en redes sociales.</p>
+          <a class="btn-nota" href="https://quilmesadiario.com.ar/quilmes-saludos-navidad-25-diciembre-2026/" target="_blank" rel="noopener">Ver nota ›</a>
+        </div>
       </article>
     </div>
     <div class="subblock-title">5B. Política Provincial</div>
     <div class="cards-list">
       <article class="news-card searchable">
-        <div class="card-meta">Agenda PBA · El Día · 25/12 08:04 hs</div>
-        <h3 class="card-title">LA PROVINCIA COORDINA LA AGENDA DE GESTIÓN Y ACTIVIDADES CULTURALES QUE COMENZARÁN EL LUNES</h3>
-        <p class="card-summary">Las carteras bonaerenses ultiman el calendario de eventos de verano e inauguraciones para la última semana del año.</p>
-        <a class="btn-nota" href="https://www.eldia.com/nota/2026-12-25-8-4-0-provincia-agenda-gestion-ultima-semana-2026" target="_blank" rel="noopener">Ver nota ›</a>
+        <div class="card-strip strip-blue"><span>Política Provincial · PBA</span><span>25/12 08:04 hs</span></div>
+        <div class="card-body">
+          <h3 class="card-title">LA PROVINCIA COORDINA LA AGENDA DE GESTIÓN Y ACTIVIDADES CULTURALES DE VERANO</h3>
+          <p class="card-summary">Calendario de eventos e inauguraciones para la última semana del año.</p>
+          <a class="btn-nota" href="https://www.eldia.com/nota/2026-12-25-8-4-0-provincia-agenda-gestion-ultima-semana-2026" target="_blank" rel="noopener">Ver nota ›</a>
+        </div>
       </article>
     </div>
     <div class="subblock-title">5C. Política Nacional</div>
-    <div class="cards-list">
+    <div class="cards-grid-2">
       <article class="news-card searchable">
-        <div class="card-meta">El Destape Web · 25/12 08:05 hs</div>
-        <h3 class="card-title">MIGRACIONES Y ADUANAS OPERAN CON REFUERZOS EN LOS PRINCIPALES PASOS FRONTERIZOS POR EL FERIADO</h3>
-        <p class="card-summary">Se mantiene la agilización de trámites en cruces terrestres y terminales aéreas.</p>
-        <a class="btn-nota" href="https://www.eldestapeweb.com/sociedad/migraciones-refuerzos-pasos-fronterizos-25-diciembre-20261225080510" target="_blank" rel="noopener">Ver nota ›</a>
+        <div class="card-strip strip-slate"><span>El Destape Web</span><span>25/12 08:05 hs</span></div>
+        <div class="card-body">
+          <h3 class="card-title">MIGRACIONES Y ADUANAS OPERAN CON REFUERZOS EN PASOS FRONTERIZOS</h3>
+          <p class="card-summary">Agilización de trámites en cruces terrestres y terminales aéreas.</p>
+          <a class="btn-nota" href="https://www.eldestapeweb.com/sociedad/migraciones-refuerzos-pasos-fronterizos-25-diciembre-20261225080510" target="_blank" rel="noopener">Ver nota ›</a>
+        </div>
       </article>
       <article class="news-card searchable">
-        <div class="card-meta">Página/12 · 25/12 08:11 hs</div>
-        <h3 class="card-title">SEGURIDAD VIAL DESTACA EL ALTO ACATAMIENTO A LAS CAMPAÑAS DE ALCOHOL CERO EN RUTAS NACIONALES</h3>
-        <p class="card-summary">Los operativos de fiscalización continúan durante todo este viernes en accesos y autopistas.</p>
-        <a class="btn-nota" href="https://www.pagina12.com.ar/2026/12/25/seguridad-vial-controles-alcohol-cero-rutas/" target="_blank" rel="noopener">Ver nota ›</a>
+        <div class="card-strip strip-slate"><span>Página/12</span><span>25/12 08:11 hs</span></div>
+        <div class="card-body">
+          <h3 class="card-title">SEGURIDAD VIAL DESTACA EL ACATAMIENTO A ALCOHOL CERO EN RUTAS</h3>
+          <p class="card-summary">Controles vigentes durante todo el viernes en accesos y autopistas.</p>
+          <a class="btn-nota" href="https://www.pagina12.com.ar/2026/12/25/seguridad-vial-controles-alcohol-cero-rutas/" target="_blank" rel="noopener">Ver nota ›</a>
+        </div>
       </article>
       <article class="news-card searchable">
-        <div class="card-meta">Tiempo Argentino · 25/12 08:17 hs</div>
-        <h3 class="card-title">BALANCE POSITIVO DE LAS MESAS SOLIDARIAS Y CENAS COMUNITARIAS REALIZADAS EN TODO EL PAÍS</h3>
-        <p class="card-summary">Voluntarios, parroquias y organizaciones sociales acompañaron a miles de familias durante la Nochebuena.</p>
-        <a class="btn-nota" href="https://www.tiempoar.com.ar/ta_article/balance-mesas-solidarias-nochebuena-2026/" target="_blank" rel="noopener">Ver nota ›</a>
+        <div class="card-strip strip-slate"><span>Tiempo Argentino</span><span>25/12 08:17 hs</span></div>
+        <div class="card-body">
+          <h3 class="card-title">BALANCE POSITIVO DE MESAS SOLIDARIAS Y CENAS COMUNITARIAS</h3>
+          <p class="card-summary">Organizaciones y parroquias acompañaron a familias en Nochebuena.</p>
+          <a class="btn-nota" href="https://www.tiempoar.com.ar/ta_article/balance-mesas-solidarias-nochebuena-2026/" target="_blank" rel="noopener">Ver nota ›</a>
+        </div>
       </article>
       <article class="news-card searchable">
-        <div class="card-meta">MinutoUno · 25/12 08:21 hs</div>
-        <h3 class="card-title">CIELO DESPEJADO Y CIRCULACIÓN TRANQUILA EN LA MAÑANA DE NAVIDAD EN EL AMBA</h3>
-        <p class="card-summary">Las principales autopistas metropolitanas presentan demoras mínimas en ambas manos.</p>
-        <a class="btn-nota" href="https://www.minutouno.com/sociedad/circulacion-tranquila-manana-navidad-amba-n6358210" target="_blank" rel="noopener">Ver nota ›</a>
+        <div class="card-strip strip-slate"><span>MinutoUno</span><span>25/12 08:21 hs</span></div>
+        <div class="card-body">
+          <h3 class="card-title">CIELO DESPEJADO Y CIRCULACIÓN TRANQUILA EN EL AMBA</h3>
+          <p class="card-summary">Autopistas metropolitanas con demoras mínimas en ambas manos.</p>
+          <a class="btn-nota" href="https://www.minutouno.com/sociedad/circulacion-tranquila-manana-navidad-amba-n6358210" target="_blank" rel="noopener">Ver nota ›</a>
+        </div>
       </article>
       <article class="news-card searchable">
-        <div class="card-meta">Clarín · 25/12 08:26 hs</div>
-        <h3 class="card-title">NAVIDAD A PLENO SOL EN LA CIUDAD Y EL CONURBANO: MÁXIMA DE 29 GRADOS PARA LA TARDE</h3>
-        <p class="card-summary">Sin lluvias previstas, las condiciones acompañan los encuentros familiares al aire libre.</p>
-        <a class="btn-nota" href="https://www.clarin.com/sociedad/navidad-pleno-sol-caba-conurbano-29-grados_0_2vKpM9qWzL.html" target="_blank" rel="noopener">Ver nota ›</a>
+        <div class="card-strip strip-slate"><span>Clarín</span><span>25/12 08:26 hs</span></div>
+        <div class="card-body">
+          <h3 class="card-title">NAVIDAD A PLENO SOL EN CABA Y CONURBANO: MÁXIMA DE 29°</h3>
+          <p class="card-summary">Sin lluvias previstas para los encuentros familiares al aire libre.</p>
+          <a class="btn-nota" href="https://www.clarin.com/sociedad/navidad-pleno-sol-caba-conurbano-29-grados_0_2vKpM9qWzL.html" target="_blank" rel="noopener">Ver nota ›</a>
+        </div>
       </article>
     </div>
   </section>
 
   <section class="block" id="sec-6">
     <div class="section-header"><h2>6. Nación y Economía</h2></div>
-    <div class="cards-list">
+    <div class="cards-grid-2">
       <article class="news-card searchable">
-        <div class="card-meta">Comercio · Ámbito · 25/12 08:09 hs</div>
-        <h3 class="card-title">SUPERMERCADOS Y SHOPPINGS PERMANECEN CERRADOS HOY Y RETOMAN LA ATENCIÓN NORMAL EL SÁBADO</h3>
-        <p class="card-summary">Las grandes cadenas y centros comerciales cumplen el feriado nacional de Navidad.</p>
-        <a class="btn-nota" href="https://www.ambito.com/economia/supermercados-shoppings-cerrados-navidad-25-diciembre-n6358202" target="_blank" rel="noopener">Ver nota ›</a>
+        <div class="card-strip strip-slate"><span>Comercio · Ámbito</span><span>25/12 08:09 hs</span></div>
+        <div class="card-body">
+          <h3 class="card-title">SUPERMERCADOS Y SHOPPINGS PERMANECEN CERRADOS HOY Y RETOMAN EL SÁBADO</h3>
+          <p class="card-summary">Cumplimiento del feriado nacional en grandes cadenas y centros comerciales.</p>
+          <a class="btn-nota" href="https://www.ambito.com/economia/supermercados-shoppings-cerrados-navidad-25-diciembre-n6358202" target="_blank" rel="noopener">Ver nota ›</a>
+        </div>
       </article>
       <article class="news-card searchable">
-        <div class="card-meta">Combustibles · La Nación · 25/12 08:19 hs</div>
-        <h3 class="card-title">ESTACIONES DE SERVICIO NORMALIZAN EL DESPACHO DE COMBUSTIBLES TRAS EL CIERRE DE LA MADRUGADA</h3>
-        <p class="card-summary">Desde las 06:00 hs se reanudó la atención habitual en las expendedoras de todo el país.</p>
-        <a class="btn-nota" href="https://www.lanacion.com.ar/economia/estaciones-de-servicio-reanudan-despacho-navidad-nid25122026/" target="_blank" rel="noopener">Ver nota ›</a>
+        <div class="card-strip strip-slate"><span>Combustibles · La Nación</span><span>25/12 08:19 hs</span></div>
+        <div class="card-body">
+          <h3 class="card-title">ESTACIONES DE SERVICIO NORMALIZAN EL DESPACHO TRAS EL CIERRE NOCTURNO</h3>
+          <p class="card-summary">Atención habitual reanudada desde las 06:00 hs en todo el país.</p>
+          <a class="btn-nota" href="https://www.lanacion.com.ar/economia/estaciones-de-servicio-reanudan-despacho-navidad-nid25122026/" target="_blank" rel="noopener">Ver nota ›</a>
+        </div>
       </article>
     </div>
   </section>
@@ -697,163 +979,163 @@
     <div class="section-header"><h2>8. Tapas del Día (25/12/2026)</h2></div>
     <div class="tapas-grid">
 
-      <div class="tapa-card">
-        <svg viewBox="0 0 280 152" width="100%" height="152" xmlns="http://www.w3.org/2000/svg">
-          <rect width="280" height="152" fill="#ffffff"/>
-          <rect width="280" height="34" fill="#b91c1c"/>
-          <text x="12" y="21" fill="#ffffff" font-family="Georgia, serif" font-weight="bold" font-size="13">DIARIO EL SOL</text>
-          <text x="268" y="20" fill="#fecaca" font-family="Arial, sans-serif" font-size="9" text-anchor="end">25/12/2026</text>
-          <text x="12" y="50" fill="#991b1b" font-family="Arial, sans-serif" font-weight="bold" font-size="8.5">PRIMERA PLANA • QUILMES</text>
-          <text x="12" y="67" fill="#0f172a" font-family="Arial, sans-serif" font-weight="bold" font-size="11.5">PARQUES Y ESPACIOS</text>
-          <text x="12" y="82" fill="#0f172a" font-family="Arial, sans-serif" font-weight="bold" font-size="11.5">VERDES ABIERTOS EN</text>
-          <text x="12" y="97" fill="#0f172a" font-family="Arial, sans-serif" font-weight="bold" font-size="11.5">NAVIDAD EN QUILMES</text>
-          <line x1="12" y1="109" x2="268" y2="109" stroke="#e2e8f0" stroke-width="1"/>
-          <text x="12" y="123" fill="#475569" font-family="Arial, sans-serif" font-size="9.5">• Farmacias de turno activas</text>
-          <text x="12" y="137" fill="#475569" font-family="Arial, sans-serif" font-size="9.5">• Guardias y servicios locales</text>
-        </svg>
-        <div class="tapa-body">
-          <span class="tapa-name">Diario El Sol</span>
-          <a class="btn-nota" style="margin-top:0" href="https://elsolnoticias.com.ar/" target="_blank" rel="noopener">Ver tapa ›</a>
+      <div class="paper-card">
+        <div class="paper-masthead" style="background:#b91c1c;">
+          <div class="paper-brand font-serif">DIARIO EL SOL</div>
+          <div class="paper-date">Viernes 25 Dic 2026 · Quilmes</div>
+        </div>
+        <div class="paper-front">
+          <div class="paper-kicker" style="color:#b91c1c;">Primera Plana</div>
+          <div class="paper-headline">Parques y espacios verdes abiertos en Quilmes por Navidad</div>
+          <div class="paper-art" style="background:linear-gradient(135deg,#7f1d1d 0%,#dc2626 100%);">
+            <span class="art-label">Edición Local</span>
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+          </div>
+          <div class="paper-cols"><div>• Farmacias de turno</div><div>• Guardias activas</div></div>
+        </div>
+        <div class="paper-footer">
+          <span>Edición digital</span>
+          <a class="btn-nota" style="margin-top:0;padding:5px 10px" href="https://elsolnoticias.com.ar/" target="_blank" rel="noopener">Ver tapa ›</a>
         </div>
       </div>
 
-      <div class="tapa-card">
-        <svg viewBox="0 0 280 152" width="100%" height="152" xmlns="http://www.w3.org/2000/svg">
-          <rect width="280" height="152" fill="#ffffff"/>
-          <rect width="280" height="34" fill="#1d4ed8"/>
-          <text x="12" y="21" fill="#ffffff" font-family="Arial, sans-serif" font-weight="bold" font-size="13">PERSPECTIVA SUR</text>
-          <text x="268" y="20" fill="#bfdbfe" font-family="Arial, sans-serif" font-size="9" text-anchor="end">25/12/2026</text>
-          <text x="12" y="50" fill="#1e40af" font-family="Arial, sans-serif" font-weight="bold" font-size="8.5">EDICIÓN IMPRESA • ZONA SUR</text>
-          <text x="12" y="67" fill="#0f172a" font-family="Arial, sans-serif" font-weight="bold" font-size="11.5">SERVICIOS, TREN ROCA</text>
-          <text x="12" y="82" fill="#0f172a" font-family="Arial, sans-serif" font-weight="bold" font-size="11.5">Y COLECTIVOS CON</text>
-          <text x="12" y="97" fill="#0f172a" font-family="Arial, sans-serif" font-weight="bold" font-size="11.5">HORARIO DE FERIADO</text>
-          <line x1="12" y1="109" x2="268" y2="109" stroke="#e2e8f0" stroke-width="1"/>
-          <text x="12" y="123" fill="#475569" font-family="Arial, sans-serif" font-size="9.5">• Baja incidencia en guardias</text>
-          <text x="12" y="137" fill="#475569" font-family="Arial, sans-serif" font-size="9.5">• Estaciones normalizan atención</text>
-        </svg>
-        <div class="tapa-body">
-          <span class="tapa-name">Perspectiva Sur</span>
-          <a class="btn-nota" style="margin-top:0" href="https://www.perspectivasur.com/" target="_blank" rel="noopener">Ver tapa ›</a>
+      <div class="paper-card">
+        <div class="paper-masthead" style="background:#1d4ed8;">
+          <div class="paper-brand font-sans">PERSPECTIVA SUR</div>
+          <div class="paper-date">Viernes 25 Dic 2026 · Zona Sur</div>
+        </div>
+        <div class="paper-front">
+          <div class="paper-kicker" style="color:#1d4ed8;">Edición Impresa</div>
+          <div class="paper-headline">Servicios, Tren Roca y colectivos con horario de feriado</div>
+          <div class="paper-art" style="background:linear-gradient(135deg,#1e3a8a 0%,#3b82f6 100%);">
+            <span class="art-label">Zona Sur</span>
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 12h18"/></svg>
+          </div>
+          <div class="paper-cols"><div>• Baja incidencia</div><div>• Estaciones abiertas</div></div>
+        </div>
+        <div class="paper-footer">
+          <span>Edición digital</span>
+          <a class="btn-nota" style="margin-top:0;padding:5px 10px" href="https://www.perspectivasur.com/" target="_blank" rel="noopener">Ver tapa ›</a>
         </div>
       </div>
 
-      <div class="tapa-card">
-        <svg viewBox="0 0 280 152" width="100%" height="152" xmlns="http://www.w3.org/2000/svg">
-          <rect width="280" height="152" fill="#ffffff"/>
-          <rect width="280" height="34" fill="#0e7490"/>
-          <text x="12" y="21" fill="#ffffff" font-family="Arial, sans-serif" font-weight="bold" font-size="13">PÁGINA/12</text>
-          <text x="268" y="20" fill="#cffafe" font-family="Arial, sans-serif" font-size="9" text-anchor="end">25/12/2026</text>
-          <text x="12" y="50" fill="#155e75" font-family="Arial, sans-serif" font-weight="bold" font-size="8.5">TAPA DEL DÍA • PROVINCIA</text>
-          <text x="12" y="67" fill="#0f172a" font-family="Arial, sans-serif" font-weight="bold" font-size="11.5">OPERATIVO SOL A SOL</text>
-          <text x="12" y="82" fill="#0f172a" font-family="Arial, sans-serif" font-weight="bold" font-size="11.5">REFUERZA CONTROLES</text>
-          <text x="12" y="97" fill="#0f172a" font-family="Arial, sans-serif" font-weight="bold" font-size="11.5">EN RUTAS BONAERENSES</text>
-          <line x1="12" y1="109" x2="268" y2="109" stroke="#e2e8f0" stroke-width="1"/>
-          <text x="12" y="123" fill="#475569" font-family="Arial, sans-serif" font-size="9.5">• Alcohol cero en accesos</text>
-          <text x="12" y="137" fill="#475569" font-family="Arial, sans-serif" font-size="9.5">• Asistencia sanitaria en viaje</text>
-        </svg>
-        <div class="tapa-body">
-          <span class="tapa-name">Página/12</span>
-          <a class="btn-nota" style="margin-top:0" href="https://www.pagina12.com.ar/edicion-impresa" target="_blank" rel="noopener">Ver tapa ›</a>
+      <div class="paper-card">
+        <div class="paper-masthead" style="background:#0e7490;">
+          <div class="paper-brand font-sans">PÁGINA/12</div>
+          <div class="paper-date">Viernes 25 Dic 2026 · Nacional</div>
+        </div>
+        <div class="paper-front">
+          <div class="paper-kicker" style="color:#0e7490;">Tapa del Día</div>
+          <div class="paper-headline">Operativo Sol a Sol refuerza controles viales en rutas</div>
+          <div class="paper-art" style="background:linear-gradient(135deg,#164e63 0%,#06b6d4 100%);">
+            <span class="art-label">Tapa Impresa</span>
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8"><path d="M4 19L9 5h6l5 14M12 5v4m0 4v6"/></svg>
+          </div>
+          <div class="paper-cols"><div>• Alcohol cero</div><div>• Postas sanitarias</div></div>
+        </div>
+        <div class="paper-footer">
+          <span>Edición impresa</span>
+          <a class="btn-nota" style="margin-top:0;padding:5px 10px" href="https://www.pagina12.com.ar/edicion-impresa" target="_blank" rel="noopener">Ver tapa ›</a>
         </div>
       </div>
 
-      <div class="tapa-card">
-        <svg viewBox="0 0 280 152" width="100%" height="152" xmlns="http://www.w3.org/2000/svg">
-          <rect width="280" height="152" fill="#ffffff"/>
-          <rect width="280" height="34" fill="#0369a1"/>
-          <text x="12" y="21" fill="#ffffff" font-family="Arial, sans-serif" font-weight="bold" font-size="13">TIEMPO ARGENTINO</text>
-          <text x="268" y="20" fill="#bae6fd" font-family="Arial, sans-serif" font-size="9" text-anchor="end">25/12/2026</text>
-          <text x="12" y="50" fill="#075985" font-family="Arial, sans-serif" font-weight="bold" font-size="8.5">EDICIÓN IMPRESA • SALUD</text>
-          <text x="12" y="67" fill="#0f172a" font-family="Arial, sans-serif" font-weight="bold" font-size="11.5">GUARDIAS PEDIÁTRICAS</text>
-          <text x="12" y="82" fill="#0f172a" font-family="Arial, sans-serif" font-weight="bold" font-size="11.5">BONAERENSES OPERATIVAS</text>
-          <text x="12" y="97" fill="#0f172a" font-family="Arial, sans-serif" font-weight="bold" font-size="11.5">EN ESTE 25 DE DICIEMBRE</text>
-          <line x1="12" y1="109" x2="268" y2="109" stroke="#e2e8f0" stroke-width="1"/>
-          <text x="12" y="123" fill="#475569" font-family="Arial, sans-serif" font-size="9.5">• Balance de mesas solidarias</text>
-          <text x="12" y="137" fill="#475569" font-family="Arial, sans-serif" font-size="9.5">• Red de derivación activa</text>
-        </svg>
-        <div class="tapa-body">
-          <span class="tapa-name">Tiempo Argentino</span>
-          <a class="btn-nota" style="margin-top:0" href="https://www.tiempoar.com.ar/" target="_blank" rel="noopener">Ver tapa ›</a>
+      <div class="paper-card">
+        <div class="paper-masthead" style="background:#0369a1;">
+          <div class="paper-brand font-sans">TIEMPO ARGENTINO</div>
+          <div class="paper-date">Viernes 25 Dic 2026 · PBA</div>
+        </div>
+        <div class="paper-front">
+          <div class="paper-kicker" style="color:#0369a1;">Salud Pública</div>
+          <div class="paper-headline">Guardias pediátricas bonaerenses operativas en Navidad</div>
+          <div class="paper-art" style="background:linear-gradient(135deg,#0c4a6e 0%,#0ea5e9 100%);">
+            <span class="art-label">Bonaerense</span>
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+          </div>
+          <div class="paper-cols"><div>• Mesas solidarias</div><div>• Derivación activa</div></div>
+        </div>
+        <div class="paper-footer">
+          <span>Edición digital</span>
+          <a class="btn-nota" style="margin-top:0;padding:5px 10px" href="https://www.tiempoar.com.ar/" target="_blank" rel="noopener">Ver tapa ›</a>
         </div>
       </div>
 
-      <div class="tapa-card">
-        <svg viewBox="0 0 280 152" width="100%" height="152" xmlns="http://www.w3.org/2000/svg">
-          <rect width="280" height="152" fill="#ffffff"/>
-          <rect width="280" height="34" fill="#e11d48"/>
-          <text x="12" y="21" fill="#ffffff" font-family="Arial, sans-serif" font-weight="bold" font-size="13">MINUTOUNO</text>
-          <text x="268" y="20" fill="#ffe4e6" font-family="Arial, sans-serif" font-size="9" text-anchor="end">25/12/2026</text>
-          <text x="12" y="50" fill="#be123c" font-family="Arial, sans-serif" font-weight="bold" font-size="8.5">PORTADA MATINAL • AMBA</text>
-          <text x="12" y="67" fill="#0f172a" font-family="Arial, sans-serif" font-weight="bold" font-size="11.5">CIELO DESPEJADO Y</text>
-          <text x="12" y="82" fill="#0f172a" font-family="Arial, sans-serif" font-weight="bold" font-size="11.5">CIRCULACIÓN TRANQUILA</text>
-          <text x="12" y="97" fill="#0f172a" font-family="Arial, sans-serif" font-weight="bold" font-size="11.5">EN LA MAÑANA DEL 25</text>
-          <line x1="12" y1="109" x2="268" y2="109" stroke="#e2e8f0" stroke-width="1"/>
-          <text x="12" y="123" fill="#475569" font-family="Arial, sans-serif" font-size="9.5">• Máxima de 29° en el AMBA</text>
-          <text x="12" y="137" fill="#475569" font-family="Arial, sans-serif" font-size="9.5">• Supermercados reabren sábado</text>
-        </svg>
-        <div class="tapa-body">
-          <span class="tapa-name">MinutoUno</span>
-          <a class="btn-nota" style="margin-top:0" href="https://www.minutouno.com/" target="_blank" rel="noopener">Ver tapa ›</a>
+      <div class="paper-card">
+        <div class="paper-masthead" style="background:#e11d48;">
+          <div class="paper-brand font-sans">MINUTOUNO</div>
+          <div class="paper-date">Viernes 25 Dic 2026 · AMBA</div>
+        </div>
+        <div class="paper-front">
+          <div class="paper-kicker" style="color:#e11d48;">Portada Matinal</div>
+          <div class="paper-headline">Cielo despejado y circulación tranquila en el AMBA</div>
+          <div class="paper-art" style="background:linear-gradient(135deg,#881337 0%,#f43f5e 100%);">
+            <span class="art-label">En Vivo</span>
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+          </div>
+          <div class="paper-cols"><div>• Máxima 29°</div><div>• Cierre comercial</div></div>
+        </div>
+        <div class="paper-footer">
+          <span>Portada web</span>
+          <a class="btn-nota" style="margin-top:0;padding:5px 10px" href="https://www.minutouno.com/" target="_blank" rel="noopener">Ver tapa ›</a>
         </div>
       </div>
 
-      <div class="tapa-card">
-        <svg viewBox="0 0 280 152" width="100%" height="152" xmlns="http://www.w3.org/2000/svg">
-          <rect width="280" height="152" fill="#ffffff"/>
-          <rect width="280" height="34" fill="#6d28d9"/>
-          <text x="12" y="21" fill="#ffffff" font-family="Arial, sans-serif" font-weight="bold" font-size="13">EL DESTAPE WEB</text>
-          <text x="268" y="20" fill="#ede9fe" font-family="Arial, sans-serif" font-size="9" text-anchor="end">25/12/2026</text>
-          <text x="12" y="50" fill="#5b21b6" font-family="Arial, sans-serif" font-weight="bold" font-size="8.5">TAPA EN VIVO • POLÍTICA</text>
-          <text x="12" y="67" fill="#0f172a" font-family="Arial, sans-serif" font-weight="bold" font-size="11.5">FERIADO NACIONAL:</text>
-          <text x="12" y="82" fill="#0f172a" font-family="Arial, sans-serif" font-weight="bold" font-size="11.5">PASOS FRONTERIZOS Y</text>
-          <text x="12" y="97" fill="#0f172a" font-family="Arial, sans-serif" font-weight="bold" font-size="11.5">GUARDIAS ESENCIALES</text>
-          <line x1="12" y1="109" x2="268" y2="109" stroke="#e2e8f0" stroke-width="1"/>
-          <text x="12" y="123" fill="#475569" font-family="Arial, sans-serif" font-size="9.5">• Refuerzos en Migraciones</text>
-          <text x="12" y="137" fill="#475569" font-family="Arial, sans-serif" font-size="9.5">• Saludos locales en Quilmes</text>
-        </svg>
-        <div class="tapa-body">
-          <span class="tapa-name">El Destape Web</span>
-          <a class="btn-nota" style="margin-top:0" href="https://www.eldestapeweb.com/" target="_blank" rel="noopener">Ver tapa ›</a>
+      <div class="paper-card">
+        <div class="paper-masthead" style="background:#6d28d9;">
+          <div class="paper-brand font-sans">EL DESTAPE WEB</div>
+          <div class="paper-date">Viernes 25 Dic 2026 · Política</div>
+        </div>
+        <div class="paper-front">
+          <div class="paper-kicker" style="color:#6d28d9;">Tapa en Vivo</div>
+          <div class="paper-headline">Feriado nacional: pasos fronterizos y guardias esenciales</div>
+          <div class="paper-art" style="background:linear-gradient(135deg,#4c1d95 0%,#8b5cf6 100%);">
+            <span class="art-label">Política</span>
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5"/></svg>
+          </div>
+          <div class="paper-cols"><div>• Migraciones</div><div>• Saludos Quilmes</div></div>
+        </div>
+        <div class="paper-footer">
+          <span>Portada web</span>
+          <a class="btn-nota" style="margin-top:0;padding:5px 10px" href="https://www.eldestapeweb.com/" target="_blank" rel="noopener">Ver tapa ›</a>
         </div>
       </div>
 
-      <div class="tapa-card">
-        <svg viewBox="0 0 280 152" width="100%" height="152" xmlns="http://www.w3.org/2000/svg">
-          <rect width="280" height="152" fill="#ffffff"/>
-          <rect width="280" height="34" fill="#dc2626"/>
-          <text x="12" y="21" fill="#ffffff" font-family="Georgia, serif" font-weight="bold" font-size="14">CLARÍN</text>
-          <text x="268" y="20" fill="#fee2e2" font-family="Arial, sans-serif" font-size="9" text-anchor="end">25/12/2026</text>
-          <text x="12" y="50" fill="#b91c1c" font-family="Arial, sans-serif" font-weight="bold" font-size="8.5">EDICIÓN IMPRESA • ECONOMÍA</text>
-          <text x="12" y="67" fill="#0f172a" font-family="Arial, sans-serif" font-weight="bold" font-size="11.5">FERIADO BANCARIO Y</text>
-          <text x="12" y="82" fill="#0f172a" font-family="Arial, sans-serif" font-weight="bold" font-size="11.5">BURSÁTIL: CANALES</text>
-          <text x="12" y="97" fill="#0f172a" font-family="Arial, sans-serif" font-weight="bold" font-size="11.5">DIGITALES OPERATIVOS</text>
-          <line x1="12" y1="109" x2="268" y2="109" stroke="#e2e8f0" stroke-width="1"/>
-          <text x="12" y="123" fill="#475569" font-family="Arial, sans-serif" font-size="9.5">• Navidad a pleno sol (29°)</text>
-          <text x="12" y="137" fill="#475569" font-family="Arial, sans-serif" font-size="9.5">• Buen inicio en la Costa</text>
-        </svg>
-        <div class="tapa-body">
-          <span class="tapa-name">Clarín</span>
-          <a class="btn-nota" style="margin-top:0" href="https://www.clarin.com/edicion-impresa" target="_blank" rel="noopener">Ver tapa ›</a>
+      <div class="paper-card">
+        <div class="paper-masthead" style="background:#dc2626;">
+          <div class="paper-brand font-serif">CLARÍN</div>
+          <div class="paper-date">Viernes 25 Dic 2026 · Economía</div>
+        </div>
+        <div class="paper-front">
+          <div class="paper-kicker" style="color:#dc2626;">Edición Impresa</div>
+          <div class="paper-headline">Feriado bancario y bursátil: canales digitales operativos</div>
+          <div class="paper-art" style="background:linear-gradient(135deg,#7f1d1d 0%,#ef4444 100%);">
+            <span class="art-label">Finanzas</span>
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+          </div>
+          <div class="paper-cols"><div>• Sol en el AMBA</div><div>• Costa activa</div></div>
+        </div>
+        <div class="paper-footer">
+          <span>Edición impresa</span>
+          <a class="btn-nota" style="margin-top:0;padding:5px 10px" href="https://www.clarin.com/edicion-impresa" target="_blank" rel="noopener">Ver tapa ›</a>
         </div>
       </div>
 
-      <div class="tapa-card">
-        <svg viewBox="0 0 280 152" width="100%" height="152" xmlns="http://www.w3.org/2000/svg">
-          <rect width="280" height="152" fill="#ffffff"/>
-          <rect width="280" height="34" fill="#0f172a"/>
-          <text x="12" y="21" fill="#ffffff" font-family="Georgia, serif" font-weight="bold" font-size="13">LA NACIÓN</text>
-          <text x="268" y="20" fill="#cbd5e1" font-family="Arial, sans-serif" font-size="9" text-anchor="end">25/12/2026</text>
-          <text x="12" y="50" fill="#334155" font-family="Arial, sans-serif" font-weight="bold" font-size="8.5">TAPA DEL DÍA • COMBUSTIBLES</text>
-          <text x="12" y="67" fill="#0f172a" font-family="Arial, sans-serif" font-weight="bold" font-size="11.5">ESTACIONES DE SERVICIO</text>
-          <text x="12" y="82" fill="#0f172a" font-family="Arial, sans-serif" font-weight="bold" font-size="11.5">NORMALIZAN DESPACHO</text>
-          <text x="12" y="97" fill="#0f172a" font-family="Arial, sans-serif" font-weight="bold" font-size="11.5">DESDE LAS 06:00 HS</text>
-          <line x1="12" y1="109" x2="268" y2="109" stroke="#e2e8f0" stroke-width="1"/>
-          <text x="12" y="123" fill="#475569" font-family="Arial, sans-serif" font-size="9.5">• Cierre de shoppings hoy</text>
-          <text x="12" y="137" fill="#475569" font-family="Arial, sans-serif" font-size="9.5">• Retoman el lunes los bancos</text>
-        </svg>
-        <div class="tapa-body">
-          <span class="tapa-name">La Nación</span>
-          <a class="btn-nota" style="margin-top:0" href="https://www.lanacion.com.ar/" target="_blank" rel="noopener">Ver tapa ›</a>
+      <div class="paper-card">
+        <div class="paper-masthead" style="background:#0f172a;">
+          <div class="paper-brand font-serif">LA NACIÓN</div>
+          <div class="paper-date">Viernes 25 Dic 2026 · Economía</div>
+        </div>
+        <div class="paper-front">
+          <div class="paper-kicker" style="color:#0f172a;">Tapa del Día</div>
+          <div class="paper-headline">Estaciones de servicio normalizan despacho desde las 06:00</div>
+          <div class="paper-art" style="background:linear-gradient(135deg,#0f172a 0%,#475569 100%);">
+            <span class="art-label">Combustibles</span>
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8"><path d="M3 22V6a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16"/></svg>
+          </div>
+          <div class="paper-cols"><div>• Shoppings cerrados</div><div>• Bancos al lunes</div></div>
+        </div>
+        <div class="paper-footer">
+          <span>Portada web</span>
+          <a class="btn-nota" style="margin-top:0;padding:5px 10px" href="https://www.lanacion.com.ar/" target="_blank" rel="noopener">Ver tapa ›</a>
         </div>
       </div>
 
