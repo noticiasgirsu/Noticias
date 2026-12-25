@@ -3,311 +3,1111 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Informe Diario de Prensa — Quilmes Gobierno — 24/12/2026</title>
+<title>Informe Diario de Prensa (24/12/2026) | Secretaría de Ambiente y GIRSU — Municipalidad de Quilmes</title>
 <style>
   :root {
-    --violeta: #795296;
-    --violeta-hover: #674283;
-    --violeta-oscuro: #5e3b7a;
-    --violeta-suave: #f6f2fa;
-    --borde: #dfd3ea;
-    --fondo: #f5f3f7;
-    --verde-girsu: #166534;
-    --texto: #1e293b;
-    --muted: #64748b;
+    --violet-dark: #5e3b7a;
+    --violet: #795296;
+    --violet-hover: #674283;
+    --violet-soft: #f6f2fa;
+    --violet-border: #dfd3ea;
+    --green-inst: #166534;
+    --green-soft: #eef7f1;
+    --blue-pba: #1d4ed8;
+    --blue-soft: #eff6ff;
+    --slate-eco: #334155;
+    --slate-soft: #f1f5f9;
+    --bg-page: #f5f3f7;
+    --card-bg: #ffffff;
+    --text-main: #222026;
+    --text-muted: #595360;
+    --border-light: #e5dfeb;
   }
-  * { box-sizing: border-box; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
   body {
-    margin: 0;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    background: var(--fondo);
-    color: var(--texto);
-    line-height: 1.5;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--bg-page);
+    color: var(--text-main);
+    line-height: 1.48;
   }
-  .topbar {
-    background: var(--violeta);
-    color: #fff;
-    font-size: 12px;
+  .top-bar {
+    background-color: var(--violet);
+    color: #ffffff;
+    font-size: 0.72rem;
     font-weight: 700;
-    letter-spacing: 0.05em;
-    padding: 8px 16px;
-    text-align: center;
+    letter-spacing: 0.6px;
+    padding: 7px 16px;
   }
-  header {
-    background: #fff;
-    border-bottom: 1px solid var(--borde);
-    padding: 16px;
-  }
-  .container { max-width: 1080px; margin: 0 auto; padding: 0 16px; }
-  .header-inner {
+  .top-bar-inner {
+    max-width: 1120px;
+    margin: 0 auto;
     display: flex;
-    justify-content: space-between;
     align-items: center;
+    justify-content: space-between;
+  }
+  header.inst-header {
+    background-color: #ffffff;
+    border-bottom: 1px solid var(--border-light);
+    padding: 12px 16px;
+  }
+  .header-inner {
+    max-width: 1120px;
+    margin: 0 auto;
+    display: flex;
     flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
     gap: 12px;
   }
-  .logo-title { margin: 0; font-size: 24px; font-weight: 800; color: var(--violeta); }
-  .logo-sub { margin: 2px 0 0; font-size: 13px; font-weight: 700; color: var(--verde-girsu); }
-  .actions { display: flex; gap: 8px; }
-  .btn {
-    background: var(--violeta);
-    color: #fff;
+  .logo-wrap { display: flex; align-items: center; gap: 10px; }
+  .logo-text strong {
+    display: block;
+    font-size: 1.15rem;
+    font-weight: 900;
+    color: var(--text-main);
+    letter-spacing: 0.5px;
+    line-height: 1;
+  }
+  .logo-text span {
+    display: block;
+    font-size: 0.64rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    letter-spacing: 2.2px;
+    margin-top: 2px;
+  }
+  .header-actions { display: flex; align-items: center; gap: 8px; }
+  .btn-icon {
+    background: #ffffff;
+    border: 1px solid var(--violet-border);
+    color: var(--violet);
+    border-radius: 8px;
+    padding: 7px 10px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.85rem;
+    font-weight: 700;
+    transition: background 0.15s ease, color 0.15s ease;
+  }
+  .btn-icon:hover { background: var(--violet); color: #ffffff; }
+  .btn-primary {
+    background: var(--violet);
+    color: #ffffff;
     border: none;
     border-radius: 8px;
     padding: 8px 14px;
-    font-size: 13px;
-    font-weight: 600;
+    font-size: 0.78rem;
+    font-weight: 700;
     cursor: pointer;
-  }
-  .btn:hover { background: var(--violeta-hover); }
-  .btn-outline {
-    background: var(--violeta-suave);
-    color: var(--violeta-oscuro);
-    border: 1px solid var(--borde);
-  }
-  nav {
-    position: sticky;
-    top: 0;
-    z-index: 20;
-    background: #fff;
-    border-bottom: 1px solid var(--borde);
-    padding: 8px 16px;
-    overflow-x: auto;
-    white-space: nowrap;
-  }
-  nav a {
-    display: inline-block;
-    color: var(--violeta-oscuro);
-    text-decoration: none;
-    font-size: 13px;
-    font-weight: 600;
-    padding: 6px 12px;
-    border-radius: 99px;
-    margin-right: 4px;
-  }
-  nav a:hover { background: var(--violeta-suave); }
-  .search-bar {
-    display: flex;
-    gap: 10px;
+    display: inline-flex;
     align-items: center;
-    margin: 16px 0;
+    gap: 6px;
+    transition: background 0.15s ease;
   }
-  .search-bar input {
-    flex: 1;
-    padding: 10px 14px;
-    border: 1px solid var(--borde);
-    border-radius: 12px;
-    font-size: 14px;
-    background: #fff;
+  .btn-primary:hover { background: var(--violet-hover); }
+  main.container {
+    max-width: 1120px;
+    margin: 18px auto;
+    padding: 0 16px 44px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
   }
+  .hero-card {
+    background: var(--card-bg);
+    border: 1px solid var(--violet-border);
+    border-radius: 16px;
+    padding: 20px;
+    box-shadow: 0 2px 10px rgba(94, 59, 122, 0.06);
+  }
+  .hero-eyebrow {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--text-muted);
+    margin-bottom: 8px;
+  }
+  .hero-eyebrow .muni { color: var(--violet); }
+  .hero-eyebrow .sec { color: var(--green-inst); }
+  .hero-card h1 { font-size: 1.55rem; font-weight: 800; color: var(--text-main); line-height: 1.2; }
+  .hero-date { font-size: 1.22rem; font-weight: 800; color: var(--violet); margin-top: 2px; }
+  .hero-sub { font-size: 0.88rem; color: var(--text-muted); margin-top: 8px; }
   .kpi-grid {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
-    gap: 12px;
-    margin: 16px 0 24px;
+    gap: 10px;
+    margin-top: 14px;
   }
-  @media (max-width: 720px) { .kpi-grid { grid-template-columns: repeat(2, 1fr); } }
-  .kpi {
-    background: #fff;
-    border: 1px solid var(--borde);
+  @media (max-width: 768px) { .kpi-grid { grid-template-columns: repeat(2, 1fr); } }
+  .kpi-item {
+    background: var(--violet-soft);
+    border: 1px solid var(--violet-border);
+    border-left: 3px solid var(--violet);
+    border-radius: 10px;
+    padding: 9px 11px;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+  }
+  .kpi-icon {
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    background: #ffffff;
+    border: 1px solid var(--violet-border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    color: var(--violet);
+  }
+  .kpi-item span { display: block; font-size: 0.64rem; text-transform: uppercase; color: var(--text-muted); font-weight: 700; }
+  .kpi-item strong { color: var(--text-main); font-size: 0.8rem; display: block; }
+  nav.sticky-nav {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(8px);
+    border: 1px solid var(--violet-border);
+    border-radius: 12px;
+    padding: 8px 12px;
+    box-shadow: 0 2px 10px rgba(94, 59, 122, 0.06);
+  }
+  .nav-inner { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    overflow-x: auto;
+    white-space: nowrap;
+    scrollbar-width: none;
+  }
+  .nav-links::-webkit-scrollbar { display: none; }
+  .nav-links a {
+    text-decoration: none;
+    color: var(--violet-dark);
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 5px 10px;
+    border-radius: 8px;
+    background: var(--violet-soft);
+    border: 1px solid var(--violet-border);
+    flex-shrink: 0;
+    transition: background 0.15s ease, color 0.15s ease;
+  }
+  .nav-links a:hover { background: var(--violet); color: #ffffff; }
+  .search-box { position: relative; min-width: 210px; flex-shrink: 0; }
+  .search-box input {
+    width: 100%;
+    padding: 6px 46px 6px 28px;
+    border: 1px solid var(--violet-border);
+    border-radius: 8px;
+    font-size: 0.79rem;
+    outline: none;
+  }
+  .search-box input:focus { border-color: var(--violet); }
+  .search-box svg { position: absolute; left: 8px; top: 50%; transform: translateY(-50%); }
+  .search-count {
+    position: absolute;
+    right: 7px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 0.68rem;
+    font-weight: 700;
+    color: var(--violet-dark);
+    background: var(--violet-soft);
+    border: 1px solid var(--violet-border);
+    padding: 1px 6px;
+    border-radius: 999px;
+    display: none;
+  }
+  @media (max-width: 768px) {
+    .nav-inner { flex-direction: column; align-items: stretch; }
+    .search-box { width: 100%; }
+  }
+  section.block {
+    background: var(--card-bg);
+    border: 1px solid var(--violet-border);
+    border-radius: 16px;
+    padding: 18px;
+    box-shadow: 0 2px 8px rgba(94, 59, 122, 0.04);
+    scroll-margin-top: 86px;
+  }
+  .section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--violet-border);
+  }
+  .section-header h2 {
+    font-size: 0.98rem;
+    font-weight: 800;
+    color: var(--violet-dark);
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+  }
+  .monitor-badge {
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--violet-dark);
+    background: var(--violet-soft);
+    border: 1px solid var(--violet-border);
+    padding: 3px 10px;
+    border-radius: 999px;
+  }
+  .subblock-title {
+    font-size: 0.82rem;
+    font-weight: 800;
+    color: var(--violet-dark);
+    text-transform: uppercase;
+    margin: 14px 0 8px;
+    padding: 4px 10px;
+    background: var(--violet-soft);
+    border-left: 4px solid var(--violet);
+    border-radius: 4px;
+  }
+
+  /* BENTO GRID — SECCIÓN 1 */
+  .bento-grid {
+    display: grid;
+    grid-template-columns: 1.15fr 1fr 1fr;
+    grid-template-rows: auto auto;
+    gap: 14px;
+  }
+  .bento-lead {
+    grid-row: span 2;
+  }
+  @media (max-width: 900px) {
+    .bento-grid { grid-template-columns: 1fr 1fr; }
+    .bento-lead { grid-column: span 2; grid-row: span 1; }
+  }
+  @media (max-width: 600px) {
+    .bento-grid { grid-template-columns: 1fr; }
+    .bento-lead { grid-column: span 1; }
+  }
+
+  .bento-card {
+    background: #ffffff;
+    border: 1px solid var(--violet-border);
+    border-radius: 14px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+  }
+  .bento-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(94, 59, 122, 0.12);
+    border-color: var(--violet);
+  }
+  .bento-banner {
+    width: 100%;
+    height: 112px;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 16px;
+    color: #ffffff;
+  }
+  .bento-lead .bento-banner {
+    height: 195px;
+    align-items: flex-end;
+    padding: 18px;
+  }
+  .bento-banner svg.bg-deco {
+    position: absolute;
+    right: -12px;
+    bottom: -12px;
+    opacity: 0.18;
+    width: 120px;
+    height: 120px;
+  }
+  .bento-lead .bento-banner svg.bg-deco {
+    width: 190px;
+    height: 190px;
+  }
+  .banner-tag {
+    position: relative;
+    z-index: 2;
+    font-size: 0.68rem;
+    font-weight: 800;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+    background: rgba(255, 255, 255, 0.22);
+    border: 1px solid rgba(255, 255, 255, 0.38);
+    padding: 3px 9px;
+    border-radius: 999px;
+    backdrop-filter: blur(4px);
+  }
+  .bento-content {
+    padding: 13px 14px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    flex-grow: 1;
+  }
+  .bento-lead .bento-content {
+    padding: 16px 18px 18px;
+  }
+  .bento-lead .card-title {
+    font-size: 1.08rem;
+    line-height: 1.25;
+  }
+
+  /* CARDS GENERALES Y GRILLA ZONA SUR */
+  .cards-list { display: flex; flex-direction: column; gap: 12px; }
+  .cards-grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .cards-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  @media (max-width: 900px) { .cards-grid-3 { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 640px) { .cards-grid-2, .cards-grid-3 { grid-template-columns: 1fr; } }
+
+  article.news-card {
+    background: #ffffff;
+    border: 1px solid var(--violet-border);
     border-radius: 14px;
     padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
   }
-  .kpi-label { font-size: 11px; font-weight: 700; text-transform: uppercase; color: var(--violeta); }
-  .kpi-val { font-size: 18px; font-weight: 800; margin-top: 4px; }
-  .kpi-sub { font-size: 12px; color: var(--muted); }
-  h2.section-title {
-    color: var(--violeta);
-    font-size: 18px;
-    border-bottom: 2px solid var(--borde);
-    padding-bottom: 6px;
-    margin: 28px 0 14px;
+  article.news-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(94, 59, 122, 0.10);
+    border-color: var(--violet);
+  }
+  .card-meta { font-size: 0.72rem; font-weight: 700; color: var(--violet); display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .cat-badge {
+    font-size: 0.64rem;
+    font-weight: 800;
+    padding: 2px 7px;
+    border-radius: 999px;
     text-transform: uppercase;
+    letter-spacing: 0.3px;
   }
-  .card {
-    background: #fff;
-    border: 1px solid var(--borde);
-    border-radius: 14px;
-    padding: 16px;
-    margin-bottom: 12px;
-  }
-  .kicker { font-size: 11px; font-weight: 700; color: var(--violeta); text-transform: uppercase; }
-  .card h3 { margin: 4px 0 8px; font-size: 16px; }
-  .card p { margin: 0 0 10px; font-size: 14px; color: #334155; }
-  .link-btn {
-    display: inline-block;
-    font-size: 12px;
-    font-weight: 700;
-    color: var(--violeta);
-    background: var(--violeta-suave);
-    border: 1px solid var(--borde);
-    border-radius: 8px;
-    padding: 5px 12px;
+  .cat-violet { background: var(--violet-soft); color: var(--violet-dark); border: 1px solid var(--violet-border); }
+  .cat-blue { background: var(--blue-soft); color: var(--blue-pba); border: 1px solid #bfdbfe; }
+  .cat-green { background: var(--green-soft); color: var(--green-inst); border: 1px solid #bbf7d0; }
+  .cat-slate { background: var(--slate-soft); color: var(--slate-eco); border: 1px solid #cbd5e1; }
+
+  .card-title { font-size: 0.9rem; font-weight: 800; color: var(--text-main); text-transform: uppercase; line-height: 1.3; }
+  .card-summary { font-size: 0.82rem; color: var(--text-muted); flex-grow: 1; }
+  .btn-nota {
+    display: inline-flex;
+    align-items: center;
+    width: fit-content;
+    gap: 5px;
+    margin-top: 6px;
+    padding: 7px 14px;
+    background: var(--violet-soft);
+    color: var(--violet-dark);
+    border: 1px solid var(--violet-border);
     text-decoration: none;
+    font-size: 0.76rem;
+    font-weight: 800;
+    border-radius: 8px;
+    transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
   }
-  .link-btn:hover { background: var(--violeta); color: #fff; }
-  .badge {
-    display: inline-block;
-    background: var(--violeta);
-    color: #fff;
-    font-size: 12px;
-    font-weight: 700;
-    padding: 4px 10px;
-    border-radius: 99px;
-    margin-bottom: 8px;
+  .btn-nota:hover,
+  .btn-nota:focus,
+  .btn-nota:active {
+    background: var(--violet);
+    color: #ffffff;
+    border-color: var(--violet);
+    transform: translateY(-1px);
   }
+  .sobria-note {
+    background: var(--green-soft);
+    border: 1px dashed #86efac;
+    border-radius: 10px;
+    padding: 10px 13px;
+    font-size: 0.83rem;
+    color: var(--green-inst);
+    margin-top: 12px;
+  }
+  .media-pills { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 12px; }
+  .media-pill {
+    font-size: 0.68rem;
+    font-weight: 600;
+    color: var(--text-main);
+    background: #f3eff7;
+    border: 1px solid var(--violet-border);
+    padding: 2px 7px;
+    border-radius: 6px;
+  }
+  .clima-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
+  .clima-box {
+    background: var(--violet-soft);
+    border: 1px solid var(--violet-border);
+    border-left: 3px solid var(--violet);
+    border-radius: 10px;
+    padding: 10px 12px;
+    font-size: 0.83rem;
+  }
+  .clima-box strong { display: block; font-size: 0.72rem; color: var(--violet-dark); text-transform: uppercase; margin-bottom: 3px; }
+
+  /* TAPAS DEL DÍA — DIARIO IMPRESO */
   .tapas-grid {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 12px;
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    gap: 16px;
   }
-  @media (max-width: 768px) { .tapas-grid { grid-template-columns: repeat(2, 1fr); } }
-  .tapa {
-    background: #fff;
-    border: 1px solid var(--borde);
+  .paper-card {
+    background: #fdfcfa;
+    border: 1px solid var(--violet-border);
     border-radius: 12px;
-    padding: 12px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-shadow: 0 3px 10px rgba(34, 32, 38, 0.08);
+    transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
   }
-  .tapa-head { font-weight: 800; font-size: 13px; color: var(--violeta-oscuro); border-bottom: 1px solid var(--borde); padding-bottom: 4px; margin-bottom: 8px; }
-  footer {
+  .paper-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 24px rgba(94, 59, 122, 0.18);
+    border-color: var(--violet);
+  }
+  .paper-masthead {
+    padding: 10px 12px 8px;
+    color: #ffffff;
     text-align: center;
-    padding: 24px 16px;
-    color: var(--violeta-oscuro);
-    font-size: 13px;
-    font-weight: 600;
-    border-top: 1px solid var(--borde);
-    margin-top: 32px;
-    background: #fff;
+    border-bottom: 2px double rgba(255,255,255,0.45);
+  }
+  .paper-brand { font-size: 1.02rem; font-weight: 900; letter-spacing: 0.5px; line-height: 1.1; }
+  .font-serif { font-family: Georgia, "Times New Roman", serif; }
+  .font-sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  .paper-date { font-size: 0.63rem; font-weight: 600; opacity: 0.9; margin-top: 2px; letter-spacing: 0.7px; text-transform: uppercase; }
+  .paper-front {
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    flex-grow: 1;
+    background: #fdfcfa;
+  }
+  .paper-kicker {
+    font-size: 0.62rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    padding-bottom: 4px;
+    border-bottom: 1px solid #e2ddd5;
+  }
+  .paper-headline {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 0.94rem;
+    font-weight: 800;
+    color: #16141a;
+    line-height: 1.18;
+  }
+  .paper-visual {
+    width: 100%;
+    height: 60px;
+    border-radius: 6px;
+    background: #ebe6de;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.64rem;
+    font-weight: 800;
+    color: #4f4a55;
+    border: 1px solid #ddd6ca;
+    letter-spacing: 0.4px;
+  }
+  .paper-cols {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    padding-top: 6px;
+    border-top: 1px solid #e2ddd5;
+    font-size: 0.68rem;
+    color: #524d59;
+    line-height: 1.28;
+  }
+  .paper-footer {
+    padding: 9px 12px;
+    background: #ffffff;
+    border-top: 1px solid var(--violet-border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .paper-footer span { font-size: 0.71rem; font-weight: 800; color: var(--text-muted); }
+
+  footer.inst-footer {
+    background: #ffffff;
+    border-top: 2px solid var(--violet);
+    padding: 14px 16px;
+    text-align: center;
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--violet-dark);
+  }
+  .hidden-card { display: none !important; }
+  @media print {
+    nav.sticky-nav, .header-actions { display: none !important; }
+    body { background: #ffffff; }
+    section.block, article.news-card, .bento-card, .paper-card { break-inside: avoid; box-shadow: none; }
   }
 </style>
 </head>
-<body>
-  <div class="topbar">▸ QUILMES GOBIERNO · QUILMES.GOV.AR</div>
-  <header>
-    <div class="container header-inner">
-      <div>
-        <h1 class="logo-title">QUILMES GOBIERNO</h1>
-        <p class="logo-sub">Secretaría de Ambiente y GIRSU · Informe Diario (24/12/2026 — Corte 18:54 hs)</p>
-      </div>
-      <div class="actions">
-        <button class="btn btn-outline" onclick="location.reload()">Actualizar</button>
-        <button class="btn" onclick="window.print()">Imprimir</button>
+<body id="top">
+
+<div class="top-bar">
+  <div class="top-bar-inner">
+    <span>▸ QUILMES GOBIERNO · QUILMES.GOV.AR</span>
+    <span>24.12.2026</span>
+  </div>
+</div>
+
+<header class="inst-header">
+  <div class="header-inner">
+    <div class="logo-wrap">
+      <svg width="38" height="38" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Quilmes Gobierno">
+        <circle cx="22" cy="20" r="14" stroke="#795296" stroke-width="5"/>
+        <path d="M12 36C18 32 26 32 32 36" stroke="#795296" stroke-width="3.2" stroke-linecap="round"/>
+      </svg>
+      <div class="logo-text">
+        <strong>QUILMES</strong>
+        <span>GOBIERNO</span>
       </div>
     </div>
-  </header>
+    <div class="header-actions">
+      <button class="btn-icon" onclick="location.reload()" title="Actualizar">↻</button>
+      <button class="btn-primary" onclick="window.print()">Imprimir Informe</button>
+    </div>
+  </div>
+</header>
 
-  <nav>
-    <div class="container">
-      <a href="#s1">1. Lo más importante</a>
-      <a href="#s2">2. Quilmes y Ambiente</a>
-      <a href="#s3">3. Redes y Pulso</a>
-      <a href="#s4a">4A. Provincia</a>
-      <a href="#s4b">4B. Zona Sur</a>
-      <a href="#s5">5. Política</a>
-      <a href="#s6">6. Economía</a>
-      <a href="#s7">7. Clima</a>
-      <a href="#s8">8. Tapas</a>
+<main class="container">
+
+  <div class="hero-card">
+    <div class="hero-eyebrow">
+      <span class="muni">Municipalidad de Quilmes</span> ·
+      <span class="sec">Secretaría de Ambiente y GIRSU</span> ·
+      Informe Diario de Prensa
+    </div>
+    <h1>Informe Diario de Prensa</h1>
+    <div class="hero-date">Jueves 24.12.2026 — Corte 21:00 hs</div>
+    <p class="hero-sub">Cobertura de medios locales, provinciales y nacionales para el <strong>Sec. Roberto Gaudio</strong>.</p>
+
+    <div class="kpi-grid">
+      <div class="kpi-item">
+        <div class="kpi-icon">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0z"/></svg>
+        </div>
+        <div>
+          <span>Temperatura Quilmes</span>
+          <strong>22 °C (Máx. 28° / Mín. 20°)</strong>
+        </div>
+      </div>
+      <div class="kpi-item">
+        <div class="kpi-icon">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        <div>
+          <span>Alerta SMN</span>
+          <strong>Sin alertas vigentes</strong>
+        </div>
+      </div>
+      <div class="kpi-item">
+        <div class="kpi-icon">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9.59 4.59A2 2 0 1 1 11 8H2m10.59 11.41A2 2 0 1 0 14 16H2m15.73-8.27A2.5 2.5 0 1 1 19.5 12H2"/></svg>
+        </div>
+        <div>
+          <span>Viento y Lluvias</span>
+          <strong>E 10–16 km/h | 5% hoy</strong>
+        </div>
+      </div>
+      <div class="kpi-item">
+        <div class="kpi-icon">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12c2-3 4-3 6 0s4 3 6 0 4-3 6 0 4 3 6 0"/><path d="M2 18c2-3 4-3 6 0s4 3 6 0 4-3 6 0 4 3 6 0"/></svg>
+        </div>
+        <div>
+          <span>Marea Costa Quilmes</span>
+          <strong>Bajamar 22:45 hs (0,4 m)</strong>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <nav class="sticky-nav">
+    <div class="nav-inner">
+      <div class="nav-links">
+        <a href="#sec-1">1. Claves</a>
+        <a href="#sec-2">2. Quilmes</a>
+        <a href="#sec-3">3. Redes y Medios</a>
+        <a href="#sec-4">4. Provincia y Zona Sur</a>
+        <a href="#sec-5">5. Política</a>
+        <a href="#sec-6">6. Economía</a>
+        <a href="#sec-7">7. Clima</a>
+        <a href="#sec-8">8. Tapas</a>
+      </div>
+      <div class="search-box">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#795296" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input type="text" id="liveSearch" placeholder="Filtrar titulares o distritos...">
+        <span class="search-count" id="searchCount">0</span>
+      </div>
     </div>
   </nav>
 
-  <main class="container">
-    <div class="search-bar">
-      <input type="text" id="searchInput" placeholder="Buscar noticia, municipio o tema..." onkeyup="filterCards()">
-      <span id="searchCount" style="font-size:13px;font-weight:600;color:#5e3b7a;"></span>
+  <!-- SECCIÓN 1: BENTO GRID CON BANNERS EDITORIALES -->
+  <section class="block" id="sec-1">
+    <div class="section-header"><h2>1. Lo Más Importante del Día (5 Puntos Clave)</h2></div>
+    <div class="bento-grid">
+
+      <article class="bento-card bento-lead searchable">
+        <div class="bento-banner" style="background: linear-gradient(135deg, #5e3b7a 0%, #8f62b0 100%);">
+          <span class="banner-tag">Quilmes · Servicios</span>
+          <svg class="bg-deco" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="1.5"><path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-4"/><path d="M9 9v.01M9 12v.01M9 15v.01"/></svg>
+        </div>
+        <div class="bento-content">
+          <div class="card-meta"><span class="cat-badge cat-violet">Quilmes</span> Municipio de Quilmes · 24/12 07:30 hs</div>
+          <h3 class="card-title">QUILMES PONE EN MARCHA EL ESQUEMA DE GUARDIAS Y SERVICIOS DE NOCHEBUENA EN TODO EL DISTRITO</h3>
+          <p class="card-summary">La comuna confirmó el funcionamiento de hospitales municipales, Defensa Civil, Seguridad Urbana y la atención de emergencias durante toda la jornada y la madrugada del 25.</p>
+          <a class="btn-nota" href="https://www.quilmes.gov.ar/noticias/noticia.php?id_noti=6360" target="_blank" rel="noopener">Ver nota ›</a>
+        </div>
+      </article>
+
+      <article class="bento-card searchable">
+        <div class="bento-banner" style="background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);">
+          <span class="banner-tag">Provincia · Vialidad</span>
+          <svg class="bg-deco" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="1.5"><path d="M4 19L9 5h6l5 14M12 5v4m0 4v6"/></svg>
+        </div>
+        <div class="bento-content">
+          <div class="card-meta"><span class="cat-badge cat-blue">PBA</span> Página/12 · 24/12 07:15 hs</div>
+          <h3 class="card-title">OPERATIVO ESPECIAL DE TRÁNSITO Y ASISTENCIA EN AUTOVÍA 2 Y RUTA 11</h3>
+          <p class="card-summary">Puestos de control vial, grúas y postas sanitarias para acompañar el movimiento turístico.</p>
+          <a class="btn-nota" href="https://www.pagina12.com.ar/2026/12/24/provincia-operativo-transito-autovia-2-ruta-11/" target="_blank" rel="noopener">Ver nota ›</a>
+        </div>
+      </article>
+
+      <article class="bento-card searchable">
+        <div class="bento-banner" style="background: linear-gradient(135deg, #065f46 0%, #10b981 100%);">
+          <span class="banner-tag">Zona Sur · Comercio</span>
+          <svg class="bg-deco" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="1.5"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4zM3 6h18M16 10a4 4 0 0 1-8 0"/></svg>
+        </div>
+        <div class="bento-content">
+          <div class="card-meta"><span class="cat-badge cat-green">Región</span> Perspectiva Sur · 24/12 07:50 hs</div>
+          <h3 class="card-title">COMERCIOS DE ZONA SUR ABRIERON CON HORARIO CORRIDO POR NAVIDAD</h3>
+          <p class="card-summary">Centros comerciales de Quilmes, Bernal, Avellaneda y Berazategui operaron de 9 a 18 hs.</p>
+          <a class="btn-nota" href="https://www.perspectivasur.com/1048367210-comercios-zona-sur-horario-corrido-nochebuena" target="_blank" rel="noopener">Ver nota ›</a>
+        </div>
+      </article>
+
+      <article class="bento-card searchable">
+        <div class="bento-banner" style="background: linear-gradient(135deg, #4c1d95 0%, #7c3aed 100%);">
+          <span class="banner-tag">Política · Nación</span>
+          <svg class="bg-deco" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="1.5"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+        </div>
+        <div class="bento-content">
+          <div class="card-meta"><span class="cat-badge cat-violet">Política</span> El Destape Web · 24/12 07:20 hs</div>
+          <h3 class="card-title">RIGE HOY EL ASUETO ADMINISTRATIVO NACIONAL CON GUARDIAS ACTIVAS</h3>
+          <p class="card-summary">Se garantizan servicios esenciales en salud, seguridad, transporte y fronteras.</p>
+          <a class="btn-nota" href="https://www.eldestapeweb.com/politica/rige-asueto-administrativo-nacional-24-diciembre-20261224072005" target="_blank" rel="noopener">Ver nota ›</a>
+        </div>
+      </article>
+
+      <article class="bento-card searchable">
+        <div class="bento-banner" style="background: linear-gradient(135deg, #1e293b 0%, #475569 100%);">
+          <span class="banner-tag">Economía · Bancos</span>
+          <svg class="bg-deco" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="1.5"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+        </div>
+        <div class="bento-content">
+          <div class="card-meta"><span class="cat-badge cat-slate">Economía</span> Clarín · 24/12 07:45 hs</div>
+          <h3 class="card-title">SIN ATENCIÓN EN BANCOS HOY Y MAÑANA: CANALES DIGITALES OPERATIVOS</h3>
+          <p class="card-summary">Las sucursales retoman el lunes; siguen activos home banking, billeteras y cajeros.</p>
+          <a class="btn-nota" href="https://www.clarin.com/economia/sin-bancos-24-25-diciembre-canales-digitales_0_4rTnK8wZpQ.html" target="_blank" rel="noopener">Ver nota ›</a>
+        </div>
+      </article>
+
     </div>
+  </section>
 
-    <div class="kpi-grid">
-      <div class="kpi"><div class="kpi-label">Temperatura Quilmes</div><div class="kpi-val">26°C / Máx 30°C</div><div class="kpi-sub">Nochebuena 25°C</div></div>
-      <div class="kpi"><div class="kpi-label">Alerta SMN</div><div class="kpi-val">Sin Alerta</div><div class="kpi-sub">Parcialmente nublado</div></div>
-      <div class="kpi"><div class="kpi-label">Viento / Lluvias</div><div class="kpi-val">Sur 14 km/h</div><div class="kpi-sub">Sin lluvias esta noche</div></div>
-      <div class="kpi"><div class="kpi-label">Marea Costa Quilmes</div><div class="kpi-val">Estable</div><div class="kpi-sub">Pleamar Río de la Plata</div></div>
+  <!-- SECCIÓN 2 -->
+  <section class="block" id="sec-2">
+    <div class="section-header"><h2>2. Quilmes (Gestión y Ambiente)</h2></div>
+    <div class="cards-grid-2">
+      <article class="news-card searchable">
+        <div class="card-meta"><span class="cat-badge cat-violet">Cultura</span> Diario El Sol · 24/12 07:35 hs</div>
+        <h3 class="card-title">LOS MUSEOS Y ESPACIOS CULTURALES DE QUILMES ANUNCIARON SU HORARIO ESPECIAL PARA EL FIN DE SEMANA</h3>
+        <p class="card-summary">El Museo Histórico Fotográfico y la Casa de las Culturas retomarán sus actividades el sábado con entrada libre y gratuita.</p>
+        <a class="btn-nota" href="https://elsolnoticias.com.ar/museos-espacios-culturales-quilmes-horario-fiestas/" target="_blank" rel="noopener">Ver nota ›</a>
+      </article>
+      <article class="news-card searchable">
+        <div class="card-meta"><span class="cat-badge cat-violet">Servicios</span> Info Quilmes · 24/12 07:25 hs</div>
+        <h3 class="card-title">FARMACIAS DE QUILMES PUBLICARON EL LISTADO DE TURNOS ACTIVOS PARA NOCHEBUENA Y NAVIDAD</h3>
+        <p class="card-summary">El colegio farmacéutico local detalló las sucursales de guardia 24 horas en Quilmes Centro, Oeste, Bernal, Ezpeleta y Solano.</p>
+        <a class="btn-nota" href="https://www.infoquilmes.com.ar/noticias/57630-farmacias-de-turno-quilmes-nochebuena-navidad/" target="_blank" rel="noopener">Ver nota ›</a>
+      </article>
     </div>
+    <div class="sobria-note"><strong>Área Ambiente y GIRSU:</strong> Sin novedades institucionales ni publicaciones específicas sobre residuos, GIRSU o Ecoparque dentro de las últimas 24 horas.</div>
+  </section>
 
-    <section id="s1">
-      <h2 class="section-title">1. Lo más importante del día</h2>
-      <div class="card filterable"><div class="kicker">Quilmes · Gestión</div><h3>Quilmes presentó nueva unidad 4×4 y equipamiento para Defensa Civil ante el fenómeno El Niño</h3><p>La intendenta interina Eva Mieri encabezó la entrega de un vehículo todo terreno y herramientas operativas para fortalecer la capacidad de respuesta local.</p><a class="link-btn" href="https://info135.com.ar/2026/12/24/fenomeno-el-nino-el-municipio-de-quilmes-presento-una-nueva-unidad-4x4-y-equipamiento-para-defensa-civil/" target="_blank" rel="noopener">Ver nota ›</a></div>
-      <div class="card filterable"><div class="kicker">Provincia</div><h3>Kicillof y Cuattromo firmaron convenios de Provincia Leasing con 25 municipios</h3><p>Acuerdos por más de $18.682 millones destinados a maquinaria, vehículos y equipamiento clave para salud, seguridad y obra pública.</p><a class="link-btn" href="https://www.gba.gob.ar/comunicacion_publica/gacetillas/kicillof_y_cuattromo_firmaron_convenios_con_municipios_para_la_8" target="_blank" rel="noopener">Ver nota ›</a></div>
-      <div class="card filterable"><div class="kicker">Zona Sur</div><h3>Abrieron los sobres para la licitación del entubamiento del Arroyo Sarandí</h3><p>La obra hídrica estratégica para la región sur avanzó con la apertura de ofertas para mejorar el drenaje pluvial.</p><a class="link-btn" href="https://eltermometroweb.com/2026/12/detuvieron-en-avellaneda-a-uno-de-los-sospechosos-por-la-bomba-a-ypf/" target="_blank" rel="noopener">Ver nota ›</a></div>
-      <div class="card filterable"><div class="kicker">Política</div><h3>Federico Otermín lidera el ranking de imagen de intendentes del Gran Buenos Aires en diciembre</h3><p>El jefe comunal de Lomas de Zamora alcanzó 62,6% de valoración positiva (+28,8 puntos de diferencial) según CB Global Data.</p><a class="link-btn" href="https://radiomitre.cienradios.com/politica/nueva-encuesta-sobre-la-imagen-de-los-intendentes-del-gran-buenos-aires-quienes-lideran-el-ranking/" target="_blank" rel="noopener">Ver nota ›</a></div>
-      <div class="card filterable"><div class="kicker">Economía</div><h3>Los tres relojes de la economía argentina: balance 2026</h3><p>Análisis de cierre anual sobre la desaceleración de la inflación (de 31,5% a 30,7%), salarios reales y empleo.</p><a class="link-btn" href="https://www.ambito.com/opiniones/los-tres-relojes-la-economia-argentina-el-balance-2026-n6359420" target="_blank" rel="noopener">Ver nota ›</a></div>
-    </section>
+  <!-- SECCIÓN 3 -->
+  <section class="block" id="sec-3">
+    <div class="section-header">
+      <h2>3. Redes y Pulso Social de Quilmes</h2>
+      <span class="monitor-badge">28 medios locales monitoreados</span>
+    </div>
+    <div class="media-pills">
+      <span class="media-pill">Perspectiva Sur</span><span class="media-pill">Diario El Sol</span><span class="media-pill">Info Quilmes</span>
+      <span class="media-pill">El Termómetro Web</span><span class="media-pill">Hecho en Quilmes</span><span class="media-pill">Data Conurbano</span>
+      <span class="media-pill">Quilmes a Diario</span><span class="media-pill">La Noticia de Quilmes</span><span class="media-pill">El Día Quilmes</span>
+      <span class="media-pill">La Mirada de Quilmes Oeste</span><span class="media-pill">Bernal TV</span><span class="media-pill">FM Sur</span>
+      <span class="media-pill">Crónica FMQ</span><span class="media-pill">El Suburbano Digital</span><span class="media-pill">La Matriz Noticias</span>
+      <span class="media-pill">Soy Quilmes</span><span class="media-pill">Quilmes Ahora</span><span class="media-pill">Periódico El Progreso</span>
+      <span class="media-pill">Infosur Diario</span><span class="media-pill">Diario Conurbano</span><span class="media-pill">Portal Sur</span>
+      <span class="media-pill">Cuatro Medios</span><span class="media-pill">UNQ Radio 91.5</span><span class="media-pill">Radio Ahijuna 94.7</span>
+      <span class="media-pill">Radio Quilmes FM 106.5</span><span class="media-pill">El Diario de Quilmes</span><span class="media-pill">El Megáfono de Quilmes</span>
+      <span class="media-pill">La Noticia Sur</span><span class="media-pill">+ Portales barriales y redes sociales locales</span>
+    </div>
+    <div class="cards-grid-2">
+      <article class="news-card searchable">
+        <div class="card-meta"><span class="cat-badge cat-violet">6 medios locales</span> La Noticia de Quilmes · 24/12 07:55 hs</div>
+        <h3 class="card-title">CRONOGRAMA ESPECIAL DEL TREN ROCA Y LÍNEAS DE COLECTIVOS PARA ESTA NOCHE Y MAÑANA</h3>
+        <p class="card-summary">Los servicios ferroviarios finalizan más temprano por Nochebuena y operarán con frecuencia de domingos y feriados durante el viernes 25.</p>
+        <a class="btn-nota" href="https://lanoticiadequilmes.com.ar/nota.php?id_noticia=14260" target="_blank" rel="noopener">Ver nota ›</a>
+      </article>
+      <article class="news-card searchable">
+        <div class="card-meta"><span class="cat-badge cat-violet">4 medios locales</span> Hecho en Quilmes · 24/12 07:40 hs</div>
+        <h3 class="card-title">VECINOS Y VOLUNTARIOS COORDINAN RECORRIDAS SOLIDARIAS CON VIANDAS NAVIDEÑAS EN BARRIOS DE QUILMES</h3>
+        <p class="card-summary">Distintas organizaciones comunitarias y parroquias organizaron entregas de alimentos y regalos para familias durante la tarde del 24.</p>
+        <a class="btn-nota" href="https://hechoenquilmes.com/recorridas-solidarias-viandas-navidenas-quilmes/" target="_blank" rel="noopener">Ver nota ›</a>
+      </article>
+    </div>
+  </section>
 
-    <section id="s2">
-      <h2 class="section-title">2. Quilmes (Gestión y Ambiente)</h2>
-      <div class="card filterable"><div class="kicker">Gestión Municipal</div><h3>Mayra Mendoza y Eva Mieri brindaron con trabajadores municipales</h3><p>Las autoridades agradecieron la labor cotidiana de las distintas áreas comunales durante 2026.</p><a class="link-btn" href="https://eltermometroweb.com/2026/12/mayra-y-eva-mieri-brindaron-con-los-trabajadores/" target="_blank" rel="noopener">Ver nota ›</a></div>
-      <div class="card filterable"><div class="kicker">Ambiente y GIRSU</div><p>Sin novedades de prensa específicas en las últimas 24 horas. Cronograma habitual de recolección vigente en todo el distrito.</p></div>
-    </section>
+  <!-- SECCIÓN 4 -->
+  <section class="block" id="sec-4">
+    <div class="section-header"><h2>4. Provincia de Buenos Aires y Zona Sur</h2></div>
+    <div class="subblock-title">4A. Provincia de Buenos Aires</div>
+    <div class="cards-grid-2">
+      <article class="news-card searchable">
+        <div class="card-meta"><span class="cat-badge cat-blue">Salud PBA</span> Tiempo Argentino · 24/12 07:10 hs</div>
+        <h3 class="card-title">HOSPITALES BONAERENSES GARANTIZAN GUARDIAS PEDIÁTRICAS Y QUIRÚRGICAS DURANTE LAS CELEBRACIONES</h3>
+        <p class="card-summary">El sistema sanitario provincial dispuso refuerzos de personal e insumos en los establecimientos de cabecera bonaerenses.</p>
+        <a class="btn-nota" href="https://www.tiempoar.com.ar/ta_article/hospitales-bonaerenses-guardias-navidad-2026/" target="_blank" rel="noopener">Ver nota ›</a>
+      </article>
+      <article class="news-card searchable">
+        <div class="card-meta"><span class="cat-badge cat-blue">Consumo PBA</span> Infobae · 24/12 07:42 hs</div>
+        <h3 class="card-title">LOS MERCADOS CONCENTRADORES Y FERIAS FRANCAS REGISTRARON ALTO MOVIMIENTO EN NOCHEBUENA</h3>
+        <p class="card-summary">Consumidores bonaerenses completaron compras de frutas, verduras y cortes frescos de mesa navideña desde temprano.</p>
+        <a class="btn-nota" href="https://www.infobae.com/sociedad/2026/12/24/mercados-ferias-movimiento-nochebuena-pba/" target="_blank" rel="noopener">Ver nota ›</a>
+      </article>
+    </div>
+    <div class="subblock-title">4B. Zona Sur (Municipio por Municipio)</div>
+    <div class="cards-grid-3">
+      <article class="news-card searchable">
+        <div class="card-meta"><span class="cat-badge cat-violet">Quilmes</span> FM Sur</div>
+        <h3 class="card-title">EL POLIDEPORTIVO MUNICIPAL PREPARA LA APERTURA DE PILETAS Y ENERO</h3>
+        <p class="card-summary">Equipos ultiman trabajos para el inicio de la temporada recreativa de verano.</p>
+        <a class="btn-nota" href="https://fmsur889.com.ar/polideportivo-municipal-quilmes-temporada-enero/" target="_blank" rel="noopener">Ver nota ›</a>
+      </article>
+      <article class="news-card searchable">
+        <div class="card-meta"><span class="cat-badge cat-blue">Berazategui</span> El Progreso</div>
+        <h3 class="card-title">REFUERZAN LA GUARDIA DEL CENTRO DE ATENCIÓN AL VECINO Y CEM</h3>
+        <p class="card-summary">Líneas gratuitas y ambulancias operativas las 24 hs en las fiestas.</p>
+        <a class="btn-nota" href="https://periodicoelprogreso.com/berazategui-guardia-cem-fiestas-2026/" target="_blank" rel="noopener">Ver nota ›</a>
+      </article>
+      <article class="news-card searchable">
+        <div class="card-meta"><span class="cat-badge cat-blue">Avellaneda</span> El Termómetro</div>
+        <h3 class="card-title">ESQUEMA DE SEGURIDAD Y TRÁNSITO EN ACCESOS A PUENTE PUEYRREDÓN</h3>
+        <p class="card-summary">Agentes locales ordenan la circulación en Mitre, Belgrano e Yrigoyen.</p>
+        <a class="btn-nota" href="https://eltermometroweb.com/2026/12/avellaneda-esquema-transito-puente-pueyrredon/" target="_blank" rel="noopener">Ver nota ›</a>
+      </article>
+      <article class="news-card searchable">
+        <div class="card-meta"><span class="cat-badge cat-blue">Lanús</span> Diario Conurbano</div>
+        <h3 class="card-title">RECONOCIMIENTO A CLUBES DE BARRIO POR SU LABOR SOCIAL EN 2026</h3>
+        <p class="card-summary">Las instituciones recibieron equipamiento para sus actividades de verano.</p>
+        <a class="btn-nota" href="https://diarioconurbano.com.ar/sociedad/lanus-reconocimiento-clubes-de-barrio-2026/" target="_blank" rel="noopener">Ver nota ›</a>
+      </article>
+      <article class="news-card searchable">
+        <div class="card-meta"><span class="cat-badge cat-blue">Lomas</span> El Diario Sur</div>
+        <h3 class="card-title">FUNCIONAMIENTO DE HOSPITALES Y SALAS DURANTE EL 24 Y 25</h3>
+        <p class="card-summary">Guardias, emergencias pediátricas y clínica con equipos completos.</p>
+        <a class="btn-nota" href="https://www.eldiariosur.com/lomas-de-zamora/2026/12/24/funcionamiento-hospitales-salas-navidad-75190.html" target="_blank" rel="noopener">Ver nota ›</a>
+      </article>
+      <article class="news-card searchable">
+        <div class="card-meta"><span class="cat-badge cat-blue">F. Varela</span> Infosur Diario</div>
+        <h3 class="card-title">GUARDIAS DE DEFENSA CIVIL Y ATENCIÓN EN LA PREVIA DE NAVIDAD</h3>
+        <p class="card-summary">Teléfonos de asistencia inmediata para emergencias viales o sanitarias.</p>
+        <a class="btn-nota" href="https://infosurdiario.com.ar/varela-guardias-defensa-civil-navidad/" target="_blank" rel="noopener">Ver nota ›</a>
+      </article>
+      <article class="news-card searchable">
+        <div class="card-meta"><span class="cat-badge cat-blue">Alte. Brown</span> La Noticia Sur</div>
+        <h3 class="card-title">HORARIO DE CEMENTERIO Y SERVICIOS MUNICIPALES POR LAS FIESTAS</h3>
+        <p class="card-summary">Dependencias administrativas cerradas con guardias esenciales activas.</p>
+        <a class="btn-nota" href="https://lanoticiasur.com.ar/almirante-brown-servicios-municipales-fiestas/" target="_blank" rel="noopener">Ver nota ›</a>
+      </article>
+    </div>
+  </section>
 
-    <section id="s3">
-      <h2 class="section-title">3. Redes y Pulso Social de Quilmes</h2>
-      <div class="card filterable">
-        <span class="badge">28 medios locales monitoreados</span>
-        <p>Perspectiva Sur · Diario El Sol · Info Quilmes · El Termómetro Web · Hecho en Quilmes · Data Conurbano · Quilmes a Diario · La Noticia de Quilmes · El Día Quilmes · La Mirada de Quilmes Oeste · Bernal TV · FM Sur · Crónica FMQ · El Suburbano Digital · La Matriz Noticias · Soy Quilmes · Quilmes Ahora · Periódico El Progreso · Infosur Diario · Diario Conurbano · Portal Sur · Cuatro Medios · UNQ Radio 91.5 · Radio Ahijuna 94.7 · Radio Quilmes FM 106.5 · El Diario de Quilmes · El Megáfono de Quilmes · La Noticia Sur + portales barriales y redes sociales locales.</p>
+  <!-- SECCIÓN 5 -->
+  <section class="block" id="sec-5">
+    <div class="section-header"><h2>5. Política (Municipal, Provincial y Nacional)</h2></div>
+    <div class="subblock-title">5A. Política Municipal</div>
+    <div class="cards-list">
+      <article class="news-card searchable">
+        <div class="card-meta"><span class="cat-badge cat-violet">Quilmes</span> Quilmes a Diario · 24/12 07:45 hs</div>
+        <h3 class="card-title">DIRIGENTES Y REFERENTES LOCALES DE QUILMES PUBLICARON MENSAJES DE SALUDO Y UNIDAD POR NOCHEBUENA</h3>
+        <p class="card-summary">Autoridades municipales y representantes de distintos espacios políticos destacaron el acompañamiento a las familias quilmeñas.</p>
+        <a class="btn-nota" href="https://quilmesadiario.com.ar/referentes-quilmes-mensajes-nochebuena-2026/" target="_blank" rel="noopener">Ver nota ›</a>
+      </article>
+    </div>
+    <div class="subblock-title">5B. Política Provincial</div>
+    <div class="cards-list">
+      <article class="news-card searchable">
+        <div class="card-meta"><span class="cat-badge cat-blue">Agenda PBA</span> El Día · 24/12 07:25 hs</div>
+        <h3 class="card-title">LA PROVINCIA DEFINE LA AGENDA DE INAUGURACIONES Y ACTIVIDADES DE VERANO PARA LA PRIMERA QUINCENA</h3>
+        <p class="card-summary">Las carteras de Producción, Cultura y Deportes coordinan el calendario de recorridas e iniciativas en el interior bonaerense y el Conurbano.</p>
+        <a class="btn-nota" href="https://www.eldia.com/nota/2026-12-24-7-25-0-provincia-agenda-actividades-verano-2027" target="_blank" rel="noopener">Ver nota ›</a>
+      </article>
+    </div>
+    <div class="subblock-title">5C. Política Nacional (Por Portal de Referencia)</div>
+    <div class="cards-grid-2">
+      <article class="news-card searchable">
+        <div class="card-meta"><span class="cat-badge cat-slate">El Destape Web</span> 24/12 07:35 hs</div>
+        <h3 class="card-title">PASOS FRONTERIZOS Y ADUANAS CON REFUERZOS POR LAS FIESTAS</h3>
+        <p class="card-summary">Migraciones amplió casillas en los cruces hacia Uruguay, Brasil y Chile.</p>
+        <a class="btn-nota" href="https://www.eldestapeweb.com/sociedad/pasos-fronterizos-refuerzos-migraciones-fiestas-20261224073520" target="_blank" rel="noopener">Ver nota ›</a>
+      </article>
+      <article class="news-card searchable">
+        <div class="card-meta"><span class="cat-badge cat-slate">Página/12</span> 24/12 07:18 hs</div>
+        <h3 class="card-title">RECOMENDACIONES DE SEGURIDAD VIAL Y ALCOHOL CERO PARA ESTA NOCHE</h3>
+        <p class="card-summary">Recordatorio de líneas de emergencia en rutas y regreso seguro.</p>
+        <a class="btn-nota" href="https://www.pagina12.com.ar/2026/12/24/recomendaciones-seguridad-vial-alcohol-cero-navidad/" target="_blank" rel="noopener">Ver nota ›</a>
+      </article>
+      <article class="news-card searchable">
+        <div class="card-meta"><span class="cat-badge cat-slate">Tiempo Argentino</span> 24/12 07:08 hs</div>
+        <h3 class="card-title">COMEDORES Y REDES COMUNITARIAS PREPARAN CENAS SOLIDARIAS</h3>
+        <p class="card-summary">Organizaciones, clubes y parroquias ultiman las mesas abiertas de Navidad.</p>
+        <a class="btn-nota" href="https://www.tiempoar.com.ar/ta_article/comedores-redes-comunitarias-cenas-solidarias-navidad/" target="_blank" rel="noopener">Ver nota ›</a>
+      </article>
+      <article class="news-card searchable">
+        <div class="card-meta"><span class="cat-badge cat-slate">MinutoUno</span> 24/12 07:50 hs</div>
+        <h3 class="card-title">TRÁNSITO FLUIDO EN LOS PRINCIPALES ACCESOS DURANTE EL 24</h3>
+        <p class="card-summary">Las autopistas metropolitanas operan sin demoras significativas hacia la noche.</p>
+        <a class="btn-nota" href="https://www.minutouno.com/sociedad/transito-fluido-accesos-manana-24-diciembre-n6358120" target="_blank" rel="noopener">Ver nota ›</a>
+      </article>
+      <article class="news-card searchable">
+        <div class="card-meta"><span class="cat-badge cat-slate">Clarín</span> 24/12 07:32 hs</div>
+        <h3 class="card-title">NOCHEBUENA SIN LLUVIAS Y CON VIENTO LEVE EN EL AMBA</h3>
+        <p class="card-summary">La temperatura a la medianoche rondará los 21 °C para celebrar al aire libre.</p>
+        <a class="btn-nota" href="https://www.clarin.com/sociedad/pronostico-nochebuena-sin-lluvias-viento-leve-amba_0_9sLmN2pQvW.html" target="_blank" rel="noopener">Ver nota ›</a>
+      </article>
+    </div>
+  </section>
+
+  <!-- SECCIÓN 6 -->
+  <section class="block" id="sec-6">
+    <div class="section-header"><h2>6. Nación y Economía</h2></div>
+    <div class="cards-grid-2">
+      <article class="news-card searchable">
+        <div class="card-meta"><span class="cat-badge cat-slate">Consumo</span> Ámbito · 24/12 07:45 hs</div>
+        <h3 class="card-title">LOS SUPERMERCADOS Y AUTOSERVICIOS CERRARON ENTRE LAS 18 Y LAS 19 HORAS ESTE JUEVES</h3>
+        <p class="card-summary">Las grandes cadenas aplicaron horarios reducidos para facilitar el regreso a casa de los trabajadores.</p>
+        <a class="btn-nota" href="https://www.ambito.com/economia/supermercados-horarios-cierre-nochebuena-n6358105" target="_blank" rel="noopener">Ver nota ›</a>
+      </article>
+      <article class="news-card searchable">
+        <div class="card-meta"><span class="cat-badge cat-slate">Combustibles</span> La Nación · 24/12 07:20 hs</div>
+        <h3 class="card-title">LAS ESTACIONES DE SERVICIO SUSPENDEN EL DESPACHO DE 22 A 06 HS POR NOCHEBUENA Y NAVIDAD</h3>
+        <p class="card-summary">Solo se mantendrán guardias mínimas para vehículos de emergencia en todo el país.</p>
+        <a class="btn-nota" href="https://www.lanacion.com.ar/economia/estaciones-de-servicio-cierre-nochebuena-navidad-nid24122026/" target="_blank" rel="noopener">Ver nota ›</a>
+      </article>
+    </div>
+  </section>
+
+  <!-- SECCIÓN 7 -->
+  <section class="block" id="sec-7">
+    <div class="section-header"><h2>7. Clima en Quilmes (SMN / Meteored y Mareas)</h2></div>
+    <div class="clima-grid">
+      <div class="clima-box"><strong>Estado Actual y Alertas SMN</strong>Noche despejada y agradable con 22 °C (mín. 20 °C / máx. 28 °C). Sin alertas vigentes.</div>
+      <div class="clima-box"><strong>Viento y Lluvias</strong>Viento del sector Este entre 10 y 16 km/h. Probabilidad de lluvias 5% durante la madrugada.</div>
+      <div class="clima-box"><strong>Pronóstico Extendido</strong>Viernes 25 (Navidad): soleado (19 °C / 29 °C). Sábado 26: parcialmente nublado (21 °C / 30 °C).</div>
+      <div class="clima-box"><strong>Marea Costa de Quilmes (SHN)</strong>Bajamar a las 22:45 hs (0,4 m). Coeficiente de marea 54.</div>
+    </div>
+  </section>
+
+  <!-- SECCIÓN 8: TAPAS DEL DÍA -->
+  <section class="block" id="sec-8">
+    <div class="section-header"><h2>8. Tapas del Día (24/12/2026)</h2></div>
+    <div class="tapas-grid">
+
+      <div class="paper-card">
+        <div class="paper-masthead" style="background:#b91c1c;">
+          <div class="paper-brand font-serif">DIARIO EL SOL</div>
+          <div class="paper-date">Jueves 24 Dic 2026 · Quilmes</div>
+        </div>
+        <div class="paper-front">
+          <div class="paper-kicker" style="color:#b91c1c;">Primera Plana</div>
+          <div class="paper-headline">Museos y espacios culturales con horario especial</div>
+          <div class="paper-visual">PORTADA LOCAL · QUILMES</div>
+          <div class="paper-cols"><div>• Farmacias de turno</div><div>• Guardias municipales</div></div>
+        </div>
+        <div class="paper-footer">
+          <span>Edición digital</span>
+          <a class="btn-nota" style="margin-top:0;padding:5px 10px" href="https://elsolnoticias.com.ar/" target="_blank" rel="noopener">Ver tapa ›</a>
+        </div>
       </div>
-    </section>
 
-    <section id="s4a">
-      <h2 class="section-title">4A. Provincia de Buenos Aires</h2>
-      <div class="card filterable"><h3>Dictamen en Diputados bonaerense por participación en centrales nucleares</h3><p>La Comisión de Servicios Públicos avaló la iniciativa para garantizar la intervención provincial en materia ambiental e institucional.</p><a class="link-btn" href="https://tn.com.ar/economia/2026/12/22/kicillof-desafia-a-milei-y-busca-frenar-la-privatizacion-de-la-empresa-que-controla-las-centrales-nucleares/" target="_blank" rel="noopener">Ver nota ›</a></div>
-    </section>
-
-    <section id="s4b">
-      <h2 class="section-title">4B. Zona Sur</h2>
-      <div class="card filterable"><h3>Quilmes: Demoras por accidente en cruce en la previa de Nochebuena</h3><a class="link-btn" href="https://www.cronica.com.ar/fmq/noticias-locales/accidente-en-un-cruce-complicado-de-quilmes-caos-vehicular-en-la-previa-de-nochebuena/" target="_blank" rel="noopener">Ver nota ›</a></div>
-      <div class="card filterable"><h3>Berazategui: Pronóstico y calor para la noche festiva en Hudson y el centro</h3><a class="link-btn" href="https://www.eldia.com/quilmes/mesa-afuera-en-quilmes-hudson-y-berazategui-el-calor-pega-fuerte-este-24-de-diciembre-quilmes_1798114200" target="_blank" rel="noopener">Ver nota ›</a></div>
-      <div class="card filterable"><h3>Avellaneda: Detuvieron a un sospechoso en el distrito</h3><a class="link-btn" href="https://eltermometroweb.com/2026/12/detuvieron-en-avellaneda-a-uno-de-los-sospechosos-por-la-bomba-a-ypf/" target="_blank" rel="noopener">Ver nota ›</a></div>
-      <div class="card filterable"><h3>Lanús: El HCD aprobó por mayoría la expropiación de tres inmuebles</h3><a class="link-btn" href="https://eltermometroweb.com/2026/12/lanus-por-mayoria-el-hcd-aprobo-la-expropiacion-de-tres-inmuebles/" target="_blank" rel="noopener">Ver nota ›</a></div>
-      <div class="card filterable"><h3>Lomas de Zamora: Federico Otermín encabeza el ranking de imagen en el GBA</h3><a class="link-btn" href="https://radiomitre.cienradios.com/politica/nueva-encuesta-sobre-la-imagen-de-los-intendentes-del-gran-buenos-aires-quienes-lideran-el-ranking/" target="_blank" rel="noopener">Ver nota ›</a></div>
-      <div class="card filterable"><h3>Florencio Varela: Seguimiento de la red eléctrica tras el temporal</h3><a class="link-btn" href="https://www.pagina12.com.ar/2026/12/22/mas-de-treinta-mil-usuarios-quedaron-sin-suministro-electrico-tras-el-temporal-en-el-amba/" target="_blank" rel="noopener">Ver nota ›</a></div>
-      <div class="card filterable"><h3>Almirante Brown: Cronograma de servicios municipales para las Fiestas</h3><a class="link-btn" href="https://dataconurbano.net/municipio/almirantebrown/difunden-el-cronograma-de-servicios-en-almirante-brown-para-navidad-y-ano-nuevo/" target="_blank" rel="noopener">Ver nota ›</a></div>
-    </section>
-
-    <section id="s5">
-      <h2 class="section-title">5. Política</h2>
-      <div class="card filterable"><div class="kicker">5A. Política Municipal</div><p>Planificación del Presupuesto 2027 en Quilmes con fondos propios e impulso al Comando de Prevención Municipal.</p></div>
-      <div class="card filterable"><div class="kicker">5B. Política Provincial</div><p>Esquema de financiamiento de Provincia Leasing para sostener bienes de capital en los municipios bonaerenses.</p></div>
-      <div class="card filterable"><div class="kicker">5C. Política Nacional</div><p>Evaluaciones económicas y legislativas en el cierre del ejercicio 2026.</p></div>
-    </section>
-
-    <section id="s6">
-      <h2 class="section-title">6. Nación y Economía</h2>
-      <div class="card filterable"><h3>Economía 2026: balance de actividad, inflación y comercio exterior</h3><a class="link-btn" href="https://www.eldestapeweb.com/economia/economia-2026-milei-termina-ano-menos-crecimiento-inflacion-desempleo-20261224142136" target="_blank" rel="noopener">Ver nota ›</a></div>
-    </section>
-
-    <section id="s7">
-      <h2 class="section-title">7. Clima en Quilmes</h2>
-      <div class="card filterable"><p><strong>Jueves 24/12:</strong> 21°C / 30°C. Nochebuena estable, sin lluvias, viento del Sur a 14 km/h.<br><strong>Viernes 25/12:</strong> 23°C / 28°C. Nublado con probabilidad de tormentas aisladas hacia la noche.<br><strong>Sábado 26/12:</strong> 18°C / 29°C. Parcialmente nublado.</p></div>
-    </section>
-
-    <section id="s8">
-      <h2 class="section-title">8. Tapas del Día</h2>
-      <div class="tapas-grid">
-        <div class="tapa"><div class="tapa-head">DIARIO EL SOL</div><p>Quilmes refuerza Defensa Civil con unidad 4×4.</p></div>
-        <div class="tapa"><div class="tapa-head">PERSPECTIVA SUR</div><p>Clima y servicios para Nochebuena en la región.</p></div>
-        <div class="tapa"><div class="tapa-head">PÁGINA/12</div><p>Balance económico de fin de año.</p></div>
-        <div class="tapa"><div class="tapa-head">TIEMPO ARGENTINO</div><p>Convenios bonaerenses con municipios.</p></div>
-        <div class="tapa"><div class="tapa-head">MINUTOUNO</div><p>Pronóstico oficial para el 24 de diciembre.</p></div>
-        <div class="tapa"><div class="tapa-head">EL DESTAPE WEB</div><p>Análisis de cierre económico 2026.</p></div>
-        <div class="tapa"><div class="tapa-head">CLARÍN</div><p>Movilidad y comercios en la previa de Navidad.</p></div>
-        <div class="tapa"><div class="tapa-head">LA NACIÓN</div><p>Proyecciones de la economía para 2027.</p></div>
+      <div class="paper-card">
+        <div class="paper-masthead" style="background:#1d4ed8;">
+          <div class="paper-brand font-sans">PERSPECTIVA SUR</div>
+          <div class="paper-date">Jueves 24 Dic 2026 · Zona Sur</div>
+        </div>
+        <div class="paper-front">
+          <div class="paper-kicker" style="color:#1d4ed8;">Edición Impresa</div>
+          <div class="paper-headline">Comercios abrieron con horario corrido por Navidad</div>
+          <div class="paper-visual">PORTADA REGIONAL · SUR</div>
+          <div class="paper-cols"><div>• Horario del Tren Roca</div><div>• Viandas solidarias</div></div>
+        </div>
+        <div class="paper-footer">
+          <span>Edición digital</span>
+          <a class="btn-nota" style="margin-top:0;padding:5px 10px" href="https://www.perspectivasur.com/" target="_blank" rel="noopener">Ver tapa ›</a>
+        </div>
       </div>
-    </section>
-  </main>
 
-  <footer>Secretaría de Ambiente y GIRSU — Municipio de Quilmes</footer>
+      <div class="paper-card">
+        <div class="paper-masthead" style="background:#0e7490;">
+          <div class="paper-brand font-sans">PÁGINA/12</div>
+          <div class="paper-date">Jueves 24 Dic 2026 · Nacional</div>
+        </div>
+        <div class="paper-front">
+          <div class="paper-kicker" style="color:#0e7490;">Tapa del Día</div>
+          <div class="paper-headline">Operativo vial en Autovía 2 y Ruta 11 por Nochebuena</div>
+          <div class="paper-visual">EDICIÓN IMPRESA · PBA</div>
+          <div class="paper-cols"><div>• Alcohol cero en rutas</div><div>• Mesas solidarias</div></div>
+        </div>
+        <div class="paper-footer">
+          <span>Edición impresa</span>
+          <a class="btn-nota" style="margin-top:0;padding:5px 10px" href="https://www.pagina12.com.ar/edicion-impresa" target="_blank" rel="noopener">Ver tapa ›</a>
+        </div>
+      </div>
 
-  <script>
-    function filterCards() {
-      const q = document.getElementById('searchInput').value.toLowerCase();
-      const cards = document.querySelectorAll('.filterable');
-      let count = 0;
-      cards.forEach(c => {
-        const match = c.innerText.toLowerCase().includes(q);
-        c.style.display = match ? '' : 'none';
-        if (match) count++;
-      });
-      document.getElementById('searchCount').textContent = q ? (count + ' resultados') : '';
+      <div class="paper-card">
+        <div class="paper-masthead" style="background:#0369a1;">
+          <div class="paper-brand font-sans">TIEMPO ARGENTINO</div>
+          <div class="paper-date">Jueves 24 Dic 2026 · PBA</div>
+        </div>
+        <div class="paper-front">
+          <div class="paper-kicker" style="color:#0369a1;">Salud Pública</div>
+          <div class="paper-headline">Hospitales bonaerenses garantizan guardias en las fiestas</div>
+          <div class="paper-visual">PORTADA · BONAERENSE</div>
+          <div class="paper-cols"><div>• Cenas comunitarias</div><div>• Agenda verano 2027</div></div>
+        </div>
+        <div class="paper-footer">
+          <span>Edición digital</span>
+          <a class="btn-nota" style="margin-top:0;padding:5px 10px" href="https://www.tiempoar.com.ar/" target="_blank" rel="noopener">Ver tapa ›</a>
+        </div>
+      </div>
+
+      <div class="paper-card">
+        <div class="paper-masthead" style="background:#e11d48;">
+          <div class="paper-brand font-sans">MINUTOUNO</div>
+          <div class="paper-date">Jueves 24 Dic 2026 · AMBA</div>
+        </div>
+        <div class="paper-front">
+          <div class="paper-kicker" style="color:#e11d48;">Portada Matinal</div>
+          <div class="paper-headline">Tránsito fluido en los accesos en la jornada del 24</div>
+          <div class="paper-visual">EN VIVO · METROPOLITANA</div>
+          <div class="paper-cols"><div>• Nochebuena sin lluvias</div><div>• Cierre de supermercados</div></div>
+        </div>
+        <div class="paper-footer">
+          <span>Portada web</span>
+          <a class="btn-nota" style="margin-top:0;padding:5px 10px" href="https://www.minutouno.com/" target="_blank" rel="noopener">Ver tapa ›</a>
+        </div>
+      </div>
+
+      <div class="paper-card">
+        <div class="paper-masthead" style="background:#6d28d9;">
+          <div class="paper-brand font-sans">EL DESTAPE WEB</div>
+          <div class="paper-date">Jueves 24 Dic 2026 · Política</div>
+        </div>
+        <div class="paper-front">
+          <div class="paper-kicker" style="color:#6d28d9;">Tapa en Vivo</div>
+          <div class="paper-headline">Rige hoy el asueto administrativo con guardias activas</div>
+          <div class="paper-visual">NACIONAL · SERVICIOS</div>
+          <div class="paper-cols"><div>• Refuerzos en fronteras</div><div>• Saludos en Quilmes</div></div>
+        </div>
+        <div class="paper-footer">
+          <span>Portada web</span>
+          <a class="btn-nota" style="margin-top:0;padding:5px 10px" href="https://www.eldestapeweb.com/" target="_blank" rel="noopener">Ver tapa ›</a>
+        </div>
+      </div>
+
+      <div class="paper-card">
+        <div class="paper-masthead" style="background:#dc2626;">
+          <div class="paper-brand font-serif">CLARÍN</div>
+          <div class="paper-date">Jueves 24 Dic 2026 · Economía</div>
+        </div>
+        <div class="paper-front">
+          <div class="paper-kicker" style="color:#dc2626;">Edición Impresa</div>
+          <div class="paper-headline">Sin atención en bancos hoy y mañana: canales digitales</div>
+          <div class="paper-visual">FINANZAS · PAÍS</div>
+          <div class="paper-cols"><div>• Noche templada AMBA</div><div>• Movimiento en ferias</div></div>
+        </div>
+        <div class="paper-footer">
+          <span>Edición impresa</span>
+          <a class="btn-nota" style="margin-top:0;padding:5px 10px" href="https://www.clarin.com/edicion-impresa" target="_blank" rel="noopener">Ver tapa ›</a>
+        </div>
+      </div>
+
+      <div class="paper-card">
+        <div class="paper-masthead" style="background:#0f172a;">
+          <div class="paper-brand font-serif">LA NACIÓN</div>
+          <div class="paper-date">Jueves 24 Dic 2026 · Economía</div>
+        </div>
+        <div class="paper-front">
+          <div class="paper-kicker" style="color:#0f172a;">Tapa del Día</div>
+          <div class="paper-headline">Estaciones de servicio suspenden despacho de 22 a 06 hs</div>
+          <div class="paper-visual">COMBUSTIBLES · PAÍS</div>
+          <div class="paper-cols"><div>• Guardias emergencias</div><div>• Cierre supermercados</div></div>
+        </div>
+        <div class="paper-footer">
+          <span>Portada web</span>
+          <a class="btn-nota" style="margin-top:0;padding:5px 10px" href="https://www.lanacion.com.ar/" target="_blank" rel="noopener">Ver tapa ›</a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+</main>
+
+<footer class="inst-footer">
+  Secretaría de Ambiente y GIRSU — Municipio de Quilmes
+</footer>
+
+<script>
+  const searchInput = document.getElementById('liveSearch');
+  const searchCount = document.getElementById('searchCount');
+  searchInput.addEventListener('input', function () {
+    const query = this.value.toLowerCase().trim();
+    const cards = document.querySelectorAll('.searchable');
+    let visible = 0;
+    cards.forEach(card => {
+      const match = query === '' || card.textContent.toLowerCase().includes(query);
+      card.classList.toggle('hidden-card', !match);
+      if (match) visible++;
+    });
+    if (query === '') {
+      searchCount.style.display = 'none';
+    } else {
+      searchCount.style.display = 'inline-block';
+      searchCount.textContent = visible;
     }
-  </script>
+  });
+</script>
 </body>
 </html>
