@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Informe Diario de Prensa (26/12/2026 - Corte 16:26 hs) | Secretaría de Ambiente y GIRSU — Municipio de Quilmes</title>
+<title>Informe Diario de Prensa (26/12/2026 - Corte 16:35 hs) | Secretaría de Ambiente y GIRSU — Municipio de Quilmes</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -144,17 +144,11 @@
     font-size: 0.7rem; font-weight: 700; color: var(--violet-dark);
     background: var(--violet-soft); border: 1px solid var(--violet-border); padding: 4px 11px; border-radius: 999px;
   }
-  .subblock-title {
-    font-size: 0.76rem; font-weight: 800; color: var(--violet-dark); text-transform: uppercase;
-    letter-spacing: 0.45px; margin: 18px 0 12px; padding: 6px 12px;
-    background: var(--violet-soft); border-left: 3px solid var(--violet); border-radius: 0 8px 8px 0;
-  }
 
   .cards-grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
   .cards-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
-  .cards-grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
-  @media (max-width: 980px) { .cards-grid-3 { grid-template-columns: repeat(2, 1fr); } .cards-grid-4 { grid-template-columns: repeat(2, 1fr); } }
-  @media (max-width: 640px) { .cards-grid-2, .cards-grid-3, .cards-grid-4 { grid-template-columns: 1fr; } }
+  @media (max-width: 980px) { .cards-grid-3 { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 640px) { .cards-grid-2, .cards-grid-3 { grid-template-columns: 1fr; } }
 
   .editorial-card {
     background: var(--card-bg); border: 1px solid var(--violet-border); border-radius: 15px;
@@ -209,12 +203,7 @@
   }
   .btn-nota:hover { background: var(--violet); color: #ffffff; border-color: var(--violet); }
 
-  .sobria-note {
-    background: var(--violet-soft); border: 1px dashed var(--violet-border);
-    border-radius: 12px; padding: 11px 14px; font-size: 0.81rem; color: var(--text-secondary); margin-top: 14px;
-  }
-
-  .media-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 16px; }
+  .media-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
   @media (max-width: 980px) { .media-grid { grid-template-columns: repeat(3, 1fr); } }
   @media (max-width: 680px) { .media-grid { grid-template-columns: repeat(2, 1fr); } }
   @media (max-width: 420px) { .media-grid { grid-template-columns: 1fr; } }
@@ -275,7 +264,7 @@
     nav.sticky-nav, .header-actions { display: none !important; }
     main.container { max-width: 100%; margin: 6px auto; padding: 0; gap: 11px; }
     .hero-card, section.block { box-shadow: none !important; padding: 13px 14px; border-radius: 12px; break-inside: avoid; }
-    .section-header, .subblock-title { break-after: avoid; }
+    .section-header { break-after: avoid; }
     .editorial-card, .paper-card, .clima-box { break-inside: avoid; box-shadow: none !important; }
     .plate { min-height: 98px; padding: 12px 14px; }
     .media-grid { grid-template-columns: repeat(4, 1fr); gap: 5px; }
@@ -289,7 +278,7 @@
 <div class="top-bar">
   <div class="top-bar-inner">
     <a class="top-bar-link" href="https://www.quilmes.gov.ar/" target="_blank" rel="noopener">▸ QUILMES GOBIERNO · QUILMES.GOV.AR</a>
-    <span>26.12.2026 · CORTE 16:26 HS</span>
+    <span>26.12.2026 · CORTE 16:35 HS</span>
   </div>
 </div>
 
@@ -323,18 +312,18 @@
     <h1>Informe Diario de Prensa</h1>
     <div class="hero-date-row">
       <span class="hero-date">26.12.2026</span>
-      <span class="corte-badge">Edición Prueba · Corte 16:26 hs</span>
+      <span class="corte-badge">Prueba Cero · Corte 16:35 hs</span>
     </div>
-    <p class="hero-sub">Noticias publicadas hoy (últimas 24 hs) sin repeticiones entre secciones, para el <strong>Sec. Roberto Gaudio</strong>.</p>
+    <p class="hero-sub">Cobertura actualizada de hoy (últimas 24 hs), enlaces verificados y cero repeticiones, para el <strong>Sec. Roberto Gaudio</strong>.</p>
     <div class="kpi-grid" id="kpiGrid"></div>
   </div>
 
   <nav class="sticky-nav" aria-label="Navegación de secciones">
     <div class="nav-inner">
       <div class="nav-links" id="navLinks">
-        <a href="#sec-1" class="active">1. Claves de Hoy</a>
+        <a href="#sec-1" class="active">1. Claves (6)</a>
         <a href="#sec-2">2. Quilmes</a>
-        <a href="#sec-3">3. Redes y Medios</a>
+        <a href="#sec-3">3. Medios Activos</a>
         <a href="#sec-4">4. Provincia</a>
         <a href="#sec-5">5. Política</a>
         <a href="#sec-6">6. Economía</a>
@@ -352,19 +341,18 @@
 
   <section class="block" id="sec-1">
     <div class="section-header"><h2>1. Claves de Hoy (26/12/2026)</h2></div>
-    <div class="cards-grid-2" id="gridSec1"></div>
+    <div class="cards-grid-3" id="gridSec1"></div>
   </section>
 
   <section class="block" id="sec-2">
-    <div class="section-header"><h2>2. Quilmes (Actualidad y Ambiente)</h2></div>
+    <div class="section-header"><h2>2. Quilmes (Actualidad Local)</h2></div>
     <div class="cards-grid-2" id="gridSec2"></div>
-    <div class="sobria-note"><strong>Área Ambiente y GIRSU:</strong> Sin novedades institucionales publicadas en las últimas 24 horas (última actualización oficial: incorporación de 6 vehículos para Ambiente y GIRSU del 23/12/2026 y lanzamiento de Playas Limpias del 20/12/2026).</div>
   </section>
 
   <section class="block" id="sec-3">
     <div class="section-header">
-      <h2>3. Redes y Medios Monitoreados de Quilmes</h2>
-      <span class="monitor-badge">28 medios locales</span>
+      <h2>3. Medios Locales con Web Activa</h2>
+      <span class="monitor-badge">16 portales verificados</span>
     </div>
     <div class="media-grid" id="mediaGrid"></div>
   </section>
@@ -409,15 +397,15 @@
       { label: 'Temperatura AMBA', value: 'Mín. 18° / Máx. 30° C' },
       { label: 'Condición Quilmes', value: 'Soleado y cálido' },
       { label: 'Alertas SMN País', value: 'Roja calor/tormentas Norte' },
-      { label: 'Fecha de Corte', value: 'Sáb. 26/12/2026 · 16:26 hs' }
+      { label: 'Fecha de Corte', value: 'Sáb. 26/12/2026 · 16:35 hs' }
     ],
     clima: [
       { title: 'Estado en Quilmes / AMBA', text: 'Sábado 26 de diciembre soleado y cálido, menos húmedo, con mínima de 18 °C y máxima de 30 °C según el SMN.' },
       { title: 'Alertas Nacionales (SMN)', text: 'Alerta roja por calor extremo (hasta 39 °C) en Salta, Jujuy, Chaco y Santiago del Estero.' },
       { title: 'Tormentas en el Norte', text: 'Aviso rojo por tormentas en Tucumán, Salta y Jujuy con acumulados de 100 a 150 milímetros.' },
-      { title: 'Fuente Oficial', text: 'Consulta completa del reporte meteorológico del sábado 26/12/2026 en MediosAZ / SMN.' }
+      { title: 'Fuente Oficial', text: 'Reporte meteorológico actualizado del sábado 26/12/2026.' }
     ],
-    medios28: [
+    mediosActivos: [
       { name: 'Perspectiva Sur', kind: 'Gráfico', url: 'https://www.perspectivasur.com/', destacado: true },
       { name: 'Diario El Sol', kind: 'Gráfico', url: 'https://elsolnoticias.com.ar/', destacado: true },
       { name: 'El Quilmeño (Popular)', kind: 'Gráfico', url: 'https://www.diariopopular.com.ar/el-quilmeno', destacado: true },
@@ -428,28 +416,17 @@
       { name: 'Quilmes a Diario', kind: 'Web', url: 'https://quilmesadiario.com.ar/' },
       { name: 'La Noticia de Quilmes', kind: 'Web', url: 'https://lanoticiadequilmes.com.ar/' },
       { name: 'El Día Quilmes', kind: 'Web', url: 'https://www.eldia.com/quilmes' },
-      { name: 'FM Sur', kind: 'Radio', url: 'https://fmsur889.com.ar/' },
       { name: 'Periódico El Progreso', kind: 'Web', url: 'https://periodicoelprogreso.com/' },
       { name: 'Infosur Diario', kind: 'Web', url: 'https://infosurdiario.com.ar/' },
       { name: 'Diario Conurbano', kind: 'Web', url: 'https://diarioconurbano.com.ar/' },
       { name: 'UNQ Radio 91.5', kind: 'Radio', url: 'https://radio.unq.edu.ar/' },
       { name: 'La Noticia Sur', kind: 'Web', url: 'https://lanoticiasur.com.ar/' },
-      { name: 'La Mirada de Quilmes Oeste', kind: 'Redes', url: 'https://www.instagram.com/lamiradadequilmesoeste/' },
-      { name: 'Bernal TV', kind: 'Redes', url: 'https://www.instagram.com/bernaltv/' },
-      { name: 'Crónica FMQ', kind: 'Redes', url: 'https://www.facebook.com/cronicafmq/' },
-      { name: 'El Suburbano Digital', kind: 'Redes', url: 'https://www.facebook.com/elsuburbanodigital/' },
-      { name: 'La Matriz Noticias', kind: 'Redes', url: 'https://www.facebook.com/lamatriznoticias/' },
-      { name: 'Soy Quilmes', kind: 'Redes', url: 'https://www.instagram.com/soyquilmes/' },
-      { name: 'Quilmes Ahora', kind: 'Redes', url: 'https://www.facebook.com/quilmesahora/' },
-      { name: 'Portal Sur', kind: 'Redes', url: 'https://www.facebook.com/portalsurquilmes/' },
-      { name: 'Cuatro Medios', kind: 'Redes', url: 'https://www.facebook.com/cuatromedios/' },
-      { name: 'Radio Ahijuna 94.7', kind: 'Radio', url: 'https://ahijuna.fm/' },
-      { name: 'Radio Quilmes FM 106.5', kind: 'Radio', url: 'https://www.facebook.com/radioquilmes1065/' },
-      { name: 'El Megáfono de Quilmes', kind: 'Redes', url: 'https://www.facebook.com/elmegafonodequilmes/' }
+      { name: 'Radio Ahijuna 94.7', kind: 'Radio', url: 'https://ahijuna.fm/' }
     ],
     sec1: [
       { icon: 'city', color: '#6b4687', color2: '#39224d', tag: 'QUILMES', shortMeta: 'Hoy 12:10 hs', plateTitle: 'Quilmes amaneció con nuevos afiches contra las políticas de Milei', meta: 'Quilmes · Perspectiva Sur', title: 'CARTELES EN EL DISTRITO POR EL CIERRE DE 1.790 INDUSTRIAS Y COMERCIOS', summary: 'Las piezas sin firma aparecieron en distintas zonas de Quilmes atribuyendo el impacto a los tres años de gestión nacional.', url: 'https://www.perspectivasur.com/1048366234-quilmes-amanecio-con-nuevos-afiches-contra-las-politicas-de-milei' },
-      { icon: 'chart', color: '#b91c1c', color2: '#631010', tag: 'ECONOMÍA', shortMeta: 'Hoy 00:05 hs', plateTitle: 'Más de la mitad de los hogares recurrió a ahorros o ayuda en 2026', meta: 'Economía · El Destape Web', title: 'EL 75% DE LOS ARGENTINOS NO SE IRÁ DE VACACIONES ESTE VERANO', summary: 'Los hogares de ingresos medios debieron vender pertenencias o endeudarse para afrontar los gastos mensuales.', url: 'https://www.eldestapeweb.com/economia/mitad-hogares-argentinos-recurrio-ahorros-ventas-ayuda-llegar-fin-mes-2026-20261226000544' }
+      { icon: 'chart', color: '#b91c1c', color2: '#631010', tag: 'ECONOMÍA', shortMeta: 'Hoy 00:05 hs', plateTitle: 'Más de la mitad de los hogares recurrió a ahorros o ayuda en 2026', meta: 'Economía · El Destape Web', title: 'EL 75% DE LOS ARGENTINOS NO SE IRÁ DE VACACIONES ESTE VERANO', summary: 'Los hogares de ingresos medios debieron vender pertenencias o endeudarse para afrontar los gastos mensuales.', url: 'https://www.eldestapeweb.com/economia/mitad-hogares-argentinos-recurrio-ahorros-ventas-ayuda-llegar-fin-mes-2026-20261226000544' },
+      { icon: 'chart', color: '#0f766e', color2: '#083d39', tag: 'C5N', shortMeta: 'Hoy 26/12', plateTitle: 'Dólar hoy y dólar blue: a cuánto cotizan este 26 de diciembre', meta: 'Economía · C5N', title: 'COTIZACIONES DE HOY EN EL CIERRE DE DICIEMBRE', summary: 'Seguimiento en vivo de la cotización del dólar oficial, blue y financieros este sábado 26 de diciembre de 2026.', url: 'https://www.c5n.com/economia/dolar-hoy-dolar-blue-hoy-cuanto-cotiza-el-26-diciembre-n258109' }
     ],
     sec2: [
       { icon: 'city', color: '#1d4ed8', color2: '#0f286e', tag: 'QUILMES', shortMeta: 'Hoy 15:00 hs', plateTitle: 'Violento choque en República del Líbano y Larrea', meta: 'Quilmes · Hecho en Quilmes', title: 'UN AUTO TERMINÓ INCRUSTADO CONTRA LA PUERTA DE UNA CASA', summary: 'El siniestro ocurrió este sábado 26 de diciembre en la esquina de República del Líbano y Larrea.', url: 'https://hechoenquilmes.com/2026/12/26/violento-choque-en-republica-del-libano-y-larrea-un-auto-termino-incrustado-contra-la-puerta-de-una-casa/' }
@@ -461,7 +438,7 @@
       { icon: 'doc', color: '#4c2d66', color2: '#231333', tag: 'EL DESTAPE', shortMeta: 'Hoy 13:37 hs', plateTitle: 'Milei y sus medidas de Gobierno en vivo este sábado 26/12', meta: 'Política · El Destape Web', title: 'AGENDA OFICIAL, CGT, ENCUESTA DE NAVIDAD Y DESIGNACIONES JUDICIALES', summary: 'Jorge Sola llamó a “resetear” la estrategia de la CGT; una encuesta mostró que el 66% está insatisfecho con el rumbo del país.', url: 'https://www.eldestapeweb.com/politica/milei-medidas-gobierno-vivo-hoy-sabado-26-diciembre-2026-ultimas-noticias-anuncios-oficiales-decisiones-politicas-repercusiones-argentina-20261226100114' }
     ],
     sec6: [
-      { icon: 'chart', color: '#0f766e', color2: '#083d39', tag: 'TIEMPO AR', shortMeta: 'Hoy 08:20 hs', plateTitle: 'Navidad con freno de mano: el consumo empató al 2025', meta: 'Economía · Tiempo Argentino', title: 'LAS VENTAS SUBIERON APENAS 0,1% INTERANUAL SEGÚN CAME', summary: 'Entre la prudencia y el uso de tarjetas de crédito, la Navidad no logró reactivar el comercio minorista. Electrodomésticos cayó más de 17%.', url: 'https://www.tiempoar.com.ar/ta_article/navidad-con-freno-de-mano-el-consumo-empato-al-2025-bajo-el-ajuste-de-milei/' }
+      { icon: 'chart', color: '#0369a1', color2: '#063652', tag: 'TIEMPO AR', shortMeta: 'Hoy 08:20 hs', plateTitle: 'Navidad con freno de mano: el consumo empató al 2025', meta: 'Economía · Tiempo Argentino', title: 'LAS VENTAS SUBIERON APENAS 0,1% INTERANUAL SEGÚN CAME', summary: 'Entre la prudencia y el uso de tarjetas de crédito, la Navidad no logró reactivar el comercio minorista. Electrodomésticos cayó más de 17%.', url: 'https://www.tiempoar.com.ar/ta_article/navidad-con-freno-de-mano-el-consumo-empato-al-2025-bajo-el-ajuste-de-milei/' }
     ],
     tapas12: [
       { name: 'Diario El Sol', color: '#b91c1c', color2: '#7f1d1d', kicker: 'ZONA SUR', edition: 'Local', headline: 'Edición de hoy en Quilmes y la región', sub: 'Acceso directo a la portada.', tag: 'Zona Sur', url: 'https://elsolnoticias.com.ar/' },
@@ -545,7 +522,7 @@
   renderCards('gridSec6', INFORME_DATA.sec6);
 
   const mediaGrid = document.getElementById('mediaGrid');
-  INFORME_DATA.medios28.forEach(m => {
+  INFORME_DATA.mediosActivos.forEach(m => {
     const a = document.createElement('a');
     a.className = 'media-pill searchable' + (m.destacado ? ' destacado' : '');
     a.href = m.url;
