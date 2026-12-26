@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Informe Diario de Prensa (26/12/2026 - Corte 16:15 hs) | Secretaría de Ambiente y GIRSU — Municipio de Quilmes</title>
+<title>Informe Diario de Prensa (26/12/2026 - Corte 16:20 hs) | Secretaría de Ambiente y GIRSU — Municipio de Quilmes</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -36,7 +36,6 @@
     text-rendering: optimizeLegibility;
   }
 
-  /* BARRA SUPERIOR */
   .top-bar {
     background: linear-gradient(90deg, var(--violet-dark) 0%, var(--violet) 100%);
     color: #ffffff;
@@ -57,7 +56,6 @@
   .top-bar-link { color: #ffffff; text-decoration: none; }
   .top-bar-link:hover { text-decoration: underline; }
 
-  /* CABECERA */
   header.inst-header {
     background: var(--card-bg);
     border-bottom: 1px solid var(--border-light);
@@ -73,368 +71,142 @@
     gap: 12px;
   }
   .logo-wrap { display: flex; align-items: center; gap: 11px; text-decoration: none; }
-  .logo-text strong {
-    display: block;
-    font-size: 1.16rem;
-    font-weight: 800;
-    color: var(--text-main);
-    letter-spacing: 0.5px;
-    line-height: 1;
-  }
-  .logo-text span {
-    display: block;
-    font-size: 0.62rem;
-    font-weight: 600;
-    color: var(--text-muted);
-    letter-spacing: 2.5px;
-    margin-top: 3px;
-  }
+  .logo-text strong { display: block; font-size: 1.16rem; font-weight: 800; color: var(--text-main); letter-spacing: 0.5px; line-height: 1; }
+  .logo-text span { display: block; font-size: 0.62rem; font-weight: 600; color: var(--text-muted); letter-spacing: 2.5px; margin-top: 3px; }
   .header-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
   .btn-icon, .btn-primary {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    border-radius: 10px;
-    padding: 8px 14px;
-    font-family: inherit;
-    font-size: 0.77rem;
-    font-weight: 700;
-    cursor: pointer;
-    transition: all 0.16s ease;
+    display: inline-flex; align-items: center; gap: 6px; border-radius: 10px;
+    padding: 8px 14px; font-family: inherit; font-size: 0.77rem; font-weight: 700;
+    cursor: pointer; transition: all 0.16s ease;
   }
-  .btn-icon {
-    background: var(--card-bg);
-    border: 1px solid var(--violet-border);
-    color: var(--violet-dark);
-  }
+  .btn-icon { background: var(--card-bg); border: 1px solid var(--violet-border); color: var(--violet-dark); }
   .btn-icon:hover { background: var(--violet-soft); border-color: var(--violet); }
-  .btn-primary {
-    background: var(--violet);
-    color: #ffffff;
-    border: 1px solid var(--violet);
-  }
+  .btn-primary { background: var(--violet); color: #ffffff; border: 1px solid var(--violet); }
   .btn-primary:hover { background: var(--violet-hover); border-color: var(--violet-hover); }
 
-  /* CONTENEDOR */
   main.container {
-    max-width: 1180px;
-    margin: 22px auto;
-    padding: 0 16px 56px;
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
+    max-width: 1180px; margin: 22px auto; padding: 0 16px 56px;
+    display: flex; flex-direction: column; gap: 20px;
   }
 
-  /* HERO */
   .hero-card {
-    background: var(--card-bg);
-    border: 1px solid var(--violet-border);
-    border-radius: 18px;
-    padding: 26px;
-    box-shadow: var(--shadow-sm);
-    position: relative;
-    overflow: hidden;
+    background: var(--card-bg); border: 1px solid var(--violet-border);
+    border-radius: 18px; padding: 26px; box-shadow: var(--shadow-sm);
+    position: relative; overflow: hidden;
   }
   .hero-card::before {
-    content: "";
-    position: absolute;
-    top: 0; left: 0; right: 0;
-    height: 4px;
+    content: ""; position: absolute; top: 0; left: 0; right: 0; height: 4px;
     background: linear-gradient(90deg, var(--violet-dark), var(--violet), #166534);
   }
-  .hero-eyebrow {
-    font-size: 0.78rem;
-    font-weight: 700;
-    color: var(--text-muted);
-    margin-bottom: 8px;
-  }
+  .hero-eyebrow { font-size: 0.78rem; font-weight: 700; color: var(--text-muted); margin-bottom: 8px; }
   .hero-eyebrow .muni { color: var(--violet); }
   .hero-eyebrow .sec { color: var(--green-inst); }
-  .hero-card h1 {
-    font-size: clamp(1.55rem, 2.8vw, 2.15rem);
-    font-weight: 800;
-    color: var(--text-main);
-    line-height: 1.14;
-    letter-spacing: -0.4px;
-  }
-  .hero-date-row {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    flex-wrap: wrap;
-    margin-top: 6px;
-  }
+  .hero-card h1 { font-size: clamp(1.55rem, 2.8vw, 2.15rem); font-weight: 800; color: var(--text-main); line-height: 1.14; letter-spacing: -0.4px; }
+  .hero-date-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 6px; }
   .hero-date { font-size: 1.25rem; font-weight: 800; color: var(--violet); }
   .corte-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-    font-size: 0.7rem;
-    font-weight: 800;
-    text-transform: uppercase;
-    letter-spacing: 0.4px;
-    color: var(--violet-dark);
-    background: var(--violet-soft);
-    border: 1px solid var(--violet-border);
-    padding: 4px 11px;
-    border-radius: 999px;
+    display: inline-flex; align-items: center; gap: 5px; font-size: 0.7rem; font-weight: 800;
+    text-transform: uppercase; letter-spacing: 0.4px; color: var(--violet-dark);
+    background: var(--violet-soft); border: 1px solid var(--violet-border);
+    padding: 4px 11px; border-radius: 999px;
   }
   .hero-sub { font-size: 0.9rem; color: var(--text-secondary); margin-top: 8px; }
 
-  .kpi-grid {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 10px;
-    margin-top: 18px;
-    padding-top: 16px;
-    border-top: 1px solid var(--border-light);
-  }
+  .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--border-light); }
   @media (max-width: 780px) { .kpi-grid { grid-template-columns: repeat(2, 1fr); } }
-  .kpi-item {
-    background: var(--violet-soft);
-    border: 1px solid var(--violet-border);
-    border-radius: 12px;
-    padding: 11px 13px;
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-  }
-  .kpi-item span {
-    font-size: 0.63rem;
-    text-transform: uppercase;
-    color: var(--text-muted);
-    font-weight: 700;
-    letter-spacing: 0.45px;
-  }
+  .kpi-item { background: var(--violet-soft); border: 1px solid var(--violet-border); border-radius: 12px; padding: 11px 13px; display: flex; flex-direction: column; gap: 2px; }
+  .kpi-item span { font-size: 0.63rem; text-transform: uppercase; color: var(--text-muted); font-weight: 700; letter-spacing: 0.45px; }
   .kpi-item strong { color: var(--text-main); font-size: 0.85rem; font-weight: 800; }
 
-  /* NAVEGACIÓN FIJA + BUSCADOR */
   nav.sticky-nav {
-    position: sticky;
-    top: 8px;
-    z-index: 40;
-    background: rgba(255, 255, 255, 0.96);
-    backdrop-filter: blur(10px);
-    border: 1px solid var(--violet-border);
-    border-radius: 14px;
-    padding: 8px 12px;
-    box-shadow: var(--shadow-sm);
+    position: sticky; top: 8px; z-index: 40;
+    background: rgba(255, 255, 255, 0.96); backdrop-filter: blur(10px);
+    border: 1px solid var(--violet-border); border-radius: 14px; padding: 8px 12px; box-shadow: var(--shadow-sm);
   }
   .nav-inner { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-  .nav-links {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    overflow-x: auto;
-    white-space: nowrap;
-    scrollbar-width: none;
-  }
+  .nav-links { display: flex; align-items: center; gap: 6px; overflow-x: auto; white-space: nowrap; scrollbar-width: none; }
   .nav-links::-webkit-scrollbar { display: none; }
   .nav-links a {
-    text-decoration: none;
-    color: var(--violet-dark);
-    font-size: 0.74rem;
-    font-weight: 700;
-    padding: 6px 12px;
-    border-radius: 9px;
-    background: transparent;
-    flex-shrink: 0;
-    transition: all 0.14s ease;
+    text-decoration: none; color: var(--violet-dark); font-size: 0.74rem; font-weight: 700;
+    padding: 6px 12px; border-radius: 9px; background: transparent; flex-shrink: 0; transition: all 0.14s ease;
   }
   .nav-links a:hover, .nav-links a.active { background: var(--violet); color: #ffffff; }
   .search-box { position: relative; min-width: 230px; flex-shrink: 0; }
   .search-box input {
-    width: 100%;
-    padding: 7px 46px 7px 12px;
-    border: 1px solid var(--violet-border);
-    border-radius: 9px;
-    font-family: inherit;
-    font-size: 0.79rem;
-    background: var(--bg-page);
-    color: var(--text-main);
-    outline: none;
+    width: 100%; padding: 7px 46px 7px 12px; border: 1px solid var(--violet-border); border-radius: 9px;
+    font-family: inherit; font-size: 0.79rem; background: var(--bg-page); color: var(--text-main); outline: none;
   }
-  .search-box input:focus {
-    background: var(--card-bg);
-    border-color: var(--violet);
-    box-shadow: 0 0 0 3px rgba(121, 82, 150, 0.12);
-  }
+  .search-box input:focus { background: var(--card-bg); border-color: var(--violet); box-shadow: 0 0 0 3px rgba(121, 82, 150, 0.12); }
   .search-count {
-    position: absolute;
-    right: 7px;
-    top: 50%;
-    transform: translateY(-50%);
-    font-size: 0.66rem;
-    font-weight: 800;
-    color: #ffffff;
-    background: var(--violet);
-    padding: 1px 7px;
-    border-radius: 999px;
-    display: none;
+    position: absolute; right: 7px; top: 50%; transform: translateY(-50%);
+    font-size: 0.66rem; font-weight: 800; color: #ffffff; background: var(--violet);
+    padding: 1px 7px; border-radius: 999px; display: none;
   }
-  @media (max-width: 820px) {
-    .nav-inner { flex-direction: column; align-items: stretch; }
-    .search-box { width: 100%; }
-  }
+  @media (max-width: 820px) { .nav-inner { flex-direction: column; align-items: stretch; } .search-box { width: 100%; } }
 
-  /* SECCIONES */
   section.block {
-    background: var(--card-bg);
-    border: 1px solid var(--violet-border);
-    border-radius: 18px;
-    padding: 22px 24px;
-    box-shadow: var(--shadow-sm);
-    scroll-margin-top: 86px;
+    background: var(--card-bg); border: 1px solid var(--violet-border);
+    border-radius: 18px; padding: 22px 24px; box-shadow: var(--shadow-sm); scroll-margin-top: 86px;
   }
   @media (max-width: 640px) { section.block { padding: 16px; } }
   .section-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-bottom: 16px;
-    padding-bottom: 10px;
-    border-bottom: 2px solid var(--violet-soft);
+    display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+    margin-bottom: 16px; padding-bottom: 10px; border-bottom: 2px solid var(--violet-soft);
   }
-  .section-header h2 {
-    font-size: 0.98rem;
-    font-weight: 800;
-    color: var(--violet-dark);
-    text-transform: uppercase;
-    letter-spacing: 0.35px;
-  }
+  .section-header h2 { font-size: 0.98rem; font-weight: 800; color: var(--violet-dark); text-transform: uppercase; letter-spacing: 0.35px; }
   .monitor-badge {
-    font-size: 0.7rem;
-    font-weight: 700;
-    color: var(--violet-dark);
-    background: var(--violet-soft);
-    border: 1px solid var(--violet-border);
-    padding: 4px 11px;
-    border-radius: 999px;
+    font-size: 0.7rem; font-weight: 700; color: var(--violet-dark);
+    background: var(--violet-soft); border: 1px solid var(--violet-border); padding: 4px 11px; border-radius: 999px;
   }
   .subblock-title {
-    font-size: 0.76rem;
-    font-weight: 800;
-    color: var(--violet-dark);
-    text-transform: uppercase;
-    letter-spacing: 0.45px;
-    margin: 18px 0 12px;
-    padding: 6px 12px;
-    background: var(--violet-soft);
-    border-left: 3px solid var(--violet);
-    border-radius: 0 8px 8px 0;
+    font-size: 0.76rem; font-weight: 800; color: var(--violet-dark); text-transform: uppercase;
+    letter-spacing: 0.45px; margin: 18px 0 12px; padding: 6px 12px;
+    background: var(--violet-soft); border-left: 3px solid var(--violet); border-radius: 0 8px 8px 0;
   }
 
-  /* GRILLAS */
   .cards-grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
   .cards-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
   .cards-grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
-  @media (max-width: 980px) {
-    .cards-grid-3 { grid-template-columns: repeat(2, 1fr); }
-    .cards-grid-4 { grid-template-columns: repeat(2, 1fr); }
-  }
-  @media (max-width: 640px) {
-    .cards-grid-2, .cards-grid-3, .cards-grid-4 { grid-template-columns: 1fr; }
-  }
+  @media (max-width: 980px) { .cards-grid-3 { grid-template-columns: repeat(2, 1fr); } .cards-grid-4 { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 640px) { .cards-grid-2, .cards-grid-3, .cards-grid-4 { grid-template-columns: 1fr; } }
 
-  /* TARJETA EDITORIAL */
   .editorial-card {
-    background: var(--card-bg);
-    border: 1px solid var(--violet-border);
-    border-radius: 15px;
-    overflow: hidden;
-    display: flex;
-    flex-direction: column;
+    background: var(--card-bg); border: 1px solid var(--violet-border); border-radius: 15px;
+    overflow: hidden; display: flex; flex-direction: column;
     transition: border-color 0.16s ease, box-shadow 0.16s ease, transform 0.16s ease;
   }
-  .editorial-card:hover {
-    border-color: var(--violet);
-    box-shadow: var(--shadow-md);
-    transform: translateY(-2px);
-  }
+  .editorial-card:hover { border-color: var(--violet); box-shadow: var(--shadow-md); transform: translateY(-2px); }
   .plate {
-    position: relative;
-    padding: 16px 18px 18px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    gap: 12px;
-    color: #ffffff;
-    min-height: 124px;
-    overflow: hidden;
+    position: relative; padding: 16px 18px 18px; display: flex; flex-direction: column;
+    justify-content: space-between; gap: 12px; color: #ffffff; min-height: 124px; overflow: hidden;
   }
   .plate::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background:
-      radial-gradient(circle at 92% 12%, rgba(255,255,255,0.24) 0%, transparent 45%),
-      linear-gradient(180deg, rgba(255,255,255,0.08) 0%, rgba(0,0,0,0.16) 100%);
+    content: ""; position: absolute; inset: 0;
+    background: radial-gradient(circle at 92% 12%, rgba(255,255,255,0.24) 0%, transparent 45%),
+                linear-gradient(180deg, rgba(255,255,255,0.08) 0%, rgba(0,0,0,0.16) 100%);
     pointer-events: none;
   }
   .plate::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background-image:
-      linear-gradient(rgba(255,255,255,0.07) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(255,255,255,0.07) 1px, transparent 1px);
+    content: ""; position: absolute; inset: 0;
+    background-image: linear-gradient(rgba(255,255,255,0.07) 1px, transparent 1px),
+                      linear-gradient(90deg, rgba(255,255,255,0.07) 1px, transparent 1px);
     background-size: 22px 22px;
     mask-image: radial-gradient(circle at 80% 30%, black 15%, transparent 80%);
     -webkit-mask-image: radial-gradient(circle at 80% 30%, black 15%, transparent 80%);
     pointer-events: none;
   }
-  .plate-watermark {
-    position: absolute;
-    right: -12px;
-    bottom: -14px;
-    width: 84px;
-    height: 84px;
-    opacity: 0.14;
-    pointer-events: none;
-    z-index: 0;
-  }
+  .plate-watermark { position: absolute; right: -12px; bottom: -14px; width: 84px; height: 84px; opacity: 0.14; pointer-events: none; z-index: 0; }
   .plate-watermark svg { width: 100%; height: 100%; }
-  .plate-top {
-    position: relative;
-    z-index: 1;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-  }
+  .plate-top { position: relative; z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
   .plate-kicker-wrap {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    background: rgba(255,255,255,0.16);
-    border: 1px solid rgba(255,255,255,0.28);
-    padding: 3px 9px 3px 5px;
-    border-radius: 999px;
-    backdrop-filter: blur(4px);
+    display: inline-flex; align-items: center; gap: 6px;
+    background: rgba(255,255,255,0.16); border: 1px solid rgba(255,255,255,0.28);
+    padding: 3px 9px 3px 5px; border-radius: 999px; backdrop-filter: blur(4px);
   }
-  .plate-icon {
-    width: 20px;
-    height: 20px;
-    border-radius: 50%;
-    background: rgba(255,255,255,0.22);
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-  }
+  .plate-icon { width: 20px; height: 20px; border-radius: 50%; background: rgba(255,255,255,0.22); display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
   .plate-kicker { font-size: 0.63rem; font-weight: 800; letter-spacing: 0.65px; text-transform: uppercase; }
   .plate-time { font-size: 0.66rem; font-weight: 700; color: rgba(255, 255, 255, 0.92); white-space: nowrap; }
-  .plate-display {
-    position: relative;
-    z-index: 1;
-    font-size: 1.04rem;
-    font-weight: 800;
-    line-height: 1.24;
-    letter-spacing: -0.2px;
-    text-shadow: 0 1px 2px rgba(0,0,0,0.18);
-  }
+  .plate-display { position: relative; z-index: 1; font-size: 1.04rem; font-weight: 800; line-height: 1.24; letter-spacing: -0.2px; text-shadow: 0 1px 2px rgba(0,0,0,0.18); }
 
   .card-body { padding: 14px 16px 15px; display: flex; flex-direction: column; gap: 7px; flex-grow: 1; }
   .card-meta { font-size: 0.69rem; font-weight: 700; color: var(--violet); text-transform: uppercase; letter-spacing: 0.3px; }
@@ -444,212 +216,82 @@
   .card-source-domain { font-size: 0.68rem; color: var(--text-muted); font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
   .btn-nota {
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-    padding: 6px 13px;
-    background: var(--violet-soft);
-    color: var(--violet-dark);
-    border: 1px solid var(--violet-border);
-    border-radius: 8px;
-    text-decoration: none;
-    font-size: 0.72rem;
-    font-weight: 800;
-    transition: all 0.15s ease;
-    white-space: nowrap;
-    flex-shrink: 0;
+    display: inline-flex; align-items: center; gap: 5px; padding: 6px 13px;
+    background: var(--violet-soft); color: var(--violet-dark); border: 1px solid var(--violet-border);
+    border-radius: 8px; text-decoration: none; font-size: 0.72rem; font-weight: 800;
+    transition: all 0.15s ease; white-space: nowrap; flex-shrink: 0;
   }
   .btn-nota:hover { background: var(--violet); color: #ffffff; border-color: var(--violet); }
 
   .sobria-note {
-    background: var(--violet-soft);
-    border: 1px dashed var(--violet-border);
-    border-radius: 12px;
-    padding: 11px 14px;
-    font-size: 0.81rem;
-    color: var(--text-secondary);
-    margin-top: 14px;
+    background: var(--violet-soft); border: 1px dashed var(--violet-border);
+    border-radius: 12px; padding: 11px 14px; font-size: 0.81rem; color: var(--text-secondary); margin-top: 14px;
   }
 
-  /* 28 MEDIOS LOCALES */
-  .media-grid {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 8px;
-    margin-bottom: 16px;
-  }
+  .media-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 16px; }
   @media (max-width: 980px) { .media-grid { grid-template-columns: repeat(3, 1fr); } }
   @media (max-width: 680px) { .media-grid { grid-template-columns: repeat(2, 1fr); } }
   @media (max-width: 420px) { .media-grid { grid-template-columns: 1fr; } }
 
   .media-pill {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 6px;
-    text-decoration: none;
-    background: var(--violet-soft);
-    border: 1px solid var(--violet-border);
-    border-left: 3px solid var(--violet);
-    padding: 7px 10px;
-    border-radius: 8px;
-    min-width: 0;
-    transition: all 0.14s ease;
+    display: flex; align-items: center; justify-content: space-between; gap: 6px;
+    text-decoration: none; background: var(--violet-soft); border: 1px solid var(--violet-border);
+    border-left: 3px solid var(--violet); padding: 7px 10px; border-radius: 8px; min-width: 0; transition: all 0.14s ease;
   }
-  .media-pill.destacado {
-    background: #ffffff;
-    border-color: var(--violet);
-    border-left-width: 4px;
-  }
+  .media-pill.destacado { background: #ffffff; border-color: var(--violet); border-left-width: 4px; }
   .media-pill-name { font-size: 0.72rem; font-weight: 700; color: var(--violet-dark); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .media-pill-tag { font-size: 0.6rem; font-weight: 700; color: var(--text-muted); background: #ffffff; border: 1px solid var(--violet-border); padding: 1px 5px; border-radius: 4px; flex-shrink: 0; }
   .media-pill:hover { background: var(--violet); border-color: var(--violet); }
   .media-pill:hover .media-pill-name { color: #ffffff; }
   .media-pill:hover .media-pill-tag { background: rgba(255,255,255,0.16); border-color: rgba(255,255,255,0.28); color: #ffffff; }
 
-  /* COBERTURA POR MUNICIPIO (ZONA SUR) */
   .muni-card {
-    background: var(--card-bg);
-    border: 1px solid var(--violet-border);
-    border-radius: 12px;
-    padding: 13px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    gap: 10px;
-    min-height: 126px;
-    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    background: var(--card-bg); border: 1px solid var(--violet-border); border-radius: 12px;
+    padding: 13px; display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
+    min-height: 126px; transition: border-color 0.15s ease, box-shadow 0.15s ease;
   }
   .muni-card:hover { border-color: var(--violet); box-shadow: var(--shadow-sm); }
   .muni-badge { font-size: 0.66rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.55px; margin-bottom: 3px; }
   .muni-head { font-size: 0.92rem; font-weight: 800; color: var(--text-main); line-height: 1.24; }
   .muni-src { font-size: 0.71rem; color: var(--text-muted); font-weight: 600; margin-top: 2px; }
 
-  /* CLIMA */
   .clima-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
   @media (max-width: 820px) { .clima-grid { grid-template-columns: repeat(2, 1fr); } }
   @media (max-width: 480px) { .clima-grid { grid-template-columns: 1fr; } }
   .clima-box {
-    background: var(--violet-soft);
-    border: 1px solid var(--violet-border);
-    border-left: 3px solid var(--violet);
-    border-radius: 11px;
-    padding: 12px 14px;
-    font-size: 0.8rem;
-    color: var(--text-secondary);
+    background: var(--violet-soft); border: 1px solid var(--violet-border); border-left: 3px solid var(--violet);
+    border-radius: 11px; padding: 12px 14px; font-size: 0.8rem; color: var(--text-secondary);
   }
-  .clima-box strong {
-    display: block;
-    font-size: 0.66rem;
-    color: var(--violet-dark);
-    text-transform: uppercase;
-    letter-spacing: 0.45px;
-    margin-bottom: 4px;
-  }
+  .clima-box strong { display: block; font-size: 0.66rem; color: var(--violet-dark); text-transform: uppercase; letter-spacing: 0.45px; margin-bottom: 4px; }
 
-  /* SECCIÓN 8: TAPAS (12 MEDIOS EN GRILLA 3x4) */
-  .tapas-grid {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 13px;
-  }
+  .tapas-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 13px; }
   @media (max-width: 1020px) { .tapas-grid { grid-template-columns: repeat(3, 1fr); } }
   @media (max-width: 760px) { .tapas-grid { grid-template-columns: repeat(2, 1fr); } }
   @media (max-width: 480px) { .tapas-grid { grid-template-columns: 1fr; } }
 
   .paper-card {
-    background: var(--card-bg);
-    border: 1px solid var(--violet-border);
-    border-radius: 14px;
-    overflow: hidden;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
+    background: var(--card-bg); border: 1px solid var(--violet-border); border-radius: 14px;
+    overflow: hidden; display: flex; flex-direction: column; justify-content: space-between;
     transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
   }
-  .paper-card:hover {
-    transform: translateY(-2px);
-    box-shadow: var(--shadow-md);
-    border-color: var(--violet);
-  }
-  .paper-masthead {
-    padding: 14px 14px 12px;
-    color: #ffffff;
-    position: relative;
-    overflow: hidden;
-  }
-  .paper-masthead::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(135deg, rgba(255,255,255,0.2) 0%, rgba(0,0,0,0.18) 100%);
-    pointer-events: none;
-  }
+  .paper-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); border-color: var(--violet); }
+  .paper-masthead { padding: 14px 14px 12px; color: #ffffff; position: relative; overflow: hidden; }
+  .paper-masthead::after { content: ""; position: absolute; inset: 0; background: linear-gradient(135deg, rgba(255,255,255,0.2) 0%, rgba(0,0,0,0.18) 100%); pointer-events: none; }
   .paper-masthead-top {
-    position: relative;
-    z-index: 1;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 6px;
-    font-size: 0.58rem;
-    font-weight: 700;
-    letter-spacing: 0.65px;
-    text-transform: uppercase;
-    opacity: 0.94;
-    margin-bottom: 5px;
-    padding-bottom: 4px;
-    border-bottom: 1px solid rgba(255,255,255,0.3);
+    position: relative; z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 6px;
+    font-size: 0.58rem; font-weight: 700; letter-spacing: 0.65px; text-transform: uppercase; opacity: 0.94;
+    margin-bottom: 5px; padding-bottom: 4px; border-bottom: 1px solid rgba(255,255,255,0.3);
   }
-  .paper-masthead-name {
-    position: relative;
-    z-index: 1;
-    font-size: 1.04rem;
-    font-weight: 800;
-    letter-spacing: 0.2px;
-    text-transform: uppercase;
-    line-height: 1.1;
-  }
-  .paper-body {
-    padding: 13px 14px;
-    display: flex;
-    flex-direction: column;
-    gap: 7px;
-    flex-grow: 1;
-  }
+  .paper-masthead-name { position: relative; z-index: 1; font-size: 1.04rem; font-weight: 800; letter-spacing: 0.2px; text-transform: uppercase; line-height: 1.1; }
+  .paper-body { padding: 13px 14px; display: flex; flex-direction: column; gap: 7px; flex-grow: 1; }
   .paper-headline { font-size: 0.89rem; font-weight: 800; color: var(--text-main); line-height: 1.28; }
   .paper-sub { font-size: 0.75rem; color: var(--text-secondary); line-height: 1.38; }
-  .paper-footer {
-    padding: 9px 14px;
-    background: var(--violet-soft);
-    border-top: 1px solid var(--violet-border);
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-  }
+  .paper-footer { padding: 9px 14px; background: var(--violet-soft); border-top: 1px solid var(--violet-border); display: flex; align-items: center; justify-content: space-between; gap: 8px; }
   .paper-tag { font-size: 0.63rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase; }
 
-  footer.inst-footer {
-    background: var(--card-bg);
-    border-top: 3px solid var(--violet);
-    padding: 16px;
-    text-align: center;
-    font-size: 0.8rem;
-    font-weight: 700;
-    color: var(--violet-dark);
-  }
+  footer.inst-footer { background: var(--card-bg); border-top: 3px solid var(--violet); padding: 16px; text-align: center; font-size: 0.8rem; font-weight: 700; color: var(--violet-dark); }
   .hidden-card { display: none !important; }
-  #noResults {
-    display: none;
-    text-align: center;
-    padding: 18px;
-    background: var(--card-bg);
-    border: 1px dashed var(--violet-border);
-    border-radius: 10px;
-    color: var(--text-muted);
-    font-size: 0.85rem;
-  }
+  #noResults { display: none; text-align: center; padding: 18px; background: var(--card-bg); border: 1px dashed var(--violet-border); border-radius: 10px; color: var(--text-muted); font-size: 0.85rem; }
 
   @page { size: A4; margin: 9mm; }
   @media print {
@@ -671,7 +313,7 @@
 <div class="top-bar">
   <div class="top-bar-inner">
     <a class="top-bar-link" href="https://www.quilmes.gov.ar/" target="_blank" rel="noopener">▸ QUILMES GOBIERNO · QUILMES.GOV.AR</a>
-    <span>26.12.2026 · CORTE 16:15 HS</span>
+    <span>26.12.2026 · CORTE 16:20 HS</span>
   </div>
 </div>
 
@@ -705,7 +347,7 @@
     <h1>Informe Diario de Prensa</h1>
     <div class="hero-date-row">
       <span class="hero-date">26.12.2026</span>
-      <span class="corte-badge">Edición Tarde · Corte 16:15 hs</span>
+      <span class="corte-badge">Edición Tarde · Corte 16:20 hs</span>
     </div>
     <p class="hero-sub">Cobertura de medios locales, provinciales y nacionales para el <strong>Sec. Roberto Gaudio</strong>.</p>
     <div class="kpi-grid" id="kpiGrid"></div>
@@ -740,7 +382,7 @@
   <section class="block" id="sec-2">
     <div class="section-header"><h2>2. Quilmes (Gestión y Ambiente)</h2></div>
     <div class="cards-grid-2" id="gridSec2"></div>
-    <div class="sobria-note"><strong>Área Ambiente y GIRSU:</strong> Sin novedades institucionales ni publicaciones específicas sobre residuos, GIRSU o Ecoparque dentro de las últimas 24 horas.</div>
+    <div class="sobria-note"><strong>Área Ambiente y GIRSU:</strong> Cierre de talleres con perspectiva ambiental en el distrito (ver enlace en la sección Quilmes).</div>
   </section>
 
   <section class="block" id="sec-3">
@@ -847,65 +489,59 @@
       { name: 'El Megáfono de Quilmes', kind: 'Redes', url: 'https://www.facebook.com/elmegafonodequilmes/' }
     ],
     sec1: [
-      { icon: 'city', color: '#6b4687', color2: '#39224d', tag: 'QUILMES', shortMeta: '26/12 · 16:15 hs', plateTitle: 'Normalización de servicios, salud y ferias en el distrito', meta: 'Quilmes · Municipio de Quilmes', title: 'RECOLECCIÓN, CENTROS DE SALUD Y FERIAS FRANCAS OPERATIVAS', summary: 'Tras el feriado de Navidad, retoman sus cronogramas habituales las ferias barriales, el transporte local y la atención programada.', url: 'https://www.quilmes.gov.ar/noticias/' },
-      { icon: 'route', color: '#0e7490', color2: '#073c4b', tag: 'PROVINCIA', shortMeta: '26/12 · 16:15 hs', plateTitle: 'Operativo Sol a Sol inicia su primer fin de semana', meta: 'Provincia · Página/12', title: 'CONTROLES VIALES Y POSTAS SANITARIAS EN RUTAS BONAERENSES', summary: 'Despliegue preventivo en Autovía 2, Ruta 11 y corredores serranos acompañando el flujo turístico.', url: 'https://www.pagina12.com.ar/secciones/el-pais' },
-      { icon: 'train', color: '#1d4ed8', color2: '#0f286e', tag: 'ZONA SUR', shortMeta: '26/12 · 16:15 hs', plateTitle: 'Tren Roca y colectivos con frecuencia habitual de sábado', meta: 'Zona Sur · Perspectiva Sur', title: 'NORMALIZACIÓN DE RECORRIDOS EN QUILMES, BERAZATEGUI Y LANÚS', summary: 'Los ramales eléctricos y el transporte automotor operan sin interrupciones en toda la región.', url: 'https://www.perspectivasur.com/' },
-      { icon: 'doc', color: '#4c2d66', color2: '#231333', tag: 'POLÍTICA', shortMeta: '26/12 · 16:15 hs', plateTitle: 'Agenda política de cierre de año y prioridades de enero', meta: 'Política · El Destape Web', title: 'GOBIERNO Y OPOSICIÓN REDEFINEN ESTRATEGIAS PARA 2027', summary: 'Las claves políticas que deja diciembre de cara al arranque legislativo y administrativo de enero.', url: 'https://www.eldestapeweb.com/politica' },
-      { icon: 'chart', color: '#b91c1c', color2: '#631010', tag: 'ECONOMÍA', shortMeta: '26/12 · 16:15 hs', plateTitle: 'Balance del consumo y actividad comercial de fin de año', meta: 'Economía · C5N', title: 'MOVIMIENTO EN COMERCIOS Y EVOLUCIÓN DE PRECIOS', summary: 'Análisis del comportamiento de las ventas minoristas en la previa de Año Nuevo.', url: 'https://www.c5n.com/economia' },
-      { icon: 'cpu', color: '#0f766e', color2: '#083d39', tag: 'ANÁLISIS', shortMeta: '26/12 · 16:15 hs', plateTitle: 'Las claves políticas y económicas que deja diciembre', meta: 'Nación · Cenital', title: 'PANORAMA EDITORIAL DE CARA AL INICIO DE 2027', summary: 'Resumen de los ejes centrales de la semana en política, economía y sociedad.', url: 'https://cenital.com/' }
+      { icon: 'chart', color: '#b91c1c', color2: '#631010', tag: 'ECONOMÍA', shortMeta: '26/12/2026', plateTitle: 'Dólar hoy y dólar blue: a cuánto cotizan este 26 de diciembre', meta: 'Economía · C5N', title: 'COTIZACIONES DE HOY EN EL CIERRE DE DICIEMBRE', summary: 'Seguimiento en vivo de la cotización del dólar oficial, blue y financieros este sábado 26 de diciembre de 2026.', url: 'https://www.c5n.com/economia/dolar-hoy-dolar-blue-hoy-cuanto-cotiza-el-26-diciembre-n258109' },
+      { icon: 'doc', color: '#4c2d66', color2: '#231333', tag: 'POLÍTICA', shortMeta: '23/12/2026', plateTitle: 'Balance y repercusiones tras la cadena nacional', meta: 'Política · El Destape Web', title: 'ANÁLISIS DEL MENSAJE PRESIDENCIAL DE FIN DE AÑO', summary: 'Las frases y ejes políticos que dejó la última aparición oficial de diciembre.', url: 'https://www.eldestapeweb.com/politica/presidente-milei-dijo-menos-6-veces-peor-paso-20261223145841' },
+      { icon: 'chart', color: '#0f766e', color2: '#083d39', tag: 'ECONOMÍA', shortMeta: '22/12/2026', plateTitle: 'Confianza del consumidor volvió a subir en diciembre', meta: 'Economía · C5N', title: 'CERRÓ 2026 POR DEBAJO DEL AÑO PASADO', summary: 'El indicador mostró una recuperación mensual aunque todavía queda atrás en la comparación interanual.', url: 'https://www.c5n.com/la-confianza-del-consumidor-volvio-subir-diciembre-aunque-cerro-2026-debajo-del-ano-pasado-n257770' },
+      { icon: 'city', color: '#6b4687', color2: '#39224d', tag: 'QUILMES', shortMeta: 'Quilmes 2026', plateTitle: 'Edición 2026 de Las Noches de Quilmes', meta: 'Quilmes · Diario El Sol', title: 'DESCUENTOS Y PROMOCIONES EN COMERCIOS LOCALES', summary: 'El programa municipal convoca a comercios y vecinos con beneficios y actividades en distintos polos comerciales.', url: 'https://elsolnoticias.com.ar/se-viene-la-edicion-2026-de-las-noches-de-quilmes-con-descuentos-y-promociones/' },
+      { icon: 'doc', color: '#1d4ed8', color2: '#0f286e', tag: 'PROVINCIA', shortMeta: '02/12/2026', plateTitle: 'Axel Kicillof en el cierre de formación política 2026', meta: 'Provincia · Página/12', title: 'EL GOBERNADOR DISERTÓ EN LA CLASE FINAL DEL CURSO', summary: 'Definiciones políticas y balance de gestión bonaerense de cara al próximo año.', url: 'https://www.pagina12.com.ar/2026/12/02/axel-kicillof-disertara-en-la-clase-final-del-curso-de-formacion-politica-2026/' },
+      { icon: 'chart', color: '#be123c', color2: '#63091f', tag: 'INDEC', shortMeta: '16/12/2026', plateTitle: 'El PBI cayó 1,6% en el tercer trimestre', meta: 'Economía · C5N', title: 'LOS DATOS OFICIALES DEL INDEC SOBRE ACTIVIDAD ECONÓMICA', summary: 'El informe confirmó el retroceso del producto en el tercer trimestre de 2026.', url: 'https://www.c5n.com/economia/el-indec-confirmo-la-recesion-que-niega-el-gobierno-el-pbi-cayo-16-el-tercer-trimestre-n257253' }
     ],
     sec2: [
-      { icon: 'city', color: '#166534', color2: '#09341a', tag: 'GESTIÓN', shortMeta: '26/12 · 16:15 hs', plateTitle: 'Actividades en el Parque de la Ciudad y la Ribera', meta: 'Quilmes · Diario El Sol', title: 'AGENDA RECREATIVA Y DEPORTIVA EN ESPACIOS PÚBLICOS', summary: 'Con pronóstico de 30 grados, se prevé alta asistencia familiar en paseos costeros y parques.', url: 'https://elsolnoticias.com.ar/' },
-      { icon: 'plus', color: '#0369a1', color2: '#063652', tag: 'SALUD', shortMeta: '26/12 · 16:15 hs', plateTitle: 'Farmacias de turno en Centro, Oeste y Bernal', meta: 'Salud · Info Quilmes', title: 'GUARDIAS HABILITADAS PARA ESTE SÁBADO 26 EN QUILMES', summary: 'Cronograma actualizado de atención continua y nocturna por localidad.', url: 'https://www.infoquilmes.com.ar/' }
+      { icon: 'city', color: '#166534', color2: '#09341a', tag: 'AMBIENTE', shortMeta: 'Quilmes 2026', plateTitle: 'Cierre de talleres con perspectiva ambiental', meta: 'Quilmes · Quilmes Gobierno', title: 'BALANCE DE ACTIVIDADES AMBIENTALES 2026 EN EL DISTRITO', summary: 'Jornadas y talleres impulsados desde el Municipio junto a instituciones y vecinos.', url: 'https://www.quilmes.gov.ar/noticias/categorias.php?cat=17&pagina=2' },
+      { icon: 'city', color: '#6b4687', color2: '#39224d', tag: 'COMERCIO', shortMeta: 'Quilmes 2026', plateTitle: 'Las Noches de Quilmes con descuentos y promociones', meta: 'Quilmes · Diario El Sol', title: 'EDICIÓN 2026 EN POLOS COMERCIALES DEL DISTRITO', summary: 'Iniciativa conjunta con comercios locales para impulsar la actividad.', url: 'https://elsolnoticias.com.ar/se-viene-la-edicion-2026-de-las-noches-de-quilmes-con-descuentos-y-promociones/' }
     ],
     sec3: [
-      { icon: 'chart', color: '#795296', color2: '#3f2752', tag: 'REBOTE LOCAL', shortMeta: '26/12 · 16:15 hs', plateTitle: 'Comercios de Quilmes Centro y Bernal activos', meta: '5 medios · La Noticia de Quilmes', title: 'BUENA AFLUENCIA EN INDUMENTARIA Y JUGUETERÍAS', summary: 'Movimiento sostenido por cambios y compras tras el feriado navideño.', url: 'https://lanoticiadequilmes.com.ar/' },
-      { icon: 'city', color: '#0e7490', color2: '#073c4b', tag: 'REBOTE LOCAL', shortMeta: '26/12 · 16:15 hs', plateTitle: 'Clubes de barrio inician jornada de pileta', meta: '3 medios · Hecho en Quilmes', title: 'ALTA DEMANDA EN NATATORIOS POR LA SUBA TÉRMICA', summary: 'Instituciones locales habilitan temporada de sábado en el primer día cálido post-Navidad.', url: 'https://hechoenquilmes.com/' }
+      { icon: 'city', color: '#795296', color2: '#3f2752', tag: 'REBOTE LOCAL', shortMeta: 'Quilmes 2026', plateTitle: 'Exitosa edición de la Fiesta de Colectividades 2026', meta: 'Cultura y comunidad · Info Quilmes', title: 'GASTRONOMÍA Y SHOWS DE PRIMER NIVEL EN QUILMES', summary: 'Una de las coberturas locales más compartidas en portales y redes del distrito.', url: 'https://www.infoquilmes.com.ar/noticias/57170-exitosa-edicion-de-la-fiesta-de-colectividades-2026-con-gastronomia-y-shows-de-primer-nivel/' },
+      { icon: 'city', color: '#0e7490', color2: '#073c4b', tag: 'REBOTE LOCAL', shortMeta: 'Quilmes 2026', plateTitle: 'Las Noches de Quilmes 2026', meta: 'Comercios · Diario El Sol', title: 'PROMOCIONES Y DESCUENTOS EN TODO EL DISTRITO', summary: 'Repercusión en medios locales y redes vecinales sobre la edición 2026.', url: 'https://elsolnoticias.com.ar/se-viene-la-edicion-2026-de-las-noches-de-quilmes-con-descuentos-y-promociones/' }
     ],
     sec4A: [
-      { icon: 'doc', color: '#0369a1', color2: '#063652', tag: 'SALUD PBA', shortMeta: '26/12 · 16:15 hs', plateTitle: 'Hidratación y cuidados ante el ascenso térmico', meta: 'Salud PBA · Tiempo Argentino', title: 'PAUTAS DE PREVENCIÓN SOLAR PARA JORNADAS CÁLIDAS', summary: 'Recomendaciones sanitarias ante máximas superiores a los 30 grados.', url: 'https://www.tiempoar.com.ar/' },
-      { icon: 'route', color: '#0e7490', color2: '#073c4b', tag: 'TURISMO PBA', shortMeta: '26/12 · 16:15 hs', plateTitle: 'Reservas en costa y sierras para Año Nuevo', meta: 'Turismo PBA · MinutoUno', title: 'OCUPACIÓN SOSTENIDA HASTA EL CIERRE DE SEMANA', summary: 'Proyecciones favorables en los principales destinos bonaerenses.', url: 'https://www.minutouno.com/' }
+      { icon: 'doc', color: '#0e7490', color2: '#073c4b', tag: 'PROVINCIA', shortMeta: '02/12/2026', plateTitle: 'Axel Kicillof en la clase final de formación política', meta: 'PBA · Página/12', title: 'DEFINICIONES BONAERENSES EN EL CIERRE DE 2026', summary: 'El gobernador encabezó el cierre del curso de formación política 2026.', url: 'https://www.pagina12.com.ar/2026/12/02/axel-kicillof-disertara-en-la-clase-final-del-curso-de-formacion-politica-2026/' },
+      { icon: 'doc', color: '#166534', color2: '#09341a', tag: 'AMBIENTE PBA', shortMeta: 'Quilmes 2026', plateTitle: 'Actividades y talleres con perspectiva ambiental', meta: 'PBA / Quilmes · Quilmes Gobierno', title: 'ARTICULACIÓN LOCAL DE AGENDA AMBIENTAL 2026', summary: 'Cobertura oficial de las iniciativas ambientales del distrito.', url: 'https://www.quilmes.gov.ar/noticias/categorias.php?cat=17&pagina=2' }
     ],
     zonas: [
-      { color: '#795296', muni: 'QUILMES', head: 'Ferias en plazas', src: 'FM Sur', url: 'https://fmsur889.com.ar/' },
-      { color: '#166534', muni: 'BERAZATEGUI', head: 'Limpieza comercial', src: 'El Progreso', url: 'https://periodicoelprogreso.com/' },
-      { color: '#1d4ed8', muni: 'AVELLANEDA', head: 'Agenda en parques', src: 'El Termómetro', url: 'https://eltermometroweb.com/' },
-      { color: '#0e7490', muni: 'LANÚS', head: 'Guardias sanitarias', src: 'D. Conurbano', url: 'https://diarioconurbano.com.ar/' },
-      { color: '#5e3b7a', muni: 'LOMAS', head: 'Paseo y cultura', src: 'El Diario Sur', url: 'https://www.eldiariosur.com/' },
-      { color: '#0369a1', muni: 'VARELA', head: 'Colonias enero', src: 'Infosur', url: 'https://infosurdiario.com.ar/' },
-      { color: '#b91c1c', muni: 'ALTE. BROWN', head: 'Feria rural', src: 'La Noticia Sur', url: 'https://lanoticiasur.com.ar/' },
-      { color: '#4c2d66', muni: 'REGIÓN SUR', head: '7 municipios activos', src: 'Cobertura · 26/12', url: '#sec-4' }
+      { color: '#795296', muni: 'QUILMES', head: 'Las Noches de Quilmes 2026', src: 'Diario El Sol', url: 'https://elsolnoticias.com.ar/se-viene-la-edicion-2026-de-las-noches-de-quilmes-con-descuentos-y-promociones/' },
+      { color: '#166534', muni: 'QUILMES', head: 'Fiesta de Colectividades 2026', src: 'Info Quilmes', url: 'https://www.infoquilmes.com.ar/noticias/57170-exitosa-edicion-de-la-fiesta-de-colectividades-2026-con-gastronomia-y-shows-de-primer-nivel/' },
+      { color: '#1d4ed8', muni: 'BERAZATEGUI', head: 'Portal Periódico El Progreso', src: 'El Progreso', url: 'https://periodicoelprogreso.com/' },
+      { color: '#0e7490', muni: 'AVELLANEDA', head: 'Portal El Termómetro Web', src: 'El Termómetro', url: 'https://eltermometroweb.com/' },
+      { color: '#5e3b7a', muni: 'LANÚS', head: 'Portal Diario Conurbano', src: 'D. Conurbano', url: 'https://diarioconurbano.com.ar/' },
+      { color: '#0369a1', muni: 'LOMAS', head: 'Portal El Diario Sur', src: 'El Diario Sur', url: 'https://www.eldiariosur.com/' },
+      { color: '#b91c1c', muni: 'VARELA / BROWN', head: 'Portal Infosur / La Noticia Sur', src: 'Infosur', url: 'https://infosurdiario.com.ar/' },
+      { color: '#4c2d66', muni: 'REGIÓN SUR', head: '7 municipios monitoreados', src: 'Cobertura · 26/12', url: '#sec-4' }
     ],
     sec5A: [
-      { icon: 'city', color: '#795296', color2: '#3f2752', tag: 'MUNICIPAL', shortMeta: '26/12 · 16:15 hs', plateTitle: 'Agenda institucional y cierre de año en Quilmes', meta: 'Quilmes · Quilmes a Diario', title: 'BLOQUES Y EJECUTIVO DEFINEN PRIORIDADES DE ENERO', url: 'https://quilmesadiario.com.ar/' }
+      { icon: 'city', color: '#795296', color2: '#3f2752', tag: 'MUNICIPAL', shortMeta: 'Quilmes 2026', plateTitle: 'Agenda institucional de ambiente y gestión', meta: 'Quilmes · Quilmes Gobierno', title: 'BALANCE DE TALLERES Y POLÍTICAS AMBIENTALES', url: 'https://www.quilmes.gov.ar/noticias/categorias.php?cat=17&pagina=2' }
     ],
     sec5B: [
-      { icon: 'doc', color: '#166534', color2: '#09341a', tag: 'PROVINCIAL', shortMeta: '26/12 · 16:15 hs', plateTitle: 'Negotiaciones y balance político en la Legislatura', meta: 'PBA · El Día', title: 'LA AGENDA BONAERENSE DE CARA AL ARRANQUE DE 2027', url: 'https://www.eldia.com/provincia' }
+      { icon: 'doc', color: '#166534', color2: '#09341a', tag: 'PROVINCIAL', shortMeta: '02/12/2026', plateTitle: 'Kicillof en el cierre del curso de formación política', meta: 'PBA · Página/12', title: 'EL GOBERNADOR ENCABEZÓ LA CLASE FINAL 2026', url: 'https://www.pagina12.com.ar/2026/12/02/axel-kicillof-disertara-en-la-clase-final-del-curso-de-formacion-politica-2026/' }
     ],
     sec5C: [
-      { icon: 'doc', color: '#4c2d66', color2: '#231333', tag: 'EL DESTAPE', shortMeta: '26/12 · 16:15 hs', plateTitle: 'Cierre político y agenda de decretos de diciembre', meta: 'El Destape Web', title: 'LAS MEDIDAS QUE ANALIZA EL EJECUTIVO PARA ENERO', url: 'https://www.eldestapeweb.com/politica' },
-      { icon: 'doc', color: '#0e7490', color2: '#073c4b', tag: 'PÁGINA/12', shortMeta: '26/12 · 16:15 hs', plateTitle: 'Reacomodamientos en el oficialismo y la oposición', meta: 'Página/12', title: 'EL MAPA POLÍTICO QUE DEJA EL CIERRE DE 2026', url: 'https://www.pagina12.com.ar/secciones/el-pais' },
-      { icon: 'doc', color: '#0369a1', color2: '#063652', tag: 'TIEMPO AR', shortMeta: '26/12 · 16:15 hs', plateTitle: 'Reclamos gremiales y paritarias de fin de año', meta: 'Tiempo Argentino', title: 'AGENDA SINDICAL Y POLÍTICA PARA EL VERANO', url: 'https://www.tiempoar.com.ar/politica/' },
-      { icon: 'doc', color: '#be123c', color2: '#63091f', tag: 'MINUTOUNO', shortMeta: '26/12 · 16:15 hs', plateTitle: 'Declaraciones y cruces políticos del fin de semana', meta: 'MinutoUno', title: 'POSICIONAMIENTOS DE REFERENTES NACIONALES', url: 'https://www.minutouno.com/politica' },
-      { icon: 'doc', color: '#0f766e', color2: '#083d39', tag: 'FUTUROCK', shortMeta: '26/12 · 16:15 hs', plateTitle: 'Análisis político y social de cierre de año', meta: 'Futurock', title: 'CLAVES DEL ESCENARIO NACIONAL PARA 2027', url: 'https://futurock.fm/' },
-      { icon: 'doc', color: '#334155', color2: '#0f172a', tag: 'CENITAL', shortMeta: '26/12 · 16:15 hs', plateTitle: 'Balance 2026 y proyecciones legislativas', meta: 'Cenital', title: 'QUÉ ESPERAR DEL CONGRESO EN EL PRIMER TRIMESTRE', url: 'https://cenital.com/' }
+      { icon: 'doc', color: '#4c2d66', color2: '#231333', tag: 'EL DESTAPE', shortMeta: '23/12/2026', plateTitle: 'Repercusiones tras la cadena nacional', meta: 'El Destape Web', title: 'ANÁLISIS DEL DISCURSO PRESIDENCIAL DE DICIEMBRE', url: 'https://www.eldestapeweb.com/politica/presidente-milei-dijo-menos-6-veces-peor-paso-20261223145841' },
+      { icon: 'doc', color: '#0e7490', color2: '#073c4b', tag: 'EL DESTAPE', shortMeta: '20/12/2026', plateTitle: 'Encuestas electorales diciembre 2026 rumbo a 2027', meta: 'El Destape Web', title: 'QUÉ MIDEN LAS PRINCIPALES CONSULTORAS', url: 'https://www.eldestapeweb.com/politica/encuestas-electorales-diciembre-2026-dicen-proyeccion-explanans-haime-giacobbe-zuban-cordoba-atlasintel-cb-global-data-milei-rumbo-2027-20261220114111' },
+      { icon: 'doc', color: '#0369a1', color2: '#063652', tag: 'EL DESTAPE', shortMeta: '20/12/2026', plateTitle: 'Presupuesto 2027 y agenda en el Congreso', meta: 'El Destape Web', title: 'MEDIDAS Y DECISIONES POLÍTICAS DE DICIEMBRE', url: 'https://www.eldestapeweb.com/politica/milei-medidas-gobierno-vivo-hoy-domingo-20-diciembre-2026-ultimas-noticias-anuncios-oficiales-decisiones-politicas-repercusiones-argentina-20261220100510' }
     ],
     sec6: [
-      { icon: 'chart', color: '#4c2d66', color2: '#231333', tag: 'ECONOMÍA', shortMeta: '26/12 · 16:15 hs', plateTitle: 'Impacto en el consumo y canasta de fin de año', meta: 'Economía · El Destape Web', title: 'SUPERMERCADOS, COMERCIOS Y PRECIOS EN DICIEMBRE', summary: 'Análisis de la evolución del consumo minorista en la previa de Año Nuevo.', url: 'https://www.eldestapeweb.com/economia' },
-      { icon: 'doc', color: '#0e7490', color2: '#073c4b', tag: 'NACIÓN', shortMeta: '26/12 · 16:15 hs', plateTitle: 'Actividad bancaria y agenda económica de cierre', meta: 'Economía · Página/12', title: 'CRONOGRAMA OPERATIVO PARA LA ÚLTIMA SEMANA 2026', summary: 'Detalles de atención bancaria y medidas vigentes para los últimos días hábiles.', url: 'https://www.pagina12.com.ar/secciones/economia' }
+      { icon: 'chart', color: '#b91c1c', color2: '#631010', tag: 'ECONOMÍA', shortMeta: '26/12/2026', plateTitle: 'Dólar hoy y dólar blue: cotización del 26/12', meta: 'Economía · C5N', title: 'SEGUIMIENTO DEL MERCADO CAMBIARIO HOY', summary: 'Cotización actualizada del dólar oficial, blue y financieros este sábado 26 de diciembre de 2026.', url: 'https://www.c5n.com/economia/dolar-hoy-dolar-blue-hoy-cuanto-cotiza-el-26-diciembre-n258109' },
+      { icon: 'chart', color: '#0f766e', color2: '#083d39', tag: 'INDEC', shortMeta: '16/12/2026', plateTitle: 'El PBI cayó 1,6% en el tercer trimestre', meta: 'Economía · C5N', title: 'INFORME DEL INDEC SOBRE LA ACTIVIDAD ECONÓMICA', summary: 'El dato oficial confirmó la retracción del producto durante el tercer trimestre de 2026.', url: 'https://www.c5n.com/economia/el-indec-confirmo-la-recesion-que-niega-el-gobierno-el-pbi-cayo-16-el-tercer-trimestre-n257253' }
     ],
     tapas12: [
-      // Zona Sur (2)
       { name: 'Diario El Sol', color: '#b91c1c', color2: '#7f1d1d', kicker: 'ZONA SUR', edition: 'Local', headline: 'Quilmes y la región en la agenda del fin de semana', sub: 'Acceso directo a la edición del diario.', tag: 'Zona Sur', url: 'https://elsolnoticias.com.ar/' },
       { name: 'Perspectiva Sur', color: '#1d4ed8', color2: '#1e3a8a', kicker: 'ZONA SUR', edition: 'Digital', headline: 'Servicios, transporte y actualidad regional', sub: 'Acceso directo a la portada de Zona Sur.', tag: 'Zona Sur', url: 'https://www.perspectivasur.com/' },
-      // Nacionales (6)
       { name: 'Página/12', color: '#0e7490', color2: '#164e63', kicker: 'NACIONAL', edition: 'Impresa', headline: 'Tapa principal de la edición de hoy', sub: 'Acceso directo a la edición impresa.', tag: 'Nacional', url: 'https://www.pagina12.com.ar/edicion-impresa' },
       { name: 'Tiempo Argentino', color: '#0369a1', color2: '#0c4a6e', kicker: 'NACIONAL', edition: 'Digital', headline: 'Portada principal de Tiempo Argentino', sub: 'Actualidad nacional y bonaerense.', tag: 'Nacional', url: 'https://www.tiempoar.com.ar/' },
       { name: 'Clarín', color: '#dc2626', color2: '#991b1b', kicker: 'NACIONAL', edition: 'Impresa', headline: 'Tapa principal de la edición de hoy', sub: 'Acceso directo a la edición impresa.', tag: 'Nacional', url: 'https://www.clarin.com/edicion-impresa' },
       { name: 'La Nación', color: '#0f172a', color2: '#1e293b', kicker: 'NACIONAL', edition: 'Digital', headline: 'Portada principal de La Nación', sub: 'Actualidad política y económica.', tag: 'Nacional', url: 'https://www.lanacion.com.ar/' },
       { name: 'Diario Popular', color: '#d97706', color2: '#92400e', kicker: 'NACIONAL', edition: 'Impresa', headline: 'Portada principal y El Quilmeño', sub: 'Actualidad nacional y Zona Sur.', tag: 'Nacional', url: 'https://www.diariopopular.com.ar/' },
       { name: 'Diario Crónica', color: '#ea580c', color2: '#9a3412', kicker: 'NACIONAL', edition: 'Web', headline: 'Portada principal de Diario Crónica', sub: 'Último momento, sociedad y política.', tag: 'Nacional', url: 'https://www.cronica.com.ar/' },
-      // Digitales (4)
       { name: 'El Destape Web', color: '#4c2d66', color2: '#2e1a40', kicker: 'DIGITAL', edition: 'Web', headline: 'Portada principal de El Destape Web', sub: 'Política, economía y sociedad.', tag: 'Digital', url: 'https://www.eldestapeweb.com/' },
       { name: 'Futurock', color: '#0f766e', color2: '#134e4a', kicker: 'DIGITAL', edition: 'Web', headline: 'Portada principal de Futurock', sub: 'Análisis político, cultura y actualidad.', tag: 'Digital', url: 'https://futurock.fm/' },
       { name: 'C5N', color: '#be123c', color2: '#881337', kicker: 'DIGITAL', edition: 'Web', headline: 'Portada principal de C5N', sub: 'Economía, política y último momento.', tag: 'Digital', url: 'https://www.c5n.com/' },
