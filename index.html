@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Informe Diario de Prensa (26/12/2026 - Corte 16:20 hs) | Secretaría de Ambiente y GIRSU — Municipio de Quilmes</title>
+<title>Informe Diario de Prensa (26/12/2026 - Corte 16:26 hs) | Secretaría de Ambiente y GIRSU — Municipio de Quilmes</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -45,30 +45,16 @@
     padding: 8px 16px;
   }
   .top-bar-inner {
-    max-width: 1180px;
-    margin: 0 auto;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    flex-wrap: wrap;
+    max-width: 1180px; margin: 0 auto; display: flex;
+    align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
   }
   .top-bar-link { color: #ffffff; text-decoration: none; }
   .top-bar-link:hover { text-decoration: underline; }
 
-  header.inst-header {
-    background: var(--card-bg);
-    border-bottom: 1px solid var(--border-light);
-    padding: 13px 16px;
-  }
+  header.inst-header { background: var(--card-bg); border-bottom: 1px solid var(--border-light); padding: 13px 16px; }
   .header-inner {
-    max-width: 1180px;
-    margin: 0 auto;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
+    max-width: 1180px; margin: 0 auto; display: flex;
+    flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
   }
   .logo-wrap { display: flex; align-items: center; gap: 11px; text-decoration: none; }
   .logo-text strong { display: block; font-size: 1.16rem; font-weight: 800; color: var(--text-main); letter-spacing: 0.5px; line-height: 1; }
@@ -245,16 +231,6 @@
   .media-pill:hover .media-pill-name { color: #ffffff; }
   .media-pill:hover .media-pill-tag { background: rgba(255,255,255,0.16); border-color: rgba(255,255,255,0.28); color: #ffffff; }
 
-  .muni-card {
-    background: var(--card-bg); border: 1px solid var(--violet-border); border-radius: 12px;
-    padding: 13px; display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
-    min-height: 126px; transition: border-color 0.15s ease, box-shadow 0.15s ease;
-  }
-  .muni-card:hover { border-color: var(--violet); box-shadow: var(--shadow-sm); }
-  .muni-badge { font-size: 0.66rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.55px; margin-bottom: 3px; }
-  .muni-head { font-size: 0.92rem; font-weight: 800; color: var(--text-main); line-height: 1.24; }
-  .muni-src { font-size: 0.71rem; color: var(--text-muted); font-weight: 600; margin-top: 2px; }
-
   .clima-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
   @media (max-width: 820px) { .clima-grid { grid-template-columns: repeat(2, 1fr); } }
   @media (max-width: 480px) { .clima-grid { grid-template-columns: 1fr; } }
@@ -300,7 +276,7 @@
     main.container { max-width: 100%; margin: 6px auto; padding: 0; gap: 11px; }
     .hero-card, section.block { box-shadow: none !important; padding: 13px 14px; border-radius: 12px; break-inside: avoid; }
     .section-header, .subblock-title { break-after: avoid; }
-    .editorial-card, .muni-card, .paper-card, .clima-box { break-inside: avoid; box-shadow: none !important; }
+    .editorial-card, .paper-card, .clima-box { break-inside: avoid; box-shadow: none !important; }
     .plate { min-height: 98px; padding: 12px 14px; }
     .media-grid { grid-template-columns: repeat(4, 1fr); gap: 5px; }
     .media-pill { padding: 4px 7px; }
@@ -313,7 +289,7 @@
 <div class="top-bar">
   <div class="top-bar-inner">
     <a class="top-bar-link" href="https://www.quilmes.gov.ar/" target="_blank" rel="noopener">▸ QUILMES GOBIERNO · QUILMES.GOV.AR</a>
-    <span>26.12.2026 · CORTE 16:20 HS</span>
+    <span>26.12.2026 · CORTE 16:26 HS</span>
   </div>
 </div>
 
@@ -331,7 +307,7 @@
     </a>
     <div class="header-actions">
       <button class="btn-icon" onclick="location.reload()">↻ Recargar</button>
-      <button class="btn-primary" onclick="window.print()">Imprimir / PDF</button>
+      <button class="btn-primary" onclick="window.print()">Imprimir</button>
     </div>
   </div>
 </header>
@@ -347,21 +323,21 @@
     <h1>Informe Diario de Prensa</h1>
     <div class="hero-date-row">
       <span class="hero-date">26.12.2026</span>
-      <span class="corte-badge">Edición Tarde · Corte 16:20 hs</span>
+      <span class="corte-badge">Edición Prueba · Corte 16:26 hs</span>
     </div>
-    <p class="hero-sub">Cobertura de medios locales, provinciales y nacionales para el <strong>Sec. Roberto Gaudio</strong>.</p>
+    <p class="hero-sub">Noticias publicadas hoy (últimas 24 hs) sin repeticiones entre secciones, para el <strong>Sec. Roberto Gaudio</strong>.</p>
     <div class="kpi-grid" id="kpiGrid"></div>
   </div>
 
   <nav class="sticky-nav" aria-label="Navegación de secciones">
     <div class="nav-inner">
       <div class="nav-links" id="navLinks">
-        <a href="#sec-1" class="active">1. Claves (6)</a>
+        <a href="#sec-1" class="active">1. Claves de Hoy</a>
         <a href="#sec-2">2. Quilmes</a>
         <a href="#sec-3">3. Redes y Medios</a>
-        <a href="#sec-4">4. Provincia y Zona Sur</a>
+        <a href="#sec-4">4. Provincia</a>
         <a href="#sec-5">5. Política</a>
-        <a href="#sec-6">6. Nación y Economía</a>
+        <a href="#sec-6">6. Economía</a>
         <a href="#sec-7">7. Clima</a>
         <a href="#sec-8">8. Tapas (12)</a>
       </div>
@@ -375,58 +351,41 @@
   <div id="noResults">No se encontraron noticias, medios ni tapas para esa búsqueda.</div>
 
   <section class="block" id="sec-1">
-    <div class="section-header"><h2>1. Lo Más Importante (6 Puntos Clave)</h2></div>
-    <div class="cards-grid-3" id="gridSec1"></div>
+    <div class="section-header"><h2>1. Claves de Hoy (26/12/2026)</h2></div>
+    <div class="cards-grid-2" id="gridSec1"></div>
   </section>
 
   <section class="block" id="sec-2">
-    <div class="section-header"><h2>2. Quilmes (Gestión y Ambiente)</h2></div>
+    <div class="section-header"><h2>2. Quilmes (Actualidad y Ambiente)</h2></div>
     <div class="cards-grid-2" id="gridSec2"></div>
-    <div class="sobria-note"><strong>Área Ambiente y GIRSU:</strong> Cierre de talleres con perspectiva ambiental en el distrito (ver enlace en la sección Quilmes).</div>
+    <div class="sobria-note"><strong>Área Ambiente y GIRSU:</strong> Sin novedades institucionales publicadas en las últimas 24 horas (última actualización oficial: incorporación de 6 vehículos para Ambiente y GIRSU del 23/12/2026 y lanzamiento de Playas Limpias del 20/12/2026).</div>
   </section>
 
   <section class="block" id="sec-3">
     <div class="section-header">
-      <h2>3. Redes y Pulso Social de Quilmes</h2>
-      <span class="monitor-badge">3 gráficos + medios locales monitoreados</span>
+      <h2>3. Redes y Medios Monitoreados de Quilmes</h2>
+      <span class="monitor-badge">28 medios locales</span>
     </div>
     <div class="media-grid" id="mediaGrid"></div>
-    <div class="cards-grid-2" id="gridSec3"></div>
   </section>
 
   <section class="block" id="sec-4">
-    <div class="section-header"><h2>4. Provincia de Buenos Aires y Zona Sur</h2></div>
-    <div class="subblock-title">4A. Provincia de Buenos Aires</div>
+    <div class="section-header"><h2>4. Provincia de Buenos Aires</h2></div>
     <div class="cards-grid-2" id="gridSec4A"></div>
-
-    <div class="subblock-title">4B. Cobertura por Municipio (Zona Sur)</div>
-    <div class="cards-grid-4" id="gridSec4B"></div>
   </section>
 
   <section class="block" id="sec-5">
-    <div class="section-header"><h2>5. Política (Municipal, Provincial y Nacional)</h2></div>
-    <div class="cards-grid-2">
-      <div>
-        <div class="subblock-title" style="margin-top:0">5A. Política Municipal</div>
-        <div id="gridSec5A"></div>
-      </div>
-      <div>
-        <div class="subblock-title" style="margin-top:0">5B. Política Provincial</div>
-        <div id="gridSec5B"></div>
-      </div>
-    </div>
-
-    <div class="subblock-title">5C. Política Nacional</div>
-    <div class="cards-grid-3" id="gridSec5C"></div>
+    <div class="section-header"><h2>5. Política Nacional (Hoy 26/12/2026)</h2></div>
+    <div class="cards-grid-2" id="gridSec5C"></div>
   </section>
 
   <section class="block" id="sec-6">
-    <div class="section-header"><h2>6. Nación y Economía</h2></div>
+    <div class="section-header"><h2>6. Nación y Economía (Hoy 26/12/2026)</h2></div>
     <div class="cards-grid-2" id="gridSec6"></div>
   </section>
 
   <section class="block" id="sec-7">
-    <div class="section-header"><h2>7. Clima en Quilmes (SMN / Meteored y Mareas)</h2></div>
+    <div class="section-header"><h2>7. Clima en Quilmes y AMBA (SMN — 26/12/2026)</h2></div>
     <div class="clima-grid" id="climaGrid"></div>
   </section>
 
@@ -447,16 +406,16 @@
 <script>
   const INFORME_DATA = {
     kpis: [
-      { label: 'Temperatura Quilmes', value: '28 °C (Máx. 30° / Mín. 21°)' },
-      { label: 'Alerta SMN', value: 'Sin alertas vigentes' },
-      { label: 'Viento y Lluvias', value: 'NE 14–20 km/h | 0% tarde' },
-      { label: 'Marea Costa Quilmes', value: 'Bajamar 19:00 hs (0,4 m)' }
+      { label: 'Temperatura AMBA', value: 'Mín. 18° / Máx. 30° C' },
+      { label: 'Condición Quilmes', value: 'Soleado y cálido' },
+      { label: 'Alertas SMN País', value: 'Roja calor/tormentas Norte' },
+      { label: 'Fecha de Corte', value: 'Sáb. 26/12/2026 · 16:26 hs' }
     ],
     clima: [
-      { title: 'Estado Actual y Alertas SMN', text: 'Tarde cálida y algo nublada con 28 °C (mín. 21 °C / máx. 30 °C). Sin alertas vigentes.' },
-      { title: 'Viento y Lluvias', text: 'Viento del sector Noreste entre 14 y 20 km/h. Probabilidad de lluvias 0% durante toda la jornada.' },
-      { title: 'Pronóstico Extendido', text: 'Domingo 27: cielo algo nublado (20 °C / 31 °C). Lunes 28: parcialmente nublado (22 °C / 32 °C).' },
-      { title: 'Marea Costa de Quilmes (SHN)', text: 'Pleamar 12:05 hs (1,2 m) · Próxima bajamar 19:00 hs (0,4 m). Coeficiente 62.' }
+      { title: 'Estado en Quilmes / AMBA', text: 'Sábado 26 de diciembre soleado y cálido, menos húmedo, con mínima de 18 °C y máxima de 30 °C según el SMN.' },
+      { title: 'Alertas Nacionales (SMN)', text: 'Alerta roja por calor extremo (hasta 39 °C) en Salta, Jujuy, Chaco y Santiago del Estero.' },
+      { title: 'Tormentas en el Norte', text: 'Aviso rojo por tormentas en Tucumán, Salta y Jujuy con acumulados de 100 a 150 milímetros.' },
+      { title: 'Fuente Oficial', text: 'Consulta completa del reporte meteorológico del sábado 26/12/2026 en MediosAZ / SMN.' }
     ],
     medios28: [
       { name: 'Perspectiva Sur', kind: 'Gráfico', url: 'https://www.perspectivasur.com/', destacado: true },
@@ -489,74 +448,41 @@
       { name: 'El Megáfono de Quilmes', kind: 'Redes', url: 'https://www.facebook.com/elmegafonodequilmes/' }
     ],
     sec1: [
-      { icon: 'chart', color: '#b91c1c', color2: '#631010', tag: 'ECONOMÍA', shortMeta: '26/12/2026', plateTitle: 'Dólar hoy y dólar blue: a cuánto cotizan este 26 de diciembre', meta: 'Economía · C5N', title: 'COTIZACIONES DE HOY EN EL CIERRE DE DICIEMBRE', summary: 'Seguimiento en vivo de la cotización del dólar oficial, blue y financieros este sábado 26 de diciembre de 2026.', url: 'https://www.c5n.com/economia/dolar-hoy-dolar-blue-hoy-cuanto-cotiza-el-26-diciembre-n258109' },
-      { icon: 'doc', color: '#4c2d66', color2: '#231333', tag: 'POLÍTICA', shortMeta: '23/12/2026', plateTitle: 'Balance y repercusiones tras la cadena nacional', meta: 'Política · El Destape Web', title: 'ANÁLISIS DEL MENSAJE PRESIDENCIAL DE FIN DE AÑO', summary: 'Las frases y ejes políticos que dejó la última aparición oficial de diciembre.', url: 'https://www.eldestapeweb.com/politica/presidente-milei-dijo-menos-6-veces-peor-paso-20261223145841' },
-      { icon: 'chart', color: '#0f766e', color2: '#083d39', tag: 'ECONOMÍA', shortMeta: '22/12/2026', plateTitle: 'Confianza del consumidor volvió a subir en diciembre', meta: 'Economía · C5N', title: 'CERRÓ 2026 POR DEBAJO DEL AÑO PASADO', summary: 'El indicador mostró una recuperación mensual aunque todavía queda atrás en la comparación interanual.', url: 'https://www.c5n.com/la-confianza-del-consumidor-volvio-subir-diciembre-aunque-cerro-2026-debajo-del-ano-pasado-n257770' },
-      { icon: 'city', color: '#6b4687', color2: '#39224d', tag: 'QUILMES', shortMeta: 'Quilmes 2026', plateTitle: 'Edición 2026 de Las Noches de Quilmes', meta: 'Quilmes · Diario El Sol', title: 'DESCUENTOS Y PROMOCIONES EN COMERCIOS LOCALES', summary: 'El programa municipal convoca a comercios y vecinos con beneficios y actividades en distintos polos comerciales.', url: 'https://elsolnoticias.com.ar/se-viene-la-edicion-2026-de-las-noches-de-quilmes-con-descuentos-y-promociones/' },
-      { icon: 'doc', color: '#1d4ed8', color2: '#0f286e', tag: 'PROVINCIA', shortMeta: '02/12/2026', plateTitle: 'Axel Kicillof en el cierre de formación política 2026', meta: 'Provincia · Página/12', title: 'EL GOBERNADOR DISERTÓ EN LA CLASE FINAL DEL CURSO', summary: 'Definiciones políticas y balance de gestión bonaerense de cara al próximo año.', url: 'https://www.pagina12.com.ar/2026/12/02/axel-kicillof-disertara-en-la-clase-final-del-curso-de-formacion-politica-2026/' },
-      { icon: 'chart', color: '#be123c', color2: '#63091f', tag: 'INDEC', shortMeta: '16/12/2026', plateTitle: 'El PBI cayó 1,6% en el tercer trimestre', meta: 'Economía · C5N', title: 'LOS DATOS OFICIALES DEL INDEC SOBRE ACTIVIDAD ECONÓMICA', summary: 'El informe confirmó el retroceso del producto en el tercer trimestre de 2026.', url: 'https://www.c5n.com/economia/el-indec-confirmo-la-recesion-que-niega-el-gobierno-el-pbi-cayo-16-el-tercer-trimestre-n257253' }
+      { icon: 'city', color: '#6b4687', color2: '#39224d', tag: 'QUILMES', shortMeta: 'Hoy 12:10 hs', plateTitle: 'Quilmes amaneció con nuevos afiches contra las políticas de Milei', meta: 'Quilmes · Perspectiva Sur', title: 'CARTELES EN EL DISTRITO POR EL CIERRE DE 1.790 INDUSTRIAS Y COMERCIOS', summary: 'Las piezas sin firma aparecieron en distintas zonas de Quilmes atribuyendo el impacto a los tres años de gestión nacional.', url: 'https://www.perspectivasur.com/1048366234-quilmes-amanecio-con-nuevos-afiches-contra-las-politicas-de-milei' },
+      { icon: 'chart', color: '#b91c1c', color2: '#631010', tag: 'ECONOMÍA', shortMeta: 'Hoy 00:05 hs', plateTitle: 'Más de la mitad de los hogares recurrió a ahorros o ayuda en 2026', meta: 'Economía · El Destape Web', title: 'EL 75% DE LOS ARGENTINOS NO SE IRÁ DE VACACIONES ESTE VERANO', summary: 'Los hogares de ingresos medios debieron vender pertenencias o endeudarse para afrontar los gastos mensuales.', url: 'https://www.eldestapeweb.com/economia/mitad-hogares-argentinos-recurrio-ahorros-ventas-ayuda-llegar-fin-mes-2026-20261226000544' }
     ],
     sec2: [
-      { icon: 'city', color: '#166534', color2: '#09341a', tag: 'AMBIENTE', shortMeta: 'Quilmes 2026', plateTitle: 'Cierre de talleres con perspectiva ambiental', meta: 'Quilmes · Quilmes Gobierno', title: 'BALANCE DE ACTIVIDADES AMBIENTALES 2026 EN EL DISTRITO', summary: 'Jornadas y talleres impulsados desde el Municipio junto a instituciones y vecinos.', url: 'https://www.quilmes.gov.ar/noticias/categorias.php?cat=17&pagina=2' },
-      { icon: 'city', color: '#6b4687', color2: '#39224d', tag: 'COMERCIO', shortMeta: 'Quilmes 2026', plateTitle: 'Las Noches de Quilmes con descuentos y promociones', meta: 'Quilmes · Diario El Sol', title: 'EDICIÓN 2026 EN POLOS COMERCIALES DEL DISTRITO', summary: 'Iniciativa conjunta con comercios locales para impulsar la actividad.', url: 'https://elsolnoticias.com.ar/se-viene-la-edicion-2026-de-las-noches-de-quilmes-con-descuentos-y-promociones/' }
-    ],
-    sec3: [
-      { icon: 'city', color: '#795296', color2: '#3f2752', tag: 'REBOTE LOCAL', shortMeta: 'Quilmes 2026', plateTitle: 'Exitosa edición de la Fiesta de Colectividades 2026', meta: 'Cultura y comunidad · Info Quilmes', title: 'GASTRONOMÍA Y SHOWS DE PRIMER NIVEL EN QUILMES', summary: 'Una de las coberturas locales más compartidas en portales y redes del distrito.', url: 'https://www.infoquilmes.com.ar/noticias/57170-exitosa-edicion-de-la-fiesta-de-colectividades-2026-con-gastronomia-y-shows-de-primer-nivel/' },
-      { icon: 'city', color: '#0e7490', color2: '#073c4b', tag: 'REBOTE LOCAL', shortMeta: 'Quilmes 2026', plateTitle: 'Las Noches de Quilmes 2026', meta: 'Comercios · Diario El Sol', title: 'PROMOCIONES Y DESCUENTOS EN TODO EL DISTRITO', summary: 'Repercusión en medios locales y redes vecinales sobre la edición 2026.', url: 'https://elsolnoticias.com.ar/se-viene-la-edicion-2026-de-las-noches-de-quilmes-con-descuentos-y-promociones/' }
+      { icon: 'city', color: '#1d4ed8', color2: '#0f286e', tag: 'QUILMES', shortMeta: 'Hoy 15:00 hs', plateTitle: 'Violento choque en República del Líbano y Larrea', meta: 'Quilmes · Hecho en Quilmes', title: 'UN AUTO TERMINÓ INCRUSTADO CONTRA LA PUERTA DE UNA CASA', summary: 'El siniestro ocurrió este sábado 26 de diciembre en la esquina de República del Líbano y Larrea.', url: 'https://hechoenquilmes.com/2026/12/26/violento-choque-en-republica-del-libano-y-larrea-un-auto-termino-incrustado-contra-la-puerta-de-una-casa/' }
     ],
     sec4A: [
-      { icon: 'doc', color: '#0e7490', color2: '#073c4b', tag: 'PROVINCIA', shortMeta: '02/12/2026', plateTitle: 'Axel Kicillof en la clase final de formación política', meta: 'PBA · Página/12', title: 'DEFINICIONES BONAERENSES EN EL CIERRE DE 2026', summary: 'El gobernador encabezó el cierre del curso de formación política 2026.', url: 'https://www.pagina12.com.ar/2026/12/02/axel-kicillof-disertara-en-la-clase-final-del-curso-de-formacion-politica-2026/' },
-      { icon: 'doc', color: '#166534', color2: '#09341a', tag: 'AMBIENTE PBA', shortMeta: 'Quilmes 2026', plateTitle: 'Actividades y talleres con perspectiva ambiental', meta: 'PBA / Quilmes · Quilmes Gobierno', title: 'ARTICULACIÓN LOCAL DE AGENDA AMBIENTAL 2026', summary: 'Cobertura oficial de las iniciativas ambientales del distrito.', url: 'https://www.quilmes.gov.ar/noticias/categorias.php?cat=17&pagina=2' }
-    ],
-    zonas: [
-      { color: '#795296', muni: 'QUILMES', head: 'Las Noches de Quilmes 2026', src: 'Diario El Sol', url: 'https://elsolnoticias.com.ar/se-viene-la-edicion-2026-de-las-noches-de-quilmes-con-descuentos-y-promociones/' },
-      { color: '#166534', muni: 'QUILMES', head: 'Fiesta de Colectividades 2026', src: 'Info Quilmes', url: 'https://www.infoquilmes.com.ar/noticias/57170-exitosa-edicion-de-la-fiesta-de-colectividades-2026-con-gastronomia-y-shows-de-primer-nivel/' },
-      { color: '#1d4ed8', muni: 'BERAZATEGUI', head: 'Portal Periódico El Progreso', src: 'El Progreso', url: 'https://periodicoelprogreso.com/' },
-      { color: '#0e7490', muni: 'AVELLANEDA', head: 'Portal El Termómetro Web', src: 'El Termómetro', url: 'https://eltermometroweb.com/' },
-      { color: '#5e3b7a', muni: 'LANÚS', head: 'Portal Diario Conurbano', src: 'D. Conurbano', url: 'https://diarioconurbano.com.ar/' },
-      { color: '#0369a1', muni: 'LOMAS', head: 'Portal El Diario Sur', src: 'El Diario Sur', url: 'https://www.eldiariosur.com/' },
-      { color: '#b91c1c', muni: 'VARELA / BROWN', head: 'Portal Infosur / La Noticia Sur', src: 'Infosur', url: 'https://infosurdiario.com.ar/' },
-      { color: '#4c2d66', muni: 'REGIÓN SUR', head: '7 municipios monitoreados', src: 'Cobertura · 26/12', url: '#sec-4' }
-    ],
-    sec5A: [
-      { icon: 'city', color: '#795296', color2: '#3f2752', tag: 'MUNICIPAL', shortMeta: 'Quilmes 2026', plateTitle: 'Agenda institucional de ambiente y gestión', meta: 'Quilmes · Quilmes Gobierno', title: 'BALANCE DE TALLERES Y POLÍTICAS AMBIENTALES', url: 'https://www.quilmes.gov.ar/noticias/categorias.php?cat=17&pagina=2' }
-    ],
-    sec5B: [
-      { icon: 'doc', color: '#166534', color2: '#09341a', tag: 'PROVINCIAL', shortMeta: '02/12/2026', plateTitle: 'Kicillof en el cierre del curso de formación política', meta: 'PBA · Página/12', title: 'EL GOBERNADOR ENCABEZÓ LA CLASE FINAL 2026', url: 'https://www.pagina12.com.ar/2026/12/02/axel-kicillof-disertara-en-la-clase-final-del-curso-de-formacion-politica-2026/' }
+      { icon: 'doc', color: '#0e7490', color2: '#073c4b', tag: 'PROVINCIA', shortMeta: 'Hoy 10:34 hs', plateTitle: 'Axel Kicillof firmó convenio a través de Provincia Leasing', meta: 'PBA · Cuarto Político', title: 'AVANCE DEL PROGRAMA PROVINCIA LEASING 2026', summary: 'El gobernador bonaerense rubricó un nuevo convenio destinado a facilitar equipamiento y financiamiento.', url: 'https://www.cuartopolitico.com/nota/2026-12-26-10-34-0-kicillof-firmo-convenio-con-kicillof-a-traves-de-provincia-leasing' }
     ],
     sec5C: [
-      { icon: 'doc', color: '#4c2d66', color2: '#231333', tag: 'EL DESTAPE', shortMeta: '23/12/2026', plateTitle: 'Repercusiones tras la cadena nacional', meta: 'El Destape Web', title: 'ANÁLISIS DEL DISCURSO PRESIDENCIAL DE DICIEMBRE', url: 'https://www.eldestapeweb.com/politica/presidente-milei-dijo-menos-6-veces-peor-paso-20261223145841' },
-      { icon: 'doc', color: '#0e7490', color2: '#073c4b', tag: 'EL DESTAPE', shortMeta: '20/12/2026', plateTitle: 'Encuestas electorales diciembre 2026 rumbo a 2027', meta: 'El Destape Web', title: 'QUÉ MIDEN LAS PRINCIPALES CONSULTORAS', url: 'https://www.eldestapeweb.com/politica/encuestas-electorales-diciembre-2026-dicen-proyeccion-explanans-haime-giacobbe-zuban-cordoba-atlasintel-cb-global-data-milei-rumbo-2027-20261220114111' },
-      { icon: 'doc', color: '#0369a1', color2: '#063652', tag: 'EL DESTAPE', shortMeta: '20/12/2026', plateTitle: 'Presupuesto 2027 y agenda en el Congreso', meta: 'El Destape Web', title: 'MEDIDAS Y DECISIONES POLÍTICAS DE DICIEMBRE', url: 'https://www.eldestapeweb.com/politica/milei-medidas-gobierno-vivo-hoy-domingo-20-diciembre-2026-ultimas-noticias-anuncios-oficiales-decisiones-politicas-repercusiones-argentina-20261220100510' }
+      { icon: 'doc', color: '#4c2d66', color2: '#231333', tag: 'EL DESTAPE', shortMeta: 'Hoy 13:37 hs', plateTitle: 'Milei y sus medidas de Gobierno en vivo este sábado 26/12', meta: 'Política · El Destape Web', title: 'AGENDA OFICIAL, CGT, ENCUESTA DE NAVIDAD Y DESIGNACIONES JUDICIALES', summary: 'Jorge Sola llamó a “resetear” la estrategia de la CGT; una encuesta mostró que el 66% está insatisfecho con el rumbo del país.', url: 'https://www.eldestapeweb.com/politica/milei-medidas-gobierno-vivo-hoy-sabado-26-diciembre-2026-ultimas-noticias-anuncios-oficiales-decisiones-politicas-repercusiones-argentina-20261226100114' }
     ],
     sec6: [
-      { icon: 'chart', color: '#b91c1c', color2: '#631010', tag: 'ECONOMÍA', shortMeta: '26/12/2026', plateTitle: 'Dólar hoy y dólar blue: cotización del 26/12', meta: 'Economía · C5N', title: 'SEGUIMIENTO DEL MERCADO CAMBIARIO HOY', summary: 'Cotización actualizada del dólar oficial, blue y financieros este sábado 26 de diciembre de 2026.', url: 'https://www.c5n.com/economia/dolar-hoy-dolar-blue-hoy-cuanto-cotiza-el-26-diciembre-n258109' },
-      { icon: 'chart', color: '#0f766e', color2: '#083d39', tag: 'INDEC', shortMeta: '16/12/2026', plateTitle: 'El PBI cayó 1,6% en el tercer trimestre', meta: 'Economía · C5N', title: 'INFORME DEL INDEC SOBRE LA ACTIVIDAD ECONÓMICA', summary: 'El dato oficial confirmó la retracción del producto durante el tercer trimestre de 2026.', url: 'https://www.c5n.com/economia/el-indec-confirmo-la-recesion-que-niega-el-gobierno-el-pbi-cayo-16-el-tercer-trimestre-n257253' }
+      { icon: 'chart', color: '#0f766e', color2: '#083d39', tag: 'TIEMPO AR', shortMeta: 'Hoy 08:20 hs', plateTitle: 'Navidad con freno de mano: el consumo empató al 2025', meta: 'Economía · Tiempo Argentino', title: 'LAS VENTAS SUBIERON APENAS 0,1% INTERANUAL SEGÚN CAME', summary: 'Entre la prudencia y el uso de tarjetas de crédito, la Navidad no logró reactivar el comercio minorista. Electrodomésticos cayó más de 17%.', url: 'https://www.tiempoar.com.ar/ta_article/navidad-con-freno-de-mano-el-consumo-empato-al-2025-bajo-el-ajuste-de-milei/' }
     ],
     tapas12: [
-      { name: 'Diario El Sol', color: '#b91c1c', color2: '#7f1d1d', kicker: 'ZONA SUR', edition: 'Local', headline: 'Quilmes y la región en la agenda del fin de semana', sub: 'Acceso directo a la edición del diario.', tag: 'Zona Sur', url: 'https://elsolnoticias.com.ar/' },
-      { name: 'Perspectiva Sur', color: '#1d4ed8', color2: '#1e3a8a', kicker: 'ZONA SUR', edition: 'Digital', headline: 'Servicios, transporte y actualidad regional', sub: 'Acceso directo a la portada de Zona Sur.', tag: 'Zona Sur', url: 'https://www.perspectivasur.com/' },
-      { name: 'Página/12', color: '#0e7490', color2: '#164e63', kicker: 'NACIONAL', edition: 'Impresa', headline: 'Tapa principal de la edición de hoy', sub: 'Acceso directo a la edición impresa.', tag: 'Nacional', url: 'https://www.pagina12.com.ar/edicion-impresa' },
+      { name: 'Diario El Sol', color: '#b91c1c', color2: '#7f1d1d', kicker: 'ZONA SUR', edition: 'Local', headline: 'Edición de hoy en Quilmes y la región', sub: 'Acceso directo a la portada.', tag: 'Zona Sur', url: 'https://elsolnoticias.com.ar/' },
+      { name: 'Perspectiva Sur', color: '#1d4ed8', color2: '#1e3a8a', kicker: 'ZONA SUR', edition: 'Digital', headline: 'Actualidad regional de Zona Sur', sub: 'Acceso directo a la portada.', tag: 'Zona Sur', url: 'https://www.perspectivasur.com/' },
+      { name: 'Página/12', color: '#0e7490', color2: '#164e63', kicker: 'NACIONAL', edition: 'Impresa', headline: 'Tapa principal de hoy', sub: 'Acceso directo a la edición impresa.', tag: 'Nacional', url: 'https://www.pagina12.com.ar/edicion-impresa' },
       { name: 'Tiempo Argentino', color: '#0369a1', color2: '#0c4a6e', kicker: 'NACIONAL', edition: 'Digital', headline: 'Portada principal de Tiempo Argentino', sub: 'Actualidad nacional y bonaerense.', tag: 'Nacional', url: 'https://www.tiempoar.com.ar/' },
-      { name: 'Clarín', color: '#dc2626', color2: '#991b1b', kicker: 'NACIONAL', edition: 'Impresa', headline: 'Tapa principal de la edición de hoy', sub: 'Acceso directo a la edición impresa.', tag: 'Nacional', url: 'https://www.clarin.com/edicion-impresa' },
+      { name: 'Clarín', color: '#dc2626', color2: '#991b1b', kicker: 'NACIONAL', edition: 'Impresa', headline: 'Tapa principal de hoy', sub: 'Acceso directo a la edición impresa.', tag: 'Nacional', url: 'https://www.clarin.com/edicion-impresa' },
       { name: 'La Nación', color: '#0f172a', color2: '#1e293b', kicker: 'NACIONAL', edition: 'Digital', headline: 'Portada principal de La Nación', sub: 'Actualidad política y económica.', tag: 'Nacional', url: 'https://www.lanacion.com.ar/' },
       { name: 'Diario Popular', color: '#d97706', color2: '#92400e', kicker: 'NACIONAL', edition: 'Impresa', headline: 'Portada principal y El Quilmeño', sub: 'Actualidad nacional y Zona Sur.', tag: 'Nacional', url: 'https://www.diariopopular.com.ar/' },
       { name: 'Diario Crónica', color: '#ea580c', color2: '#9a3412', kicker: 'NACIONAL', edition: 'Web', headline: 'Portada principal de Diario Crónica', sub: 'Último momento, sociedad y política.', tag: 'Nacional', url: 'https://www.cronica.com.ar/' },
       { name: 'El Destape Web', color: '#4c2d66', color2: '#2e1a40', kicker: 'DIGITAL', edition: 'Web', headline: 'Portada principal de El Destape Web', sub: 'Política, economía y sociedad.', tag: 'Digital', url: 'https://www.eldestapeweb.com/' },
       { name: 'Futurock', color: '#0f766e', color2: '#134e4a', kicker: 'DIGITAL', edition: 'Web', headline: 'Portada principal de Futurock', sub: 'Análisis político, cultura y actualidad.', tag: 'Digital', url: 'https://futurock.fm/' },
       { name: 'C5N', color: '#be123c', color2: '#881337', kicker: 'DIGITAL', edition: 'Web', headline: 'Portada principal de C5N', sub: 'Economía, política y último momento.', tag: 'Digital', url: 'https://www.c5n.com/' },
-      { name: 'Cenital', color: '#334155', color2: '#0f172a', kicker: 'DIGITAL', edition: 'Digital', headline: 'Portada principal de Cenital', sub: 'Análisis de la agenda nacional e internacional.', tag: 'Digital', url: 'https://cenital.com/' }
+      { name: 'Cenital', color: '#334155', color2: '#0f172a', kicker: 'DIGITAL', edition: 'Digital', headline: 'Portada principal de Cenital', sub: 'Análisis de la agenda nacional.', tag: 'Digital', url: 'https://cenital.com/' }
     ]
   };
 
   const ICONS = {
     city: '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V7l8-4v18"/><path d="M19 21V11l-6-4"/><path d="M9 9h.01M9 13h.01M9 17h.01"/></svg>',
-    route: '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19 8 5h8l4 14"/><path d="M12 8v3m0 4v2"/></svg>',
-    train: '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="14" rx="2"/><path d="M4 11h16M8 17l-2 4m10-4 2 4"/></svg>',
     doc: '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg>',
-    chart: '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 20V10M12 20V4M6 20v-6"/></svg>',
-    plus: '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>',
-    cpu: '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 1v3m6-3v3M9 20v3m6-3v3M20 9h3m-3 6h3M1 9h3m-3 6h3"/></svg>'
+    chart: '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 20V10M12 20V4M6 20v-6"/></svg>'
   };
 
   function getDomain(url) {
@@ -614,10 +540,7 @@
 
   renderCards('gridSec1', INFORME_DATA.sec1);
   renderCards('gridSec2', INFORME_DATA.sec2);
-  renderCards('gridSec3', INFORME_DATA.sec3);
   renderCards('gridSec4A', INFORME_DATA.sec4A);
-  renderCards('gridSec5A', INFORME_DATA.sec5A);
-  renderCards('gridSec5B', INFORME_DATA.sec5B);
   renderCards('gridSec5C', INFORME_DATA.sec5C);
   renderCards('gridSec6', INFORME_DATA.sec6);
 
@@ -630,22 +553,6 @@
     a.rel = 'noopener';
     a.innerHTML = `<span class="media-pill-name" title="${m.name}">${m.name}</span><span class="media-pill-tag">${m.kind}</span>`;
     mediaGrid.appendChild(a);
-  });
-
-  const grid4B = document.getElementById('gridSec4B');
-  INFORME_DATA.zonas.forEach(z => {
-    const d = document.createElement('div');
-    d.className = 'muni-card searchable';
-    d.style.borderTop = `3px solid ${z.color}`;
-    d.innerHTML = `
-      <div>
-        <div class="muni-badge" style="color:${z.color}">${z.muni}</div>
-        <div class="muni-head">${z.head}</div>
-        <div class="muni-src">${z.src}</div>
-      </div>
-      <div><a class="btn-nota" style="padding:5px 10px;font-size:0.68rem" href="${z.url}" ${z.url.startsWith('#') ? '' : 'target="_blank" rel="noopener"'}>${z.url.startsWith('#') ? 'Ver sección ↑' : 'Ver nota ›'}</a></div>
-    `;
-    grid4B.appendChild(d);
   });
 
   const tapasGrid = document.getElementById('tapasGrid');
