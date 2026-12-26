@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Informe Diario de Prensa (26/12/2026 - Corte 17:12 hs) | Secretaría de Ambiente y GIRSU — Municipio de Quilmes</title>
+<title>Informe Diario de Prensa (26/12/2026 - Corte 17:25 hs) | Secretaría de Ambiente y GIRSU — Municipio de Quilmes</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -14,7 +14,13 @@
     --violet-hover: #63407d;
     --violet-soft: #f6f2fa;
     --violet-border: #dfd3ea;
+    --amber-dark: #92400e;
+    --amber: #d97706;
+    --amber-soft: #fffbeb;
+    --amber-border: #fcd34d;
     --green-inst: #166534;
+    --green-soft: #f0fdf4;
+    --green-border: #bbf7d0;
     --bg-page: #f4f1f8;
     --card-bg: #ffffff;
     --text-main: #18151c;
@@ -22,7 +28,7 @@
     --text-muted: #686170;
     --border-light: #e6dfed;
     --shadow-sm: 0 2px 10px rgba(76, 45, 102, 0.05);
-    --shadow-md: 0 14px 30px rgba(76, 45, 102, 0.12);
+    --shadow-md: 0 12px 26px rgba(76, 45, 102, 0.11);
   }
 
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -31,7 +37,7 @@
     font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     background-color: var(--bg-page);
     color: var(--text-main);
-    line-height: 1.5;
+    line-height: 1.48;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
   }
@@ -41,8 +47,8 @@
     color: #ffffff;
     font-size: 0.7rem;
     font-weight: 700;
-    letter-spacing: 0.65px;
-    padding: 8px 16px;
+    letter-spacing: 0.6px;
+    padding: 7px 16px;
   }
   .top-bar-inner {
     max-width: 1180px; margin: 0 auto; display: flex;
@@ -51,15 +57,15 @@
   .top-bar-link { color: #ffffff; text-decoration: none; }
   .top-bar-link:hover { text-decoration: underline; }
 
-  header.inst-header { background: var(--card-bg); border-bottom: 1px solid var(--border-light); padding: 13px 16px; }
+  header.inst-header { background: var(--card-bg); border-bottom: 1px solid var(--border-light); padding: 12px 16px; }
   .header-inner {
     max-width: 1180px; margin: 0 auto; display: flex;
     flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
   }
   .logo-wrap { display: flex; align-items: center; gap: 11px; text-decoration: none; }
-  .logo-text strong { display: block; font-size: 1.16rem; font-weight: 800; color: var(--text-main); letter-spacing: 0.5px; line-height: 1; }
-  .logo-text span { display: block; font-size: 0.62rem; font-weight: 600; color: var(--text-muted); letter-spacing: 2.5px; margin-top: 3px; }
-  .header-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .logo-text strong { display: block; font-size: 1.15rem; font-weight: 800; color: var(--text-main); letter-spacing: 0.5px; line-height: 1; }
+  .logo-text span { display: block; font-size: 0.6rem; font-weight: 600; color: var(--text-muted); letter-spacing: 2.5px; margin-top: 3px; }
+  .header-actions { display: flex; align-items: center; gap: 8px; }
   .btn-icon, .btn-primary {
     display: inline-flex; align-items: center; gap: 6px; border-radius: 10px;
     padding: 8px 14px; font-family: inherit; font-size: 0.77rem; font-weight: 700;
@@ -71,38 +77,57 @@
   .btn-primary:hover { background: var(--violet-hover); border-color: var(--violet-hover); }
 
   main.container {
-    max-width: 1180px; margin: 22px auto; padding: 0 16px 56px;
-    display: flex; flex-direction: column; gap: 20px;
+    max-width: 1180px; margin: 20px auto; padding: 0 16px 48px;
+    display: flex; flex-direction: column; gap: 18px;
   }
 
   .hero-card {
     background: var(--card-bg); border: 1px solid var(--violet-border);
-    border-radius: 18px; padding: 26px; box-shadow: var(--shadow-sm);
+    border-radius: 18px; padding: 22px 24px; box-shadow: var(--shadow-sm);
     position: relative; overflow: hidden;
   }
   .hero-card::before {
     content: ""; position: absolute; top: 0; left: 0; right: 0; height: 4px;
     background: linear-gradient(90deg, var(--violet-dark), var(--violet), #166534);
   }
-  .hero-eyebrow { font-size: 0.78rem; font-weight: 700; color: var(--text-muted); margin-bottom: 8px; }
+  .hero-eyebrow { font-size: 0.77rem; font-weight: 700; color: var(--text-muted); margin-bottom: 6px; }
   .hero-eyebrow .muni { color: var(--violet); }
   .hero-eyebrow .sec { color: var(--green-inst); }
-  .hero-card h1 { font-size: clamp(1.55rem, 2.8vw, 2.15rem); font-weight: 800; color: var(--text-main); line-height: 1.14; letter-spacing: -0.4px; }
+  .hero-card h1 { font-size: clamp(1.5rem, 2.7vw, 2.05rem); font-weight: 800; color: var(--text-main); line-height: 1.14; letter-spacing: -0.4px; }
   .hero-date-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 6px; }
-  .hero-date { font-size: 1.25rem; font-weight: 800; color: var(--violet); }
+  .hero-date { font-size: 1.2rem; font-weight: 800; color: var(--violet); }
   .corte-badge {
-    display: inline-flex; align-items: center; gap: 5px; font-size: 0.7rem; font-weight: 800;
+    display: inline-flex; align-items: center; gap: 5px; font-size: 0.69rem; font-weight: 800;
     text-transform: uppercase; letter-spacing: 0.4px; color: var(--violet-dark);
     background: var(--violet-soft); border: 1px solid var(--violet-border);
     padding: 4px 11px; border-radius: 999px;
   }
-  .hero-sub { font-size: 0.9rem; color: var(--text-secondary); margin-top: 8px; }
+  .alert-banner {
+    margin-top: 14px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+    background: var(--amber-soft); border: 1px solid var(--amber-border); border-left: 4px solid var(--amber);
+    border-radius: 12px; padding: 10px 14px; font-size: 0.81rem; color: var(--amber-dark); font-weight: 700;
+  }
+  .alert-banner a { color: var(--amber-dark); text-decoration: underline; font-weight: 800; margin-left: auto; }
 
-  .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--border-light); }
+  .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 16px; }
   @media (max-width: 780px) { .kpi-grid { grid-template-columns: repeat(2, 1fr); } }
-  .kpi-item { background: var(--violet-soft); border: 1px solid var(--violet-border); border-radius: 12px; padding: 11px 13px; display: flex; flex-direction: column; gap: 2px; }
-  .kpi-item span { font-size: 0.63rem; text-transform: uppercase; color: var(--text-muted); font-weight: 700; letter-spacing: 0.45px; }
-  .kpi-item strong { color: var(--text-main); font-size: 0.85rem; font-weight: 800; }
+  .kpi-item {
+    background: var(--violet-soft); border: 1px solid var(--violet-border);
+    border-top: 3px solid var(--violet); border-radius: 12px; padding: 11px 13px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .kpi-item.kpi-amber { background: var(--amber-soft); border-color: var(--amber-border); border-top-color: var(--amber); }
+  .kpi-item.kpi-green { background: var(--green-soft); border-color: var(--green-border); border-top-color: var(--green-inst); }
+  .kpi-ico {
+    width: 34px; height: 34px; border-radius: 10px; background: #ffffff;
+    border: 1px solid var(--violet-border); display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0; font-size: 1rem;
+  }
+  .kpi-item.kpi-amber .kpi-ico { border-color: var(--amber-border); }
+  .kpi-item.kpi-green .kpi-ico { border-color: var(--green-border); }
+  .kpi-text { display: flex; flex-direction: column; min-width: 0; }
+  .kpi-text span { font-size: 0.62rem; text-transform: uppercase; color: var(--text-muted); font-weight: 700; letter-spacing: 0.4px; }
+  .kpi-text strong { color: var(--text-main); font-size: 0.85rem; font-weight: 800; line-height: 1.2; }
 
   nav.sticky-nav {
     position: sticky; top: 8px; z-index: 40;
@@ -110,95 +135,86 @@
     border: 1px solid var(--violet-border); border-radius: 14px; padding: 8px 12px; box-shadow: var(--shadow-sm);
   }
   .nav-inner { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-  .nav-links { display: flex; align-items: center; gap: 6px; overflow-x: auto; white-space: nowrap; scrollbar-width: none; }
+  .nav-links { display: flex; align-items: center; gap: 5px; overflow-x: auto; white-space: nowrap; scrollbar-width: none; }
   .nav-links::-webkit-scrollbar { display: none; }
   .nav-links a {
-    text-decoration: none; color: var(--violet-dark); font-size: 0.74rem; font-weight: 700;
-    padding: 6px 12px; border-radius: 9px; background: transparent; flex-shrink: 0; transition: all 0.14s ease;
+    text-decoration: none; color: var(--violet-dark); font-size: 0.73rem; font-weight: 700;
+    padding: 6px 11px; border-radius: 9px; background: transparent; flex-shrink: 0; transition: all 0.14s ease;
   }
   .nav-links a:hover, .nav-links a.active { background: var(--violet); color: #ffffff; }
-  .search-box { position: relative; min-width: 230px; flex-shrink: 0; }
+  .search-box { position: relative; min-width: 220px; flex-shrink: 0; }
   .search-box input {
     width: 100%; padding: 7px 46px 7px 12px; border: 1px solid var(--violet-border); border-radius: 9px;
-    font-family: inherit; font-size: 0.79rem; background: var(--bg-page); color: var(--text-main); outline: none;
+    font-family: inherit; font-size: 0.78rem; background: var(--bg-page); color: var(--text-main); outline: none;
   }
   .search-box input:focus { background: var(--card-bg); border-color: var(--violet); box-shadow: 0 0 0 3px rgba(121, 82, 150, 0.12); }
   .search-count {
     position: absolute; right: 7px; top: 50%; transform: translateY(-50%);
-    font-size: 0.66rem; font-weight: 800; color: #ffffff; background: var(--violet);
+    font-size: 0.65rem; font-weight: 800; color: #ffffff; background: var(--violet);
     padding: 1px 7px; border-radius: 999px; display: none;
   }
   @media (max-width: 820px) { .nav-inner { flex-direction: column; align-items: stretch; } .search-box { width: 100%; } }
 
   section.block {
     background: var(--card-bg); border: 1px solid var(--violet-border);
-    border-radius: 18px; padding: 22px 24px; box-shadow: var(--shadow-sm); scroll-margin-top: 86px;
+    border-radius: 18px; padding: 20px 22px; box-shadow: var(--shadow-sm); scroll-margin-top: 84px;
   }
-  @media (max-width: 640px) { section.block { padding: 16px; } }
+  @media (max-width: 640px) { section.block { padding: 15px; } }
   .section-header {
     display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;
-    margin-bottom: 16px; padding-bottom: 10px; border-bottom: 2px solid var(--violet-soft);
+    margin-bottom: 14px; padding-bottom: 9px; border-bottom: 2px solid var(--violet-soft);
   }
-  .section-header h2 { font-size: 0.98rem; font-weight: 800; color: var(--violet-dark); text-transform: uppercase; letter-spacing: 0.35px; }
+  .section-header h2 { font-size: 0.96rem; font-weight: 800; color: var(--violet-dark); text-transform: uppercase; letter-spacing: 0.35px; }
   .monitor-badge {
-    font-size: 0.7rem; font-weight: 700; color: var(--violet-dark);
-    background: var(--violet-soft); border: 1px solid var(--violet-border); padding: 4px 11px; border-radius: 999px;
+    font-size: 0.69rem; font-weight: 700; color: var(--violet-dark);
+    background: var(--violet-soft); border: 1px solid var(--violet-border); padding: 3px 10px; border-radius: 999px;
   }
 
-  .cards-grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
-  .cards-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .cards-grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 13px; }
+  .cards-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 13px; }
   @media (max-width: 980px) { .cards-grid-3 { grid-template-columns: repeat(2, 1fr); } }
   @media (max-width: 640px) { .cards-grid-2, .cards-grid-3 { grid-template-columns: 1fr; } }
 
   .editorial-card {
-    background: var(--card-bg); border: 1px solid var(--violet-border); border-radius: 15px;
+    background: var(--card-bg); border: 1px solid var(--violet-border); border-radius: 14px;
     overflow: hidden; display: flex; flex-direction: column;
     transition: border-color 0.16s ease, box-shadow 0.16s ease, transform 0.16s ease;
   }
   .editorial-card:hover { border-color: var(--violet); box-shadow: var(--shadow-md); transform: translateY(-2px); }
   .plate {
-    position: relative; padding: 16px 18px 18px; display: flex; flex-direction: column;
-    justify-content: space-between; gap: 12px; color: #ffffff; min-height: 124px; overflow: hidden;
+    position: relative; padding: 13px 15px 14px; display: flex; flex-direction: column;
+    justify-content: space-between; gap: 9px; color: #ffffff; min-height: 98px; overflow: hidden;
   }
   .plate::before {
     content: ""; position: absolute; inset: 0;
-    background: radial-gradient(circle at 92% 12%, rgba(255,255,255,0.24) 0%, transparent 45%),
+    background: radial-gradient(circle at 92% 12%, rgba(255,255,255,0.22) 0%, transparent 45%),
                 linear-gradient(180deg, rgba(255,255,255,0.08) 0%, rgba(0,0,0,0.16) 100%);
     pointer-events: none;
   }
-  .plate::after {
-    content: ""; position: absolute; inset: 0;
-    background-image: linear-gradient(rgba(255,255,255,0.07) 1px, transparent 1px),
-                      linear-gradient(90deg, rgba(255,255,255,0.07) 1px, transparent 1px);
-    background-size: 22px 22px;
-    mask-image: radial-gradient(circle at 80% 30%, black 15%, transparent 80%);
-    -webkit-mask-image: radial-gradient(circle at 80% 30%, black 15%, transparent 80%);
-    pointer-events: none;
-  }
-  .plate-watermark { position: absolute; right: -12px; bottom: -14px; width: 84px; height: 84px; opacity: 0.14; pointer-events: none; z-index: 0; }
+  .plate-watermark { position: absolute; right: -10px; bottom: -12px; width: 72px; height: 72px; opacity: 0.14; pointer-events: none; z-index: 0; }
   .plate-watermark svg { width: 100%; height: 100%; }
   .plate-top { position: relative; z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
   .plate-kicker-wrap {
-    display: inline-flex; align-items: center; gap: 6px;
+    display: inline-flex; align-items: center; gap: 5px;
     background: rgba(255,255,255,0.16); border: 1px solid rgba(255,255,255,0.28);
-    padding: 3px 9px 3px 5px; border-radius: 999px; backdrop-filter: blur(4px);
+    padding: 2px 8px 2px 4px; border-radius: 999px;
   }
-  .plate-icon { width: 20px; height: 20px; border-radius: 50%; background: rgba(255,255,255,0.22); display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
-  .plate-kicker { font-size: 0.63rem; font-weight: 800; letter-spacing: 0.65px; text-transform: uppercase; }
-  .plate-time { font-size: 0.66rem; font-weight: 700; color: rgba(255, 255, 255, 0.92); white-space: nowrap; }
-  .plate-display { position: relative; z-index: 1; font-size: 1.04rem; font-weight: 800; line-height: 1.24; letter-spacing: -0.2px; text-shadow: 0 1px 2px rgba(0,0,0,0.18); }
+  .plate-icon { width: 18px; height: 18px; border-radius: 50%; background: rgba(255,255,255,0.22); display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .plate-kicker { font-size: 0.61rem; font-weight: 800; letter-spacing: 0.6px; text-transform: uppercase; }
+  .plate-time { font-size: 0.64rem; font-weight: 700; color: rgba(255, 255, 255, 0.92); white-space: nowrap; }
+  .plate-display { position: relative; z-index: 1; font-size: 0.98rem; font-weight: 800; line-height: 1.22; letter-spacing: -0.2px; text-shadow: 0 1px 2px rgba(0,0,0,0.16); }
 
-  .card-body { padding: 14px 16px 15px; display: flex; flex-direction: column; gap: 7px; flex-grow: 1; }
-  .card-meta { font-size: 0.69rem; font-weight: 700; color: var(--violet); text-transform: uppercase; letter-spacing: 0.3px; }
-  .card-title { font-size: 0.89rem; font-weight: 800; color: var(--text-main); line-height: 1.28; }
-  .card-summary { font-size: 0.81rem; color: var(--text-secondary); line-height: 1.44; flex-grow: 1; }
-  .card-footer { margin-top: 6px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-  .card-source-domain { font-size: 0.68rem; color: var(--text-muted); font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .card-body { padding: 12px 14px 13px; display: flex; flex-direction: column; gap: 6px; flex-grow: 1; }
+  .card-meta { font-size: 0.67rem; font-weight: 700; color: var(--violet); text-transform: uppercase; letter-spacing: 0.3px; }
+  .card-title { font-size: 0.86rem; font-weight: 800; color: var(--text-main); line-height: 1.26; }
+  .card-summary { font-size: 0.79rem; color: var(--text-secondary); line-height: 1.42; flex-grow: 1; }
+  .card-footer { margin-top: 5px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .card-source-domain { font-size: 0.66rem; color: var(--text-muted); font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
   .btn-nota {
-    display: inline-flex; align-items: center; gap: 5px; padding: 6px 13px;
+    display: inline-flex; align-items: center; gap: 5px; padding: 5px 12px;
     background: var(--violet-soft); color: var(--violet-dark); border: 1px solid var(--violet-border);
-    border-radius: 8px; text-decoration: none; font-size: 0.72rem; font-weight: 800;
+    border-radius: 8px; text-decoration: none; font-size: 0.71rem; font-weight: 800;
     transition: all 0.15s ease; white-space: nowrap; flex-shrink: 0;
   }
   .btn-nota:hover { background: var(--violet); color: #ffffff; border-color: var(--violet); }
@@ -207,7 +223,6 @@
   @media (max-width: 980px) { .media-grid { grid-template-columns: repeat(3, 1fr); } }
   @media (max-width: 680px) { .media-grid { grid-template-columns: repeat(2, 1fr); } }
   @media (max-width: 420px) { .media-grid { grid-template-columns: 1fr; } }
-
   .media-pill {
     display: flex; align-items: center; justify-content: space-between; gap: 6px;
     text-decoration: none; background: var(--violet-soft); border: 1px solid var(--violet-border);
@@ -215,7 +230,7 @@
   }
   .media-pill.destacado { background: #ffffff; border-color: var(--violet); border-left-width: 4px; }
   .media-pill-name { font-size: 0.72rem; font-weight: 700; color: var(--violet-dark); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .media-pill-tag { font-size: 0.6rem; font-weight: 700; color: var(--text-muted); background: #ffffff; border: 1px solid var(--violet-border); padding: 1px 5px; border-radius: 4px; flex-shrink: 0; }
+  .media-pill-tag { font-size: 0.59rem; font-weight: 700; color: var(--text-muted); background: #ffffff; border: 1px solid var(--violet-border); padding: 1px 5px; border-radius: 4px; flex-shrink: 0; }
   a.media-pill:hover { background: var(--violet); border-color: var(--violet); }
   a.media-pill:hover .media-pill-name { color: #ffffff; }
   a.media-pill:hover .media-pill-tag { background: rgba(255,255,255,0.16); border-color: rgba(255,255,255,0.28); color: #ffffff; }
@@ -224,12 +239,14 @@
   @media (max-width: 820px) { .clima-grid { grid-template-columns: repeat(2, 1fr); } }
   @media (max-width: 480px) { .clima-grid { grid-template-columns: 1fr; } }
   .clima-box {
-    background: var(--violet-soft); border: 1px solid var(--violet-border); border-left: 3px solid var(--violet);
-    border-radius: 11px; padding: 12px 14px; font-size: 0.8rem; color: var(--text-secondary);
+    background: var(--violet-soft); border: 1px solid var(--violet-border); border-left: 4px solid var(--violet);
+    border-radius: 11px; padding: 12px 14px; font-size: 0.79rem; color: var(--text-secondary);
   }
-  .clima-box strong { display: block; font-size: 0.66rem; color: var(--violet-dark); text-transform: uppercase; letter-spacing: 0.45px; margin-bottom: 4px; }
+  .clima-box.alerta { background: var(--amber-soft); border-color: var(--amber-border); border-left-color: var(--amber); color: #451a03; }
+  .clima-box.alerta strong { color: var(--amber-dark); }
+  .clima-box strong { display: block; font-size: 0.65rem; color: var(--violet-dark); text-transform: uppercase; letter-spacing: 0.45px; margin-bottom: 4px; }
 
-  .tapas-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 13px; }
+  .tapas-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
   @media (max-width: 1020px) { .tapas-grid { grid-template-columns: repeat(3, 1fr); } }
   @media (max-width: 760px) { .tapas-grid { grid-template-columns: repeat(2, 1fr); } }
   @media (max-width: 480px) { .tapas-grid { grid-template-columns: 1fr; } }
@@ -240,36 +257,37 @@
     transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
   }
   .paper-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); border-color: var(--violet); }
-  .paper-masthead { padding: 14px 14px 12px; color: #ffffff; position: relative; overflow: hidden; }
+  .paper-masthead { padding: 13px 13px 11px; color: #ffffff; position: relative; overflow: hidden; }
   .paper-masthead::after { content: ""; position: absolute; inset: 0; background: linear-gradient(135deg, rgba(255,255,255,0.2) 0%, rgba(0,0,0,0.18) 100%); pointer-events: none; }
   .paper-masthead-top {
     position: relative; z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 6px;
-    font-size: 0.58rem; font-weight: 700; letter-spacing: 0.65px; text-transform: uppercase; opacity: 0.94;
+    font-size: 0.57rem; font-weight: 700; letter-spacing: 0.6px; text-transform: uppercase; opacity: 0.94;
     margin-bottom: 5px; padding-bottom: 4px; border-bottom: 1px solid rgba(255,255,255,0.3);
   }
-  .paper-masthead-name { position: relative; z-index: 1; font-size: 1.04rem; font-weight: 800; letter-spacing: 0.2px; text-transform: uppercase; line-height: 1.1; }
-  .paper-body { padding: 13px 14px; display: flex; flex-direction: column; gap: 7px; flex-grow: 1; }
-  .paper-headline { font-size: 0.89rem; font-weight: 800; color: var(--text-main); line-height: 1.28; }
-  .paper-sub { font-size: 0.75rem; color: var(--text-secondary); line-height: 1.38; }
-  .paper-footer { padding: 9px 14px; background: var(--violet-soft); border-top: 1px solid var(--violet-border); display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-  .paper-tag { font-size: 0.63rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase; }
+  .paper-masthead-name { position: relative; z-index: 1; font-size: 1rem; font-weight: 800; letter-spacing: 0.2px; text-transform: uppercase; line-height: 1.1; }
+  .paper-body { padding: 12px 13px; display: flex; flex-direction: column; gap: 6px; flex-grow: 1; }
+  .paper-headline { font-size: 0.86rem; font-weight: 800; color: var(--text-main); line-height: 1.26; }
+  .paper-sub { font-size: 0.74rem; color: var(--text-secondary); line-height: 1.36; }
+  .paper-footer { padding: 8px 13px; background: var(--violet-soft); border-top: 1px solid var(--violet-border); display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .paper-tag { font-size: 0.61rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase; }
 
-  footer.inst-footer { background: var(--card-bg); border-top: 3px solid var(--violet); padding: 16px; text-align: center; font-size: 0.8rem; font-weight: 700; color: var(--violet-dark); }
+  footer.inst-footer { background: var(--card-bg); border-top: 3px solid var(--violet); padding: 15px; text-align: center; font-size: 0.78rem; font-weight: 700; color: var(--violet-dark); }
   .hidden-card { display: none !important; }
-  #noResults { display: none; text-align: center; padding: 18px; background: var(--card-bg); border: 1px dashed var(--violet-border); border-radius: 10px; color: var(--text-muted); font-size: 0.85rem; }
+  #noResults { display: none; text-align: center; padding: 18px; background: var(--card-bg); border: 1px dashed var(--violet-border); border-radius: 10px; color: var(--text-muted); font-size: 0.84rem; }
 
-  @page { size: A4; margin: 9mm; }
+  @page { size: A4; margin: 7mm; }
   @media print {
-    body { background: #ffffff; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    body { background: #ffffff; -webkit-print-color-adjust: exact; print-color-adjust: exact; font-size: 12px; }
     nav.sticky-nav, .header-actions { display: none !important; }
-    main.container { max-width: 100%; margin: 6px auto; padding: 0; gap: 11px; }
-    .hero-card, section.block { box-shadow: none !important; padding: 13px 14px; border-radius: 12px; break-inside: avoid; }
-    .section-header { break-after: avoid; }
+    main.container { max-width: 100%; margin: 4px auto; padding: 0; gap: 9px; }
+    .hero-card, section.block { box-shadow: none !important; padding: 10px 12px; border-radius: 10px; break-inside: avoid; }
+    .section-header { break-after: avoid; margin-bottom: 8px; padding-bottom: 5px; }
     .editorial-card, .paper-card, .clima-box { break-inside: avoid; box-shadow: none !important; }
-    .plate { min-height: 98px; padding: 12px 14px; }
-    .media-grid { grid-template-columns: repeat(4, 1fr); gap: 5px; }
-    .media-pill { padding: 4px 7px; }
-    .tapas-grid { grid-template-columns: repeat(4, 1fr); gap: 8px; }
+    .plate { min-height: 76px; padding: 9px 11px; }
+    .card-body { padding: 9px 11px; }
+    .media-grid { grid-template-columns: repeat(4, 1fr); gap: 4px; }
+    .media-pill { padding: 4px 6px; }
+    .tapas-grid { grid-template-columns: repeat(4, 1fr); gap: 6px; }
   }
 </style>
 </head>
@@ -278,14 +296,14 @@
 <div class="top-bar">
   <div class="top-bar-inner">
     <a class="top-bar-link" href="https://www.quilmes.gov.ar/" target="_blank" rel="noopener">▸ QUILMES GOBIERNO · QUILMES.GOV.AR</a>
-    <span>26.12.2026 · CORTE 17:12 HS</span>
+    <span>26.12.2026 · CORTE 17:25 HS</span>
   </div>
 </div>
 
 <header class="inst-header">
   <div class="header-inner">
     <a class="logo-wrap" href="https://www.quilmes.gov.ar/" target="_blank" rel="noopener">
-      <svg width="36" height="36" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Quilmes Gobierno">
+      <svg width="34" height="34" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Quilmes Gobierno">
         <circle cx="22" cy="19" r="13.5" stroke="#795296" stroke-width="5"/>
         <path d="M12 36.5C18.5 32.5 25.5 32.5 32 36.5" stroke="#795296" stroke-width="3.2" stroke-linecap="round"/>
       </svg>
@@ -312,9 +330,12 @@
     <h1>Informe Diario de Prensa</h1>
     <div class="hero-date-row">
       <span class="hero-date">26.12.2026</span>
-      <span class="corte-badge">Corte 17:12 hs</span>
+      <span class="corte-badge">Corte 17:25 hs</span>
     </div>
-    <p class="hero-sub">Cobertura de medios locales, provinciales y nacionales para el <strong>Sec. Roberto Gaudio</strong>.</p>
+    <div class="alert-banner">
+      <span>⚠️ ALERTA AMARILLA EN QUILMES: Tormentas fuertes, lluvias intensas en períodos cortos y ráfagas.</span>
+      <a href="https://elsolnoticias.com.ar/alerta-amarilla-por-tormentas-en-quilmes-3/" target="_blank" rel="noopener">Ver alerta ›</a>
+    </div>
     <div class="kpi-grid" id="kpiGrid"></div>
   </div>
 
@@ -322,10 +343,10 @@
     <div class="nav-inner">
       <div class="nav-links" id="navLinks">
         <a href="#sec-1" class="active">1. Claves (6)</a>
-        <a href="#sec-2">2. Quilmes (4)</a>
+        <a href="#sec-2">2. Quilmes (3)</a>
         <a href="#sec-3">3. Medios Locales (16)</a>
-        <a href="#sec-4">4. Provincia (4)</a>
-        <a href="#sec-5">5. Política (4)</a>
+        <a href="#sec-4">4. Provincia (3)</a>
+        <a href="#sec-5">5. Política (3)</a>
         <a href="#sec-6">6. Economía (4)</a>
         <a href="#sec-7">7. Clima</a>
         <a href="#sec-8">8. Tapas (12)</a>
@@ -346,7 +367,7 @@
 
   <section class="block" id="sec-2">
     <div class="section-header"><h2>2. Quilmes</h2></div>
-    <div class="cards-grid-2" id="gridSec2"></div>
+    <div class="cards-grid-3" id="gridSec2"></div>
   </section>
 
   <section class="block" id="sec-3">
@@ -359,12 +380,12 @@
 
   <section class="block" id="sec-4">
     <div class="section-header"><h2>4. Provincia de Buenos Aires</h2></div>
-    <div class="cards-grid-2" id="gridSec4A"></div>
+    <div class="cards-grid-3" id="gridSec4A"></div>
   </section>
 
   <section class="block" id="sec-5">
     <div class="section-header"><h2>5. Política</h2></div>
-    <div class="cards-grid-2" id="gridSec5C"></div>
+    <div class="cards-grid-3" id="gridSec5C"></div>
   </section>
 
   <section class="block" id="sec-6">
@@ -394,16 +415,16 @@
 <script>
   const INFORME_DATA = {
     kpis: [
-      { label: 'Alerta Quilmes', value: 'Amarilla por tormentas' },
-      { label: 'Dólar Oficial BNA', value: '$1.605 / $1.655' },
-      { label: 'Condición AMBA', value: 'Tormentas fuertes / ráfagas' },
-      { label: 'Fecha de Corte', value: 'Sáb. 26/12/2026 · 17:12 hs' }
+      { icon: '⛈️', label: 'Alerta Quilmes', value: 'Amarilla · Tormentas', cls: 'kpi-amber' },
+      { icon: '💵', label: 'Dólar Oficial BNA', value: '$1.605 / $1.655', cls: 'kpi-green' },
+      { icon: '📰', label: 'Cobertura', value: '16 medios · 12 tapas', cls: '' },
+      { icon: '🕒', label: 'Corte', value: 'Sáb. 26/12 · 17:25 hs', cls: '' }
     ],
     clima: [
-      { title: 'Alerta en Quilmes', text: 'Alerta amarilla por tormentas localmente fuertes con lluvias intensas en períodos cortos, actividad eléctrica, ocasional granizo y ráfagas.' },
-      { title: 'Recomendaciones', text: 'Evitar actividades al aire libre, permanecer en lugares cerrados y asegurar objetos que puedan ser desplazados por el viento.' },
-      { title: 'Alertas Nacionales', text: 'Condiciones severas de calor extremo y tormentas en el norte del país.' },
-      { title: 'Fuente Local', text: 'Cobertura actualizada de Diario El Sol sobre el alerta en Quilmes.' }
+      { title: 'Alerta Amarilla en Quilmes', text: 'Tormentas localmente fuertes con lluvias intensas en períodos cortos, actividad eléctrica, ocasional granizo y ráfagas.', alerta: true },
+      { title: 'Recomendaciones', text: 'Evitar actividades al aire libre, permanecer en lugares cerrados y asegurar objetos que puedan ser desplazados por el viento.', alerta: false },
+      { title: 'Alertas Nacionales', text: 'Condiciones severas de calor extremo y tormentas fuertes en el norte del país.', alerta: false },
+      { title: 'Fuente Local', text: 'Cobertura actualizada de Diario El Sol sobre el alerta amarilla en Quilmes.', alerta: false }
     ],
     medios16: [
       { name: 'Perspectiva Sur', kind: 'Gráfico', url: 'https://www.perspectivasur.com/', destacado: true },
@@ -426,34 +447,31 @@
     sec1: [
       { icon: 'chart', color: '#b91c1c', color2: '#631010', tag: 'BOLSILLO', shortMeta: '26/12 · 12:24 hs', plateTitle: 'Transporte, luz, gas y prepagas: todos los aumentos de enero', meta: 'Economía · Diario Popular', title: 'SUBAS EN GAS (2,13%), LUZ (~1%) Y PREPAGAS (1,77% A 2,95%)', summary: 'Por el Decreto 1525/2026 se postergó hasta el 1° de febrero el ajuste en los impuestos a los combustibles.', url: 'https://www.diariopopular.com.ar/economia/transporte-luz-gas-y-prepagas-todos-los-aumentos-que-llegaran-enero-n935772' },
       { icon: 'city', color: '#6b4687', color2: '#39224d', tag: 'QUILMES', shortMeta: '26/12 · 12:10 hs', plateTitle: 'Quilmes amaneció con nuevos afiches contra las políticas de Milei', meta: 'Quilmes · Perspectiva Sur', title: 'CARTELES EN EL DISTRITO POR EL CIERRE DE 1.790 INDUSTRIAS Y COMERCIOS', summary: 'Las piezas sin firma aparecieron en distintas zonas de Quilmes atribuyendo el impacto a los tres años de gestión nacional.', url: 'https://www.perspectivasur.com/1048366234-quilmes-amanecio-con-nuevos-afiches-contra-las-politicas-de-milei' },
-      { icon: 'city', color: '#d97706', color2: '#92400e', tag: 'ALERTA CLIMA', shortMeta: '26/12 · Hoy', plateTitle: 'Alerta amarilla por tormentas en Quilmes', meta: 'Quilmes · Diario El Sol', title: 'LLUVIAS INTENSAS, ACTIVIDAD ELÉCTRICA Y RÁFAGAS', summary: 'El aviso preventivo contempla tormentas localmente fuertes, ocasional caída de granizo y ráfagas de viento en el distrito.', url: 'https://elsolnoticias.com.ar/alerta-amarilla-por-tormentas-en-quilmes-3/' },
-      { icon: 'chart', color: '#0e7490', color2: '#073c4b', tag: 'PÁGINA/12', shortMeta: '26/12 · 07:00 hs', plateTitle: 'El derrumbe del consumo masivo desmiente el relato oficial', meta: 'Economía · Página/12', title: 'BAJAS DE HASTA 10% EN LÁCTEOS Y DESAYUNOS', summary: 'Informes privados señalan que las familias reducen porciones y saltean ingestas frente al deterioro del poder adquisitivo.', url: 'https://www.pagina12.com.ar/2026/12/26/el-derrumbe-del-consumo-masivo-desmiente-el-relato-oficial-sobre-la-supuesta-reactivacion-economica/' },
-      { icon: 'chart', color: '#0f766e', color2: '#083d39', tag: 'C5N', shortMeta: '26/12 · Hoy', plateTitle: 'Dólar hoy y dólar blue: cotización del 26 de diciembre', meta: 'Economía · C5N', title: 'DÓLAR OFICIAL A $1.605 / $1.655 EN BANCO NACIÓN', summary: 'Seguimiento de las cotizaciones del dólar oficial, blue y financieros en el cierre de diciembre.', url: 'https://www.c5n.com/economia/dolar-hoy-dolar-blue-hoy-cuanto-cotiza-el-26-diciembre-n258109' },
+      { icon: 'city', color: '#d97706', color2: '#92400e', tag: 'ALERTA CLIMA', shortMeta: '26/12', plateTitle: 'Alerta amarilla por tormentas en Quilmes', meta: 'Quilmes · Diario El Sol', title: 'LLUVIAS INTENSAS, ACTIVIDAD ELÉCTRICA Y RÁFAGAS', summary: 'El aviso preventivo contempla tormentas localmente fuertes, ocasional caída de granizo y ráfagas de viento en el distrito.', url: 'https://elsolnoticias.com.ar/alerta-amarilla-por-tormentas-en-quilmes-3/' },
+      { icon: 'chart', color: '#0e7490', color2: '#073c4b', tag: 'ECONOMÍA', shortMeta: '26/12 · 07:00 hs', plateTitle: 'El derrumbe del consumo masivo desmiente el relato oficial', meta: 'Economía · Página/12', title: 'BAJAS DE HASTA 10% EN LÁCTEOS Y DESAYUNOS', summary: 'Informes privados señalan que las familias reducen porciones y saltean ingestas frente al deterioro del poder adquisitivo.', url: 'https://www.pagina12.com.ar/2026/12/26/el-derrumbe-del-consumo-masivo-desmiente-el-relato-oficial-sobre-la-supuesta-reactivacion-economica/' },
+      { icon: 'chart', color: '#0f766e', color2: '#083d39', tag: 'DÓLAR', shortMeta: '26/12', plateTitle: 'Dólar hoy y dólar blue: cotización del 26 de diciembre', meta: 'Economía · C5N', title: 'DÓLAR OFICIAL A $1.605 / $1.655 EN BANCO NACIÓN', summary: 'Seguimiento de las cotizaciones del dólar oficial, blue y financieros en el cierre de diciembre.', url: 'https://www.c5n.com/economia/dolar-hoy-dolar-blue-hoy-cuanto-cotiza-el-26-diciembre-n258109' },
       { icon: 'doc', color: '#4c2d66', color2: '#231333', tag: 'COMERCIO EXTERIOR', shortMeta: '26/12 · 16:02 hs', plateTitle: 'Estados Unidos desplazó a China como destino de exportaciones', meta: 'Política · Diario Popular', title: 'CAMBIO EN EL DESTINO DE LAS EXPORTACIONES ARGENTINAS', summary: 'El mercado estadounidense superó al gigante asiático en el intercambio comercial argentino.', url: 'https://www.diariopopular.com.ar/politica/estados-unidos-desplazo-china-como-destino-las-exportaciones-argentinas-n935779' }
     ],
     sec2: [
       { icon: 'city', color: '#1d4ed8', color2: '#0f286e', tag: 'QUILMES', shortMeta: '26/12 · 15:00 hs', plateTitle: 'Violento choque en República del Líbano y Larrea', meta: 'Quilmes · Hecho en Quilmes', title: 'UN AUTO TERMINÓ INCRUSTADO CONTRA LA PUERTA DE UNA CASA', summary: 'El siniestro ocurrió este sábado 26 de diciembre en la esquina de República del Líbano y Larrea.', url: 'https://hechoenquilmes.com/2026/12/26/violento-choque-en-republica-del-libano-y-larrea-un-auto-termino-incrustado-contra-la-puerta-de-una-casa/' },
-      { icon: 'city', color: '#6b4687', color2: '#39224d', tag: 'QUILMES', shortMeta: '26/12 · 16:00 hs', plateTitle: 'Empapelada con carteles contra Milei: denuncian 1.790 cierres', meta: 'Quilmes · La Noticia 1', title: 'REPERCUSIÓN REGIONAL DE LOS AFICHES EN EL DISTRITO', summary: 'Los carteles también señalan cero obras nacionales en Quilmes en medio de la disputa política entre La Cámpora y La Libertad Avanza.', url: 'https://www.lanoticia1.com/noticia/quilmes-amanecio-empapelada-con-carteles-contra-milei-denuncian-el-cierre-de-1790-industrias-y-comercios' },
-      { icon: 'city', color: '#0369a1', color2: '#063652', tag: 'ZONA SUR', shortMeta: '26/12 · 13:00 hs', plateTitle: 'Tránsito restringido por los festejos navideños', meta: 'Zona Sur · InfoRegión', title: 'OPERATIVOS Y CORTES PREVENTIVOS EN EL SUR DEL CONURBANO', summary: 'Actualización de circulación y últimos días de inscripción a las colonias gratuitas en la región.', url: 'https://www.inforegion.com.ar/2026/12/26/transito-restringido-por-los-festejos-navidenos/' },
-      { icon: 'city', color: '#166534', color2: '#09341a', tag: 'QUILMES', shortMeta: '26/12 · Hoy', plateTitle: 'Atendieron 280 pacientes en hospitales durante las fiestas', meta: 'Salud Quilmes · Perspectiva Sur', title: 'UN 80% MÁS DE ATENCIONES QUE EN NAVIDAD 2025', summary: 'Los hospitales y centros públicos locales registraron un fuerte incremento de guardias en Nochebuena y Navidad.', url: 'https://www.perspectivasur.com/' }
+      { icon: 'city', color: '#6b4687', color2: '#39224d', tag: 'QUILMES', shortMeta: '26/12 · 16:00 hs', plateTitle: 'Empapelada con carteles contra Milei: denuncian 1.790 cierres', meta: 'Quilmes · La Noticia 1', title: 'REPERCUSIÓN REGIONAL DE LOS AFICHES EN EL DISTRITO', summary: 'Los carteles también señalan cero obras nacionales en Quilmes en medio de la disputa política local.', url: 'https://www.lanoticia1.com/noticia/quilmes-amanecio-empapelada-con-carteles-contra-milei-denuncian-el-cierre-de-1790-industrias-y-comercios' },
+      { icon: 'city', color: '#0369a1', color2: '#063652', tag: 'ZONA SUR', shortMeta: '26/12 · 13:00 hs', plateTitle: 'Tránsito restringido por los festejos navideños', meta: 'Zona Sur · InfoRegión', title: 'OPERATIVOS Y CORTES PREVENTIVOS EN EL SUR DEL CONURBANO', summary: 'Actualización de circulación y últimos días de inscripción a las colonias gratuitas en la región.', url: 'https://www.inforegion.com.ar/2026/12/26/transito-restringido-por-los-festejos-navidenos/' }
     ],
     sec4A: [
-      { icon: 'doc', color: '#0e7490', color2: '#073c4b', tag: 'PROVINCIA', shortMeta: '26/12 · 12:08 hs', plateTitle: '“Limosnas”: Provincia cuestionó a Nación por fondos de inundaciones', meta: 'PBA · TN', title: 'CRUCE CON EL GOBIERNO NACIONAL POR LA ASISTENCIA CLIMÁTICA', summary: 'El gobierno bonaerense criticó los montos girados a cinco provincias afectadas por las inundaciones.', url: 'https://tn.com.ar/politica/2026/12/26/limosnas-el-gobierno-bonaerense-cuestiono-a-nacion-por-los-fondos-que-giro-a-cinco-provincias-afectadas-por-las-inundaciones/' },
-      { icon: 'doc', color: '#166534', color2: '#09341a', tag: 'PROVINCIA', shortMeta: '26/12 · 10:34 hs', plateTitle: 'Axel Kicillof firmó convenio a través de Provincia Leasing', meta: 'PBA · Cuarto Político', title: 'AVANCE DEL PROGRAMA PROVINCIA LEASING 2026', summary: 'El gobernador bonaerense rubricó un nuevo convenio destinado a facilitar equipamiento y financiamiento.', url: 'https://www.cuartopolitico.com/nota/2026-12-26-10-34-0-kicillof-firmo-convenio-con-kicillof-a-traves-de-provincia-leasing' },
-      { icon: 'city', color: '#b91c1c', color2: '#631010', tag: 'PILAR / PBA', shortMeta: '26/12 · Hoy', plateTitle: 'Tragedia en Pilar: atropellaron a una joven de 23 años y volcaron', meta: 'PBA · Zona Norte Diario', title: 'UN DETENIDO Y BUSCAN AL SEGUNDO IMPLICADO EN PANAMERICANA', summary: 'La víctima murió en el Hospital Central de Pilar y su pareja sufrió múltiples fracturas.', url: 'https://www.zonanortediario.com.ar/26/12/2026/tragedia-en-pilar-atropellaron-a-una-joven-de-23-anos-y-escaparon-hasta-volcar-en-panamericana/' },
-      { icon: 'doc', color: '#4c2d66', color2: '#231333', tag: 'GBA', shortMeta: '26/12 · Hoy', plateTitle: 'Pirotecnia en Tigre y asalto a la vicerrectora de la UNSAM', meta: 'PBA · Zona Norte Diario', title: 'PANORAMA POLICIAL Y MUNICIPAL DEL CONURBANO BONAERENSE', summary: 'En Tigre ratificaron la cautelar contra fuegos artificiales; investigan el violento robo en San Martín.', url: 'https://www.zonanortediario.com.ar/' }
+      { icon: 'doc', color: '#0e7490', color2: '#073c4b', tag: 'PROVINCIAL', shortMeta: '26/12 · 12:08 hs', plateTitle: '“Limosnas”: Provincia cuestionó a Nación por fondos de inundaciones', meta: 'PBA · TN', title: 'CRUCE CON EL GOBIERNO NACIONAL POR LA ASISTENCIA CLIMÁTICA', summary: 'El gobierno bonaerense criticó los montos girados a cinco provincias afectadas por las inundaciones.', url: 'https://tn.com.ar/politica/2026/12/26/limosnas-el-gobierno-bonaerense-cuestiono-a-nacion-por-los-fondos-que-giro-a-cinco-provincias-afectadas-por-las-inundaciones/' },
+      { icon: 'doc', color: '#166534', color2: '#09341a', tag: 'PROVINCIAL', shortMeta: '26/12 · 10:34 hs', plateTitle: 'Axel Kicillof firmó convenio a través de Provincia Leasing', meta: 'PBA · Cuarto Político', title: 'AVANCE DEL PROGRAMA PROVINCIA LEASING 2026', summary: 'El gobernador bonaerense rubricó un nuevo convenio destinado a facilitar equipamiento y financiamiento.', url: 'https://www.cuartopolitico.com/nota/2026-12-26-10-34-0-kicillof-firmo-convenio-con-kicillof-a-traves-de-provincia-leasing' },
+      { icon: 'city', color: '#b91c1c', color2: '#631010', tag: 'PILAR / PBA', shortMeta: '26/12', plateTitle: 'Tragedia en Pilar: atropellaron a una joven de 23 años y volcaron', meta: 'PBA · Zona Norte Diario', title: 'UN DETENIDO Y BUSCAN AL SEGUNDO IMPLICADO EN PANAMERICANA', summary: 'La víctima murió en el Hospital Central de Pilar y su pareja sufrió múltiples fracturas.', url: 'https://www.zonanortediario.com.ar/26/12/2026/tragedia-en-pilar-atropellaron-a-una-joven-de-23-anos-y-escaparon-hasta-volcar-en-panamericana/' }
     ],
     sec5C: [
       { icon: 'doc', color: '#4c2d66', color2: '#231333', tag: 'NACIONAL', shortMeta: '26/12 · 16:37 hs', plateTitle: 'Milei respaldó un video de EEUU contra Cuba en medio de la tensión', meta: 'Política · El Destape Web', title: 'REPERCUSIONES DE LA POSTURA DEL PRESIDENTE EN REDES', summary: 'El mandatario compartió el mensaje estadounidense bajo la consigna “desenmascarando comunistas”.', url: 'https://www.eldestapeweb.com/politica/milei-medidas-gobierno-vivo-hoy-sabado-26-diciembre-2026-ultimas-noticias-anuncios-oficiales-decisiones-politicas-repercusiones-argentina-20261226100114' },
-      { icon: 'doc', color: '#0e7490', color2: '#073c4b', tag: 'BALANCE 2026', shortMeta: '26/12 · 05:38 hs', plateTitle: 'El repunte político de Milei y el desafío del empleo rumbo a 2027', meta: 'Política · TN', title: 'ESTABILIDAD CAMBIARIA Y RESERVA PARA OBRAS SOCIALES', summary: 'Análisis del cierre del tercer año de gestión con logros legislativos y la incógnita sobre los ingresos reales.', url: 'https://tn.com.ar/politica/2026/12/26/milei-cierra-su-ano-mas-dificil-en-el-poder-con-varios-triunfos-politicos-en-el-congreso-y-una-deuda-en-la-economia-real/' },
-      { icon: 'doc', color: '#1d4ed8', color2: '#0f286e', tag: 'CONGRESO', shortMeta: '26/12 · 11:00 hs', plateTitle: 'Balance 2026: victorias en el Congreso e inflación a la baja', meta: 'Política · Cholila Online', title: 'EL ESCENARIO POLÍTICO DE CARA A LA REELECCIÓN 2027', summary: 'El respaldo financiero externo y la baja inflacionaria contrastan con el freno de la actividad económica.', url: 'https://cholilaonline.ar/2026/12/balance-2026-milei-victorias-congreso-inflacion-empleo-2027.html' },
-      { icon: 'doc', color: '#0f766e', color2: '#083d39', tag: 'INTERNACIONAL', shortMeta: '26/12 · Hoy', plateTitle: 'La Corte Penal Internacional busca operar sin dólares ante Trump', meta: 'Política · Política Argentina', title: 'REGULACIÓN DE IA EN EEUU Y LÍMITES A DATA CENTERS EN BRASIL', summary: 'Resumen de la agenda política internacional y ambiental de este sábado 26 de diciembre.', url: 'https://www.politicargentina.com/' }
+      { icon: 'doc', color: '#0e7490', color2: '#073c4b', tag: 'NACIONAL', shortMeta: '26/12 · 05:38 hs', plateTitle: 'El repunte político de Milei y el desafío del empleo rumbo a 2027', meta: 'Política · TN', title: 'ESTABILIDAD CAMBIARIA Y RESERVA PARA OBRAS SOCIALES', summary: 'Análisis del cierre del tercer año de gestión con logros legislativos y la incógnita sobre los ingresos reales.', url: 'https://tn.com.ar/politica/2026/12/26/milei-cierra-su-ano-mas-dificil-en-el-poder-con-varios-triunfos-politicos-en-el-congreso-y-una-deuda-en-la-economia-real/' },
+      { icon: 'doc', color: '#1d4ed8', color2: '#0f286e', tag: 'NACIONAL', shortMeta: '26/12 · 11:00 hs', plateTitle: 'Balance 2026: victorias en el Congreso e inflación a la baja', meta: 'Política · Cholila Online', title: 'EL ESCENARIO POLÍTICO DE CARA A LA REELECCIÓN 2027', summary: 'El respaldo financiero externo y la baja inflacionaria contrastan con el freno de la actividad económica.', url: 'https://cholilaonline.ar/2026/12/balance-2026-milei-victorias-congreso-inflacion-empleo-2027.html' }
     ],
     sec6: [
-      { icon: 'chart', color: '#0369a1', color2: '#063652', tag: 'TIEMPO AR', shortMeta: '26/12 · 08:20 hs', plateTitle: 'Navidad con freno de mano: el consumo empató al 2025', meta: 'Economía · Tiempo Argentino', title: 'LAS VENTAS SUBIERON APENAS 0,1% INTERANUAL SEGÚN CAME', summary: 'Entre la prudencia y el uso de tarjetas de crédito, la Navidad no logró reactivar el comercio minorista. Electrodomésticos cayó más de 17%.', url: 'https://www.tiempoar.com.ar/ta_article/navidad-con-freno-de-mano-el-consumo-empato-al-2025-bajo-el-ajuste-de-milei/' },
-      { icon: 'chart', color: '#b91c1c', color2: '#631010', tag: 'EL DESTAPE', shortMeta: '26/12 · 00:05 hs', plateTitle: 'Más de la mitad de los hogares recurrió a ahorros o ayuda en 2026', meta: 'Economía · El Destape Web', title: 'EL 75% DE LOS ARGENTINOS NO SE IRÁ DE VACACIONES ESTE VERANO', summary: 'Los hogares de ingresos medios debieron vender pertenencias o endeudarse para afrontar los gastos mensuales.', url: 'https://www.eldestapeweb.com/economia/mitad-hogares-argentinos-recurrio-ahorros-ventas-ayuda-llegar-fin-mes-2026-20261226000544' },
-      { icon: 'chart', color: '#4c2d66', color2: '#231333', tag: 'INDEC / PBI', shortMeta: 'Reciente', plateTitle: 'El Indec confirmó una caída del PBI del 1,6% en el tercer trimestre', meta: 'Economía · C5N', title: 'DATOS OFICIALES SOBRE EL NIVEL DE ACTIVIDAD ECONÓMICA', summary: 'El organismo estadístico ratificó el retroceso de la actividad en el tercer trimestre de 2026.', url: 'https://www.c5n.com/economia/el-indec-confirmo-la-recesion-que-niega-el-gobierno-el-pbi-cayo-16-el-tercer-trimestre-n257253' },
-      { icon: 'chart', color: '#0f766e', color2: '#083d39', tag: 'CONSUMO', shortMeta: 'Reciente', plateTitle: 'Confianza del consumidor subió pero cerró 2026 debajo de 2025', meta: 'Economía · C5N', title: 'RECUPERACIÓN MENSUAL QUE NO ALCANZA LA INTERANUAL', summary: 'El indicador repuntó en diciembre aunque permanece por debajo de los niveles del año anterior.', url: 'https://www.c5n.com/la-confianza-del-consumidor-volvio-subir-diciembre-aunque-cerro-2026-debajo-del-ano-pasado-n257770' }
+      { icon: 'chart', color: '#0369a1', color2: '#063652', tag: 'ECONOMÍA', shortMeta: '26/12 · 08:20 hs', plateTitle: 'Navidad con freno de mano: el consumo empató al 2025', meta: 'Economía · Tiempo Argentino', title: 'LAS VENTAS SUBIERON APENAS 0,1% INTERANUAL SEGÚN CAME', summary: 'Entre la prudencia y el uso de tarjetas de crédito, la Navidad no logró reactivar el comercio minorista. Electrodomésticos cayó más de 17%.', url: 'https://www.tiempoar.com.ar/ta_article/navidad-con-freno-de-mano-el-consumo-empato-al-2025-bajo-el-ajuste-de-milei/' },
+      { icon: 'chart', color: '#b91c1c', color2: '#631010', tag: 'ECONOMÍA', shortMeta: '26/12 · 00:05 hs', plateTitle: 'Más de la mitad de los hogares recurrió a ahorros o ayuda en 2026', meta: 'Economía · El Destape Web', title: 'EL 75% DE LOS ARGENTINOS NO SE IRÁ DE VACACIONES ESTE VERANO', summary: 'Los hogares de ingresos medios debieron vender pertenencias o endeudarse para afrontar los gastos mensuales.', url: 'https://www.eldestapeweb.com/economia/mitad-hogares-argentinos-recurrio-ahorros-ventas-ayuda-llegar-fin-mes-2026-20261226000544' },
+      { icon: 'chart', color: '#4c2d66', color2: '#231333', tag: 'INDEC / PBI', shortMeta: '26/12', plateTitle: 'El Indec confirmó una caída del PBI del 1,6% en el tercer trimestre', meta: 'Economía · C5N', title: 'DATOS OFICIALES SOBRE EL NIVEL DE ACTIVIDAD ECONÓMICA', summary: 'El organismo estadístico ratificó el retroceso de la actividad en el tercer trimestre de 2026.', url: 'https://www.c5n.com/economia/el-indec-confirmo-la-recesion-que-niega-el-gobierno-el-pbi-cayo-16-el-tercer-trimestre-n257253' },
+      { icon: 'chart', color: '#0f766e', color2: '#083d39', tag: 'CONSUMO', shortMeta: '26/12', plateTitle: 'Confianza del consumidor subió pero cerró 2026 debajo de 2025', meta: 'Economía · C5N', title: 'RECUPERACIÓN MENSUAL QUE NO ALCANZA LA INTERANUAL', summary: 'El indicador repuntó en diciembre aunque permanece por debajo de los niveles del año anterior.', url: 'https://www.c5n.com/la-confianza-del-consumidor-volvio-subir-diciembre-aunque-cerro-2026-debajo-del-ano-pasado-n257770' }
     ],
     tapas12: [
       { name: 'Diario El Sol', color: '#b91c1c', color2: '#7f1d1d', kicker: 'ZONA SUR', edition: 'Local', headline: 'Edición de hoy en Quilmes y la región', sub: 'Acceso directo a la portada.', tag: 'Zona Sur', url: 'https://elsolnoticias.com.ar/' },
@@ -472,9 +490,9 @@
   };
 
   const ICONS = {
-    city: '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V7l8-4v18"/><path d="M19 21V11l-6-4"/><path d="M9 9h.01M9 13h.01M9 17h.01"/></svg>',
-    doc: '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg>',
-    chart: '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 20V10M12 20V4M6 20v-6"/></svg>'
+    city: '<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V7l8-4v18"/><path d="M19 21V11l-6-4"/><path d="M9 9h.01M9 13h.01M9 17h.01"/></svg>',
+    doc: '<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg>',
+    chart: '<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 20V10M12 20V4M6 20v-6"/></svg>'
   };
 
   function getDomain(url) {
@@ -485,15 +503,15 @@
   const kpiGrid = document.getElementById('kpiGrid');
   INFORME_DATA.kpis.forEach(k => {
     const d = document.createElement('div');
-    d.className = 'kpi-item';
-    d.innerHTML = `<span>${k.label}</span><strong>${k.value}</strong>`;
+    d.className = 'kpi-item' + (k.cls ? ' ' + k.cls : '');
+    d.innerHTML = `<div class="kpi-ico">${k.icon}</div><div class="kpi-text"><span>${k.label}</span><strong>${k.value}</strong></div>`;
     kpiGrid.appendChild(d);
   });
 
   const climaGrid = document.getElementById('climaGrid');
   INFORME_DATA.clima.forEach(c => {
     const d = document.createElement('div');
-    d.className = 'clima-box';
+    d.className = 'clima-box' + (c.alerta ? ' alerta' : '');
     d.innerHTML = `<strong>${c.title}</strong>${c.text}`;
     climaGrid.appendChild(d);
   });
