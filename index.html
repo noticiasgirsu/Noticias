@@ -54,10 +54,7 @@
     gap: 12px;
     flex-wrap: wrap;
   }
-  .top-bar-link {
-    color: #ffffff;
-    text-decoration: none;
-  }
+  .top-bar-link { color: #ffffff; text-decoration: none; }
   .top-bar-link:hover { text-decoration: underline; }
 
   /* CABECERA */
@@ -93,7 +90,7 @@
     margin-top: 3px;
   }
   .header-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-  .btn-icon, .btn-primary {
+  .btn-icon {
     display: inline-flex;
     align-items: center;
     gap: 6px;
@@ -104,19 +101,11 @@
     font-weight: 700;
     cursor: pointer;
     transition: all 0.16s ease;
-  }
-  .btn-icon {
     background: var(--card-bg);
     border: 1px solid var(--violet-border);
     color: var(--violet-dark);
   }
   .btn-icon:hover { background: var(--violet-soft); border-color: var(--violet); }
-  .btn-primary {
-    background: var(--violet);
-    color: #ffffff;
-    border: 1px solid var(--violet);
-  }
-  .btn-primary:hover { background: var(--violet-hover); border-color: var(--violet-hover); }
 
   /* CONTENEDOR */
   main.container {
@@ -145,13 +134,6 @@
     height: 4px;
     background: linear-gradient(90deg, var(--violet-dark), var(--violet), #166534);
   }
-  .hero-top-row {
-    display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: 16px;
-    flex-wrap: wrap;
-  }
   .hero-eyebrow {
     font-size: 0.78rem;
     font-weight: 700;
@@ -174,11 +156,7 @@
     flex-wrap: wrap;
     margin-top: 6px;
   }
-  .hero-date {
-    font-size: 1.25rem;
-    font-weight: 800;
-    color: var(--violet);
-  }
+  .hero-date { font-size: 1.25rem; font-weight: 800; color: var(--violet); }
   .corte-badge {
     display: inline-flex;
     align-items: center;
@@ -193,11 +171,7 @@
     padding: 4px 11px;
     border-radius: 999px;
   }
-  .hero-sub {
-    font-size: 0.9rem;
-    color: var(--text-secondary);
-    margin-top: 8px;
-  }
+  .hero-sub { font-size: 0.9rem; color: var(--text-secondary); margin-top: 8px; }
 
   .kpi-grid {
     display: grid;
@@ -259,10 +233,7 @@
     flex-shrink: 0;
     transition: all 0.14s ease;
   }
-  .nav-links a:hover, .nav-links a.active {
-    background: var(--violet);
-    color: #ffffff;
-  }
+  .nav-links a:hover, .nav-links a.active { background: var(--violet); color: #ffffff; }
   .search-box { position: relative; min-width: 230px; flex-shrink: 0; }
   .search-box input {
     width: 100%;
@@ -359,7 +330,7 @@
     .cards-grid-2, .cards-grid-3, .cards-grid-4 { grid-template-columns: 1fr; }
   }
 
-  /* TARJETA EDITORIAL MEJORADA */
+  /* TARJETA EDITORIAL */
   .editorial-card {
     background: var(--card-bg);
     border: 1px solid var(--violet-border);
@@ -385,7 +356,6 @@
     min-height: 124px;
     overflow: hidden;
   }
-  /* Malla geométrica sutil y reflejo superior */
   .plate::before {
     content: "";
     position: absolute;
@@ -418,7 +388,6 @@
     z-index: 0;
   }
   .plate-watermark svg { width: 100%; height: 100%; }
-
   .plate-top {
     position: relative;
     z-index: 1;
@@ -447,18 +416,8 @@
     justify-content: center;
     flex-shrink: 0;
   }
-  .plate-kicker {
-    font-size: 0.63rem;
-    font-weight: 800;
-    letter-spacing: 0.65px;
-    text-transform: uppercase;
-  }
-  .plate-time {
-    font-size: 0.66rem;
-    font-weight: 700;
-    color: rgba(255, 255, 255, 0.92);
-    white-space: nowrap;
-  }
+  .plate-kicker { font-size: 0.63rem; font-weight: 800; letter-spacing: 0.65px; text-transform: uppercase; }
+  .plate-time { font-size: 0.66rem; font-weight: 700; color: rgba(255, 255, 255, 0.92); white-space: nowrap; }
   .plate-display {
     position: relative;
     z-index: 1;
@@ -469,47 +428,12 @@
     text-shadow: 0 1px 2px rgba(0,0,0,0.18);
   }
 
-  .card-body {
-    padding: 14px 16px 15px;
-    display: flex;
-    flex-direction: column;
-    gap: 7px;
-    flex-grow: 1;
-  }
-  .card-meta {
-    font-size: 0.69rem;
-    font-weight: 700;
-    color: var(--violet);
-    text-transform: uppercase;
-    letter-spacing: 0.3px;
-  }
-  .card-title {
-    font-size: 0.89rem;
-    font-weight: 800;
-    color: var(--text-main);
-    line-height: 1.28;
-  }
-  .card-summary {
-    font-size: 0.81rem;
-    color: var(--text-secondary);
-    line-height: 1.44;
-    flex-grow: 1;
-  }
-  .card-footer {
-    margin-top: 6px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-  }
-  .card-source-domain {
-    font-size: 0.68rem;
-    color: var(--text-muted);
-    font-weight: 600;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
+  .card-body { padding: 14px 16px 15px; display: flex; flex-direction: column; gap: 7px; flex-grow: 1; }
+  .card-meta { font-size: 0.69rem; font-weight: 700; color: var(--violet); text-transform: uppercase; letter-spacing: 0.3px; }
+  .card-title { font-size: 0.89rem; font-weight: 800; color: var(--text-main); line-height: 1.28; }
+  .card-summary { font-size: 0.81rem; color: var(--text-secondary); line-height: 1.44; flex-grow: 1; }
+  .card-footer { margin-top: 6px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .card-source-domain { font-size: 0.68rem; color: var(--text-muted); font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
   .btn-nota {
     display: inline-flex;
@@ -527,11 +451,7 @@
     white-space: nowrap;
     flex-shrink: 0;
   }
-  .btn-nota:hover {
-    background: var(--violet);
-    color: #ffffff;
-    border-color: var(--violet);
-  }
+  .btn-nota:hover { background: var(--violet); color: #ffffff; border-color: var(--violet); }
 
   .sobria-note {
     background: var(--violet-soft);
@@ -568,33 +488,13 @@
     min-width: 0;
     transition: all 0.14s ease;
   }
-  .media-pill-name {
-    font-size: 0.72rem;
-    font-weight: 700;
-    color: var(--violet-dark);
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-  .media-pill-tag {
-    font-size: 0.6rem;
-    font-weight: 700;
-    color: var(--text-muted);
-    background: #ffffff;
-    border: 1px solid var(--violet-border);
-    padding: 1px 5px;
-    border-radius: 4px;
-    flex-shrink: 0;
-  }
+  .media-pill-name { font-size: 0.72rem; font-weight: 700; color: var(--violet-dark); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .media-pill-tag { font-size: 0.6rem; font-weight: 700; color: var(--text-muted); background: #ffffff; border: 1px solid var(--violet-border); padding: 1px 5px; border-radius: 4px; flex-shrink: 0; }
   .media-pill:hover { background: var(--violet); border-color: var(--violet); }
   .media-pill:hover .media-pill-name { color: #ffffff; }
-  .media-pill:hover .media-pill-tag {
-    background: rgba(255,255,255,0.16);
-    border-color: rgba(255,255,255,0.28);
-    color: #ffffff;
-  }
+  .media-pill:hover .media-pill-tag { background: rgba(255,255,255,0.16); border-color: rgba(255,255,255,0.28); color: #ffffff; }
 
-  /* MATRIZ 4x2 ZONA SUR */
+  /* COBERTURA POR MUNICIPIO (ZONA SUR) */
   .muni-card {
     background: var(--card-bg);
     border: 1px solid var(--violet-border);
@@ -634,11 +534,11 @@
     margin-bottom: 4px;
   }
 
-  /* TAPAS DEL DÍA */
+  /* SECCIÓN 8: TAPAS DEL DÍA — ESTILO PORTADA DE DIARIO */
   .tapas-grid {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
-    gap: 12px;
+    gap: 14px;
   }
   @media (max-width: 980px) { .tapas-grid { grid-template-columns: repeat(2, 1fr); } }
   @media (max-width: 520px) { .tapas-grid { grid-template-columns: 1fr; } }
@@ -646,64 +546,90 @@
   .paper-card {
     background: var(--card-bg);
     border: 1px solid var(--violet-border);
-    border-radius: 13px;
+    border-radius: 14px;
     overflow: hidden;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    transition: box-shadow 0.16s ease, border-color 0.16s ease;
+    transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
   }
-  .paper-card:hover { border-color: var(--violet); box-shadow: var(--shadow-md); }
-  .paper-top-strip { height: 5px; width: 100%; }
-  .paper-body {
-    padding: 13px 14px;
-    display: flex;
-    flex-direction: column;
-    gap: 7px;
-    flex-grow: 1;
+  .paper-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+    border-color: var(--violet);
   }
-  .paper-name-row {
+  .paper-masthead {
+    padding: 14px 14px 12px;
+    color: #ffffff;
+    position: relative;
+    overflow: hidden;
+  }
+  .paper-masthead::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(255,255,255,0.18) 0%, rgba(0,0,0,0.18) 100%);
+    pointer-events: none;
+  }
+  .paper-masthead-top {
+    position: relative;
+    z-index: 1;
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 6px;
-  }
-  .paper-name {
-    font-size: 0.78rem;
-    font-weight: 800;
-    letter-spacing: 0.4px;
-    text-transform: uppercase;
-  }
-  .paper-ed {
-    font-size: 0.6rem;
+    font-size: 0.58rem;
     font-weight: 700;
-    color: var(--text-muted);
-    background: var(--violet-soft);
-    border: 1px solid var(--violet-border);
-    padding: 1px 6px;
-    border-radius: 999px;
-    white-space: nowrap;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+    opacity: 0.92;
+    margin-bottom: 5px;
+    padding-bottom: 4px;
+    border-bottom: 1px solid rgba(255,255,255,0.28);
+  }
+  .paper-masthead-name {
+    position: relative;
+    z-index: 1;
+    font-size: 1.05rem;
+    font-weight: 800;
+    letter-spacing: 0.2px;
+    text-transform: uppercase;
+    line-height: 1.1;
+  }
+  .paper-body {
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    flex-grow: 1;
+  }
+  .paper-kicker {
+    font-size: 0.62rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
   }
   .paper-headline {
-    font-size: 0.87rem;
-    font-weight: 700;
+    font-size: 0.94rem;
+    font-weight: 800;
     color: var(--text-main);
-    line-height: 1.3;
+    line-height: 1.28;
   }
-  .paper-meta {
-    font-size: 0.66rem;
-    font-weight: 600;
-    color: var(--text-muted);
-    margin-top: auto;
+  .paper-sub {
+    font-size: 0.76rem;
+    color: var(--text-secondary);
+    line-height: 1.38;
   }
   .paper-footer {
-    padding: 9px 14px;
+    padding: 10px 14px;
     background: var(--violet-soft);
     border-top: 1px solid var(--violet-border);
     display: flex;
     align-items: center;
-    justify-content: flex-end;
+    justify-content: space-between;
+    gap: 8px;
   }
+  .paper-date { font-size: 0.65rem; font-weight: 700; color: var(--text-muted); }
 
   footer.inst-footer {
     background: var(--card-bg);
@@ -726,23 +652,14 @@
     font-size: 0.85rem;
   }
 
-  /* IMPRESIÓN / PDF PARA TELEGRAM */
   @page { size: A4; margin: 9mm; }
   @media print {
     body { background: #ffffff; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
     nav.sticky-nav, .header-actions { display: none !important; }
     main.container { max-width: 100%; margin: 6px auto; padding: 0; gap: 11px; }
-    .hero-card, section.block {
-      box-shadow: none !important;
-      padding: 13px 14px;
-      border-radius: 12px;
-      break-inside: avoid;
-    }
+    .hero-card, section.block { box-shadow: none !important; padding: 13px 14px; border-radius: 12px; break-inside: avoid; }
     .section-header, .subblock-title { break-after: avoid; }
-    .editorial-card, .muni-card, .paper-card, .clima-box {
-      break-inside: avoid;
-      box-shadow: none !important;
-    }
+    .editorial-card, .muni-card, .paper-card, .clima-box { break-inside: avoid; box-shadow: none !important; }
     .plate { min-height: 98px; padding: 12px 14px; }
     .media-grid { grid-template-columns: repeat(4, 1fr); gap: 5px; }
     .media-pill { padding: 4px 7px; }
@@ -772,7 +689,7 @@
     </a>
     <div class="header-actions">
       <button class="btn-icon" onclick="location.reload()">↻ Recargar</button>
-      <button class="btn-primary" onclick="window.print()">Imprimir / Guardar PDF</button>
+      <button class="btn-icon" onclick="window.print()">Imprimir</button>
     </div>
   </div>
 </header>
@@ -780,22 +697,17 @@
 <main class="container">
 
   <div class="hero-card">
-    <div class="hero-top-row">
-      <div>
-        <div class="hero-eyebrow">
-          <span class="muni">Municipalidad de Quilmes</span> ·
-          <span class="sec">Secretaría de Ambiente y GIRSU</span> ·
-          Informe Diario de Prensa
-        </div>
-        <h1>Informe Diario de Prensa</h1>
-        <div class="hero-date-row">
-          <span class="hero-date" id="heroDate">26.12.2026</span>
-          <span class="corte-badge" id="heroCorte">Edición Tarde · Corte 15:10 hs</span>
-        </div>
-        <p class="hero-sub">Cobertura de medios locales, provinciales y nacionales para el <strong>Sec. Roberto Gaudio</strong>.</p>
-      </div>
+    <div class="hero-eyebrow">
+      <span class="muni">Municipalidad de Quilmes</span> ·
+      <span class="sec">Secretaría de Ambiente y GIRSU</span> ·
+      Informe Diario de Prensa
     </div>
-
+    <h1>Informe Diario de Prensa</h1>
+    <div class="hero-date-row">
+      <span class="hero-date" id="heroDate">26.12.2026</span>
+      <span class="corte-badge" id="heroCorte">Edición Tarde · Corte 15:10 hs</span>
+    </div>
+    <p class="hero-sub">Cobertura de medios locales, provinciales y nacionales para el <strong>Sec. Roberto Gaudio</strong>.</p>
     <div class="kpi-grid" id="kpiGrid"></div>
   </div>
 
@@ -807,7 +719,7 @@
         <a href="#sec-3">3. Redes y Medios</a>
         <a href="#sec-4">4. Provincia y Zona Sur</a>
         <a href="#sec-5">5. Política</a>
-        <a href="#sec-6">6. Economía</a>
+        <a href="#sec-6">6. Nación y Economía</a>
         <a href="#sec-7">7. Clima</a>
         <a href="#sec-8">8. Tapas</a>
       </div>
@@ -845,7 +757,7 @@
     <div class="subblock-title">4A. Provincia de Buenos Aires</div>
     <div class="cards-grid-2" id="gridSec4A"></div>
 
-    <div class="subblock-title">4B. Zona Sur (Matriz 4×2 por Municipio)</div>
+    <div class="subblock-title">4B. Zona Sur (Cobertura por Municipio)</div>
     <div class="cards-grid-4" id="gridSec4B"></div>
   </section>
 
@@ -888,9 +800,6 @@
 </footer>
 
 <script>
-  // =========================================================================
-  // 1. ZONA DE DATOS (Separada del diseño para facilitar futuras actualizaciones)
-  // =========================================================================
   const INFORME_DATA = {
     fecha: '26.12.2026',
     corte: 'Edición Tarde · Corte 15:10 hs',
@@ -942,8 +851,8 @@
       { icon: 'route', color: '#0e7490', color2: '#073c4b', tag: 'PROVINCIA', shortMeta: '26/12 · 13:45 hs', plateTitle: 'Operativo Sol a Sol inicia su primer fin de semana', meta: 'Provincia · Página/12', title: 'CONTROLES VIALES Y POSTAS SANITARIAS EN RUTAS BONAERENSES', summary: 'Despliegue preventivo en Autovía 2, Ruta 11 y corredores serranos acompañando el flujo turístico.', url: 'https://www.pagina12.com.ar/secciones/el-pais' },
       { icon: 'train', color: '#1d4ed8', color2: '#0f286e', tag: 'ZONA SUR', shortMeta: '26/12 · 12:50 hs', plateTitle: 'Tren Roca y colectivos con frecuencia habitual de sábado', meta: 'Zona Sur · Perspectiva Sur', title: 'NORMALIZACIÓN DE RECORRIDOS EN QUILMES, BERAZATEGUI Y LANÚS', summary: 'Los ramales eléctricos y el transporte automotor operan sin interrupciones en toda la región.', url: 'https://www.perspectivasur.com/' },
       { icon: 'doc', color: '#4c2d66', color2: '#231333', tag: 'POLÍTICA', shortMeta: '26/12 · 13:10 hs', plateTitle: 'Agenda de cierre de año y prioridades de enero', meta: 'Política · El Destape Web', title: 'CARTERAS NACIONALES COORDINAN EL CIERRE ADMINISTRATIVO 2026', summary: 'Reuniones de gestión para los últimos días del año y el arranque del primer trimestre.', url: 'https://www.eldestapeweb.com/politica' },
-      { icon: 'chart', color: '#b91c1c', color2: '#631010', tag: 'ECONOMÍA', shortMeta: '26/12 · 13:55 hs', plateTitle: 'Reabren supermercados, shoppings y comercios', meta: 'Economía · Clarín', title: 'MOVIMIENTO DE CAMBIOS Y COMPRAS DE FIN DE AÑO EN TODO EL PAÍS', summary: 'La actividad comercial se normaliza desde primera hora de este sábado 26.', url: 'https://www.clarin.com/economia/' },
-      { icon: 'cpu', color: '#0f766e', color2: '#083d39', tag: 'TECNOLOGÍA', shortMeta: '26/12 · 14:15 hs', plateTitle: 'Sistemas digitales y pagos QR operan con récord estival', meta: 'Tecnología · Infobae', title: 'CRECE EL USO DE BILLETERAS VIRTUALES Y SERVICIOS DIGITALES', summary: 'Comercios y municipios consolidan canales online para consultas, turnos y pagos durante el fin de semana.', url: 'https://www.infobae.com/tecno/' }
+      { icon: 'chart', color: '#b91c1c', color2: '#631010', tag: 'ECONOMÍA', shortMeta: '26/12 · 13:55 hs', plateTitle: 'Balance del consumo y actividad comercial de fin de año', meta: 'Economía · C5N', title: 'MOVIMIENTO DE CAMBIOS Y COMPRAS EN SUPERMERCADOS Y COMERCIOS', summary: 'Análisis de la evolución de precios y ventas en la previa de Año Nuevo.', url: 'https://www.c5n.com/economia' },
+      { icon: 'cpu', color: '#0f766e', color2: '#083d39', tag: 'MEDIOS', shortMeta: '26/12 · 14:15 hs', plateTitle: 'Cierre legislativo y panorama político en Cenital', meta: 'Análisis · Cenital', title: 'LAS CLAVES QUE DEJA DICIEMBRE PARA EL INICIO DE 2027', summary: 'Síntesis editorial sobre la agenda económica, social y política de cara a enero.', url: 'https://cenital.com/' }
     ],
     sec2: [
       { icon: 'city', color: '#166534', color2: '#09341a', tag: 'GESTIÓN', shortMeta: '26/12 · 12:30 hs', plateTitle: 'Actividades en el Parque de la Ciudad y la Ribera', meta: 'Cultura y Recreación · Diario El Sol', title: 'AGENDA RECREATIVA Y DEPORTIVA EN ESPACIOS PÚBLICOS', summary: 'Con pronóstico de 30 grados, se prevé alta asistencia familiar en paseos costeros y parques.', url: 'https://elsolnoticias.com.ar/' },
@@ -955,9 +864,9 @@
     ],
     sec4A: [
       { icon: 'plus', color: '#0369a1', color2: '#063652', tag: 'SALUD PBA', shortMeta: '26/12 · 12:40 hs', plateTitle: 'Hidratación y cuidados ante el ascenso térmico', meta: 'Salud PBA · Tiempo Argentino', title: 'PAUTAS DE PREVENCIÓN SOLAR PARA JORNADAS CÁLIDAS', summary: 'Recomendaciones sanitarias ante máximas superiores a los 30 grados.', url: 'https://www.tiempoar.com.ar/' },
-      { icon: 'route', color: '#0e7490', color2: '#073c4b', tag: 'TURISMO', shortMeta: '26/12 · 13:30 hs', plateTitle: 'Reservas en costa y sierras para Año Nuevo', meta: 'Turismo PBA · Infobae', title: 'OCUPACIÓN SOSTENIDA HASTA EL CIERRE DE SEMANA', summary: 'Proyecciones favorables en los principales destinos bonaerenses.', url: 'https://www.infobae.com/sociedad/' }
+      { icon: 'route', color: '#0e7490', color2: '#073c4b', tag: 'TURISMO', shortMeta: '26/12 · 13:30 hs', plateTitle: 'Reservas en costa y sierras para Año Nuevo', meta: 'Turismo PBA · MinutoUno', title: 'OCUPACIÓN SOSTENIDA HASTA EL CIERRE DE SEMANA', summary: 'Proyecciones favorables en los principales destinos bonaerenses.', url: 'https://www.minutouno.com/' }
     ],
-    zonas4x2: [
+    zonas: [
       { color: '#795296', muni: 'QUILMES', head: 'Ferias en plazas', src: 'FM Sur', url: 'https://fmsur889.com.ar/' },
       { color: '#166534', muni: 'BERAZATEGUI', head: 'Limpieza comercial', src: 'El Progreso', url: 'https://periodicoelprogreso.com/' },
       { color: '#1d4ed8', muni: 'AVELLANEDA', head: 'Agenda en parques', src: 'El Termómetro', url: 'https://eltermometroweb.com/' },
@@ -965,7 +874,7 @@
       { color: '#5e3b7a', muni: 'LOMAS', head: 'Paseo y cultura', src: 'El Diario Sur', url: 'https://www.eldiariosur.com/' },
       { color: '#0369a1', muni: 'VARELA', head: 'Colonias enero', src: 'Infosur', url: 'https://infosurdiario.com.ar/' },
       { color: '#b91c1c', muni: 'ALTE. BROWN', head: 'Feria rural', src: 'La Noticia Sur', url: 'https://lanoticiasur.com.ar/' },
-      { color: '#4c2d66', muni: 'COBERTURA 4×2', head: '7 municipios activos', src: 'Zona Sur · 26/12', url: '#sec-4' }
+      { color: '#4c2d66', muni: 'REGIÓN SUR', head: '7 municipios activos', src: 'Cobertura · 26/12', url: '#sec-4' }
     ],
     sec5A: [
       { icon: 'city', color: '#795296', color2: '#3f2752', tag: 'MUNICIPAL', shortMeta: '26/12 · 12:55 hs', plateTitle: 'Agenda institucional de cierre 2026 en Quilmes', meta: 'Quilmes · Quilmes a Diario', title: 'REFERENTES Y AUTORIDADES COORDINAN ACTIVIDADES', url: 'https://quilmesadiario.com.ar/' }
@@ -978,28 +887,25 @@
       { icon: 'route', color: '#0e7490', color2: '#073c4b', tag: 'PÁGINA/12', shortMeta: '26/12 · 12:45 hs', plateTitle: 'Balance de tránsito estival en corredores', meta: 'Página/12', title: 'MAYOR CUMPLIMIENTO DE CONTROLES EN ACCESOS', url: 'https://www.pagina12.com.ar/secciones/sociedad' },
       { icon: 'city', color: '#0369a1', color2: '#063652', tag: 'TIEMPO AR', shortMeta: '26/12 · 13:18 hs', plateTitle: 'Universidades cierran con muestras abiertas', meta: 'Tiempo Argentino', title: 'EXPOSICIONES Y FERIAS EN SEDES PÚBLICAS', url: 'https://www.tiempoar.com.ar/' },
       { icon: 'plus', color: '#be123c', color2: '#63091f', tag: 'MINUTOUNO', shortMeta: '26/12 · 13:40 hs', plateTitle: 'Sábado de calor moderado en el AMBA', meta: 'MinutoUno', title: 'MÁXIMA DE 30° Y CIELO ALGO NUBLADO', url: 'https://www.minutouno.com/' },
-      { icon: 'route', color: '#b91c1c', color2: '#631010', tag: 'CLARÍN', shortMeta: '26/12 · 14:05 hs', plateTitle: 'Aeropuertos y terminales con alta demanda', meta: 'Clarín', title: 'MOVIMIENTO FLUIDO EN LA PREVIA DE AÑO NUEVO', url: 'https://www.clarin.com/sociedad/' },
-      { icon: 'cpu', color: '#0f766e', color2: '#083d39', tag: 'TECNOLOGÍA', shortMeta: '26/12 · 14:30 hs', plateTitle: 'Conectividad y servicios móviles en rutas', meta: 'Agenda Digital', title: 'REFUERZO DE ANTENAS EN CORREDORES TURÍSTICOS', url: 'https://www.clarin.com/tecnologia/' }
+      { icon: 'chart', color: '#0f766e', color2: '#083d39', tag: 'FUTUROCK', shortMeta: '26/12 · 14:05 hs', plateTitle: 'Panorama político y social de cierre de año', meta: 'Futurock', title: 'CLAVES Y ANÁLISIS DEL CIERRE DE DICIEMBRE', url: 'https://futurock.fm/' },
+      { icon: 'doc', color: '#334155', color2: '#0f172a', tag: 'CENITAL', shortMeta: '26/12 · 14:30 hs', plateTitle: 'Balance 2026 y proyecciones políticas', meta: 'Cenital', title: 'ANÁLISIS DE LA AGENDA NACIONAL PARA 2027', url: 'https://cenital.com/' }
     ],
     sec6: [
-      { icon: 'chart', color: '#b91c1c', color2: '#631010', tag: 'CONSUMO', shortMeta: '26/12 · 12:50 hs', plateTitle: 'Compras previas a la cena de Año Nuevo', meta: 'Consumo · Ámbito', title: 'SUPERMERCADOS Y COMERCIOS INICIAN LA SEMANA', summary: 'Expectativa de movimiento sostenido en alimentos y bebidas.', url: 'https://www.ambito.com/contenidos/economia.html' },
-      { icon: 'doc', color: '#1e293b', color2: '#0f172a', tag: 'FINANZAS', shortMeta: '26/12 · 13:25 hs', plateTitle: 'Cronograma bancario última semana 2026', meta: 'Finanzas · La Nación', title: 'ATENCIÓN PRESENCIAL Y HORARIO ESPECIAL', summary: 'Pautas operativas para lunes, martes y miércoles 30.', url: 'https://www.lanacion.com.ar/economia/' }
+      { icon: 'chart', color: '#4c2d66', color2: '#231333', tag: 'ECONOMÍA', shortMeta: '26/12 · 12:50 hs', plateTitle: 'Impacto en el consumo y canasta de fin de año', meta: 'Economía · El Destape Web', title: 'SUPERMERCADOS, COMERCIOS Y PRECIOS EN DICIEMBRE', summary: 'Análisis de la evolución del consumo minorista en la previa de Año Nuevo.', url: 'https://www.eldestapeweb.com/economia' },
+      { icon: 'doc', color: '#0e7490', color2: '#073c4b', tag: 'NACIÓN', shortMeta: '26/12 · 13:25 hs', plateTitle: 'Actividad bancaria y agenda económica de cierre', meta: 'Economía · Página/12', title: 'CRONOGRAMA OPERATIVO PARA LA ÚLTIMA SEMANA 2026', summary: 'Detalles de atención bancaria y medidas vigentes para los últimos días hábiles.', url: 'https://www.pagina12.com.ar/secciones/economia' }
     ],
     tapas8: [
-      { name: 'Diario El Sol', color: '#b91c1c', meta: '26/12/2026 · Quilmes', headline: 'Quilmes prepara actividades en el Parque de la Ciudad y la Ribera', edition: 'Local', url: 'https://elsolnoticias.com.ar/' },
-      { name: 'Perspectiva Sur', color: '#1d4ed8', meta: '26/12/2026 · Zona Sur', headline: 'Tren Roca y colectivos operan con frecuencia habitual de sábado', edition: 'Digital', url: 'https://www.perspectivasur.com/' },
-      { name: 'Página/12', color: '#0e7490', meta: '26/12/2026 · Nacional', headline: 'Operativo Sol a Sol inicia su primer fin de semana de verano', edition: 'Impresa', url: 'https://www.pagina12.com.ar/edicion-impresa' },
-      { name: 'Tiempo Argentino', color: '#0369a1', meta: '26/12/2026 · PBA', headline: 'Recomendaciones sanitarias ante el ascenso térmico bonaerense', edition: 'Digital', url: 'https://www.tiempoar.com.ar/' },
-      { name: 'MinutoUno', color: '#be123c', meta: '26/12/2026 · AMBA', headline: 'Primer sábado de calor moderado en el AMBA: máxima de 30°', edition: 'Web', url: 'https://www.minutouno.com/' },
-      { name: 'El Destape Web', color: '#4c2d66', meta: '26/12/2026 · Política', headline: 'Agenda de gestión para el cierre del año y arranque de enero', edition: 'Web', url: 'https://www.eldestapeweb.com/' },
-      { name: 'Clarín', color: '#dc2626', meta: '26/12/2026 · Economía', headline: 'Reabren supermercados, shoppings y comercios barriales hoy', edition: 'Impresa', url: 'https://www.clarin.com/edicion-impresa' },
-      { name: 'La Nación', color: '#0f172a', meta: '26/12/2026 · Economía', headline: 'Cronograma bancario para la última semana hábil de 2026', edition: 'Web', url: 'https://www.lanacion.com.ar/' }
+      { name: 'Diario El Sol', color: '#b91c1c', color2: '#7f1d1d', kicker: 'QUILMES', edition: 'Local', headline: 'Quilmes prepara actividades en el Parque de la Ciudad y la Ribera', sub: 'Cronograma de verano y espacios públicos para el fin de semana.', date: '26/12/2026', url: 'https://elsolnoticias.com.ar/' },
+      { name: 'Perspectiva Sur', color: '#1d4ed8', color2: '#1e3a8a', kicker: 'ZONA SUR', edition: 'Digital', headline: 'Tren Roca y colectivos operan con frecuencia habitual de sábado', sub: 'Normalización de los servicios en toda la región.', date: '26/12/2026', url: 'https://www.perspectivasur.com/' },
+      { name: 'Página/12', color: '#0e7490', color2: '#164e63', kicker: 'NACIONAL', edition: 'Impresa', headline: 'Operativo Sol a Sol inicia su primer fin de semana de verano', sub: 'Controles viales y postas sanitarias en corredores bonaerenses.', date: '26/12/2026', url: 'https://www.pagina12.com.ar/edicion-impresa' },
+      { name: 'Tiempo Argentino', color: '#0369a1', color2: '#0c4a6e', kicker: 'PBA', edition: 'Digital', headline: 'Recomendaciones sanitarias ante el ascenso térmico bonaerense', sub: 'Pautas de hidratación y prevención para el fin de semana.', date: '26/12/2026', url: 'https://www.tiempoar.com.ar/' },
+      { name: 'MinutoUno', color: '#be123c', color2: '#881337', kicker: 'AMBA', edition: 'Web', headline: 'Primer sábado de calor moderado en el AMBA: máxima de 30°', sub: 'Cielo algo nublado y sin probabilidad de lluvias.', date: '26/12/2026', url: 'https://www.minutouno.com/' },
+      { name: 'El Destape Web', color: '#4c2d66', color2: '#2e1a40', kicker: 'POLÍTICA', edition: 'Web', headline: 'Agenda de gestión para el cierre del año y arranque de enero', sub: 'Prioridades administrativas y económicas para el inicio de 2027.', date: '26/12/2026', url: 'https://www.eldestapeweb.com/' },
+      { name: 'C5N', color: '#dc2626', color2: '#991b1b', kicker: 'ECONOMÍA', edition: 'Web', headline: 'Balance de consumo y actividad comercial de fin de año', sub: 'Movimiento sostenido tras Navidad en comercios y supermercados.', date: '26/12/2026', url: 'https://www.c5n.com/' },
+      { name: 'Cenital', color: '#0f766e', color2: '#134e4a', kicker: 'ANÁLISIS', edition: 'Digital', headline: 'Las claves políticas y económicas que deja diciembre', sub: 'Panorama editorial de cara al cierre de año.', date: '26/12/2026', url: 'https://cenital.com/' }
     ]
   };
 
-  // =========================================================================
-  // 2. MOTOR DE RENDERIZADO
-  // =========================================================================
   const ICONS = {
     city: '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V7l8-4v18"/><path d="M19 21V11l-6-4"/><path d="M9 9h.01M9 13h.01M9 17h.01"/></svg>',
     route: '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19 8 5h8l4 14"/><path d="M12 8v3m0 4v2"/></svg>',
@@ -1015,7 +921,6 @@
     catch { return ''; }
   }
 
-  // Cabecera y KPIs
   document.getElementById('topBarDate').textContent = INFORME_DATA.topBar;
   document.getElementById('heroDate').textContent = INFORME_DATA.fecha;
   document.getElementById('heroCorte').textContent = INFORME_DATA.corte;
@@ -1028,7 +933,6 @@
     kpiGrid.appendChild(d);
   });
 
-  // Clima
   const climaGrid = document.getElementById('climaGrid');
   INFORME_DATA.clima.forEach(c => {
     const d = document.createElement('div');
@@ -1037,7 +941,6 @@
     climaGrid.appendChild(d);
   });
 
-  // Render de tarjetas editoriales
   function renderCards(targetId, items) {
     const el = document.getElementById(targetId);
     items.forEach(item => {
@@ -1062,7 +965,7 @@
           ${item.summary ? `<p class="card-summary">${item.summary}</p>` : ''}
           <div class="card-footer">
             <span class="card-source-domain">${getDomain(item.url)}</span>
-            <a class="btn-nota" href="${item.url}" target="_blank" rel="noopener">Abrir fuente ›</a>
+            <a class="btn-nota" href="${item.url}" target="_blank" rel="noopener">Ver nota ›</a>
           </div>
         </div>
       `;
@@ -1079,7 +982,6 @@
   renderCards('gridSec5C', INFORME_DATA.sec5C);
   renderCards('gridSec6', INFORME_DATA.sec6);
 
-  // 28 medios locales (ahora también filtrables con el buscador)
   const mediaGrid = document.getElementById('mediaGrid');
   INFORME_DATA.medios28.forEach(m => {
     const a = document.createElement('a');
@@ -1091,9 +993,8 @@
     mediaGrid.appendChild(a);
   });
 
-  // Matriz 4x2 Zona Sur
   const grid4B = document.getElementById('gridSec4B');
-  INFORME_DATA.zonas4x2.forEach(z => {
+  INFORME_DATA.zonas.forEach(z => {
     const d = document.createElement('div');
     d.className = 'muni-card searchable';
     d.style.borderTop = `3px solid ${z.color}`;
@@ -1103,36 +1004,37 @@
         <div class="muni-head">${z.head}</div>
         <div class="muni-src">${z.src}</div>
       </div>
-      <div><a class="btn-nota" style="padding:5px 10px;font-size:0.68rem" href="${z.url}" ${z.url.startsWith('#') ? '' : 'target="_blank" rel="noopener"'}>${z.url.startsWith('#') ? 'Ver sección ↑' : 'Abrir medio ›'}</a></div>
+      <div><a class="btn-nota" style="padding:5px 10px;font-size:0.68rem" href="${z.url}" ${z.url.startsWith('#') ? '' : 'target="_blank" rel="noopener"'}>${z.url.startsWith('#') ? 'Ver sección ↑' : 'Ver nota ›'}</a></div>
     `;
     grid4B.appendChild(d);
   });
 
-  // Tapas del día (ahora también filtrables con el buscador)
+  // Tapas del Día estilo portada de diario
   const tapasGrid = document.getElementById('tapasGrid');
   INFORME_DATA.tapas8.forEach(t => {
     const card = document.createElement('div');
     card.className = 'paper-card searchable';
     card.innerHTML = `
-      <div class="paper-top-strip" style="background:${t.color};"></div>
-      <div class="paper-body">
-        <div class="paper-name-row">
-          <span class="paper-name" style="color:${t.color};">${t.name}</span>
-          <span class="paper-ed">${t.edition}</span>
+      <div class="paper-masthead" style="background: linear-gradient(135deg, ${t.color} 0%, ${t.color2} 100%);">
+        <div class="paper-masthead-top">
+          <span>${t.kicker}</span>
+          <span>${t.edition}</span>
         </div>
+        <div class="paper-masthead-name">${t.name}</div>
+      </div>
+      <div class="paper-body">
         <div class="paper-headline">${t.headline}</div>
-        <div class="paper-meta">${t.meta}</div>
+        <div class="paper-sub">${t.sub}</div>
       </div>
       <div class="paper-footer">
+        <span class="paper-date">${t.date}</span>
         <a class="btn-nota" style="padding:4px 11px;font-size:0.68rem" href="${t.url}" target="_blank" rel="noopener">Ver tapa ›</a>
       </div>
     `;
     tapasGrid.appendChild(card);
   });
 
-  // =========================================================================
-  // 3. BUSCADOR EN VIVO (noticias + medios + zona sur + tapas)
-  // =========================================================================
+  // Buscador en vivo
   const searchInput = document.getElementById('liveSearch');
   const searchCount = document.getElementById('searchCount');
   const noResults = document.getElementById('noResults');
@@ -1155,9 +1057,7 @@
     }
   });
 
-  // =========================================================================
-  // 4. MENÚ ACTIVO AUTOMÁTICO AL HACER SCROLL
-  // =========================================================================
+  // Menú activo al hacer scroll
   const navLinks = document.querySelectorAll('#navLinks a');
   const sections = Array.from(navLinks).map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
   window.addEventListener('scroll', () => {
