@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Informe Diario de Prensa (27/12/2026 - Corte 09:53 hs) | Secretario Roberto Gaudio — Municipio de Quilmes</title>
+<title>Informe Diario de Prensa (27/12/2026 - Corte 09:59 hs) | Secretario Roberto Gaudio — Municipio de Quilmes</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -305,7 +305,7 @@
 <div class="top-bar">
   <div class="top-bar-inner">
     <a class="top-bar-link" href="https://www.quilmes.gov.ar/" target="_blank" rel="noopener">▸ QUILMES GOBIERNO · QUILMES.GOV.AR</a>
-    <span>27.12.2026 · CORTE 09:53 HS (TURNO MAÑANA)</span>
+    <span>27.12.2026 · CORTE 09:59 HS (TURNO MAÑANA)</span>
   </div>
 </div>
 
@@ -338,7 +338,7 @@
     <h1>Informe Diario de Prensa</h1>
     <div class="hero-date-row">
       <span class="hero-date">27.12.2026</span>
-      <span class="corte-badge">Corte 09:53 hs · Turno Mañana</span>
+      <span class="corte-badge">Corte 09:59 hs · Turno Mañana</span>
     </div>
     <div class="kpi-grid" id="kpiGrid"></div>
   </div>
@@ -422,13 +422,13 @@
     </div>
     <div class="clima-layout">
       <div class="forecast-card">
-        <div class="forecast-title">Temperatura y tendencia — Quilmes</div>
+        <div class="forecast-title">Temperatura y tendencia — Quilmes y región</div>
         <div class="forecast-bars">
           <div class="f-row">
             <span class="f-day">Hoy 27/12</span>
             <span class="f-ico">☀️</span>
             <div class="f-track"><div class="f-fill" style="left:16%; right:22%;"></div></div>
-            <span class="f-temp">16° / 27°</span>
+            <span class="f-temp">12° / 27°</span>
           </div>
           <div class="f-row">
             <span class="f-day">Mañana 28</span>
@@ -440,18 +440,20 @@
             <span class="f-day">Martes 29</span>
             <span class="f-ico">🌤️</span>
             <div class="f-track"><div class="f-fill" style="left:28%; right:10%;"></div></div>
-            <span class="f-temp">22° / 30°</span>
+            <span class="f-temp">22° / 31°</span>
           </div>
         </div>
       </div>
       <div class="clima-side">
         <div class="clima-box">
           <strong>Estado actual</strong>
-          Soleado la mayor parte del día; sin alerta meteorológica activa en Quilmes en este corte.
+          Cielo claro, ambiente seco y viento leve del norte-noroeste; sin alerta meteorológica activa hoy domingo 27/12.
         </div>
         <div class="clima-box">
           <strong>Pronóstico extendido y radar</strong>
-          Seguimiento directo en <a href="https://www.meteored.com.ar/tiempo-en_Quilmes-America+Sur-Argentina-Provincia+de+Buenos+Aires--1-16914.html" target="_blank" rel="noopener">Meteored Quilmes</a> · <a href="https://www.windy.com/-34.721/-58.255" target="_blank" rel="noopener">Radar Windy</a>.
+          <a href="https://www.meteored.com.ar/tiempo-en_Quilmes-America+Sur-Argentina-Provincia+de+Buenos+Aires--1-16914.html" target="_blank" rel="noopener">Meteored Quilmes</a> ·
+          <a href="https://www.windy.com/-34.721/-58.255" target="_blank" rel="noopener">Radar Windy</a> ·
+          <a href="https://tn.com.ar/clima/alertas/2026/12/27/clima-en-buenos-aires-hoy-domingo-27-de-diciembre-cielo-claro-y-temperatura-agradable/" target="_blank" rel="noopener">Parte TN Clima</a>
         </div>
       </div>
     </div>
@@ -474,10 +476,10 @@
 <script>
   const INFORME_DATA = {
     kpis: [
-      { icon: '☀️', label: 'Clima Quilmes', value: '16° / 27° · Sin alerta', cls: 'kpi-green' },
+      { icon: '☀️', label: 'Clima Quilmes', value: 'Cielo claro · 27° máx', cls: 'kpi-green' },
       { icon: '💵', label: 'Dólar Oficial BNA', value: '$1.605 / $1.655', cls: 'kpi-green' },
       { icon: '📰', label: 'Cobertura', value: '15 medios · 12 tapas', cls: '' },
-      { icon: '🕒', label: 'Corte', value: 'Dom. 27/12 · 09:53 hs', cls: '' }
+      { icon: '🕒', label: 'Corte', value: 'Dom. 27/12 · 09:59 hs', cls: '' }
     ],
     instQuilmes: [
       { icon: 'city', color: '#4c2d66', color2: '#231333', tag: 'OFICIAL QUILMES', shortMeta: 'Portal Municipal', plateTitle: 'Novedades y gacetillas oficiales del Municipio de Quilmes', meta: 'Institucional · quilmes.gov.ar', title: 'PORTAL DE PRENSA Y GESTIÓN MUNICIPAL', summary: 'Acceso directo a las últimas comunicaciones oficiales de obras, ambiente, servicios y operativos de la Municipalidad de Quilmes.', url: 'https://www.quilmes.gov.ar/noticias/' },
@@ -505,34 +507,34 @@
       { name: 'Radio Ahijuna 94.7', kind: 'Radio', url: 'https://ahijuna.fm/' }
     ],
     sec1: [
-      { icon: 'chart', color: '#0e7490', color2: '#073c4b', tag: 'PÁGINA/12', shortMeta: '26/12 · 07:00 hs', plateTitle: 'El derrumbe del consumo masivo desmiente el relato oficial', meta: 'Economía · Página/12', title: 'BAJAS DE HASTA 10% EN LÁCTEOS Y DESAYUNOS', summary: 'Informes privados señalan que las familias reducen porciones y saltean ingestas frente al deterioro del poder adquisitivo.', url: 'https://www.pagina12.com.ar/2026/12/26/el-derrumbe-del-consumo-masivo-desmiente-el-relato-oficial-sobre-la-supuesta-reactivacion-economica/' },
-      { icon: 'chart', color: '#0369a1', color2: '#063652', tag: 'TIEMPO ARGENTINO', shortMeta: '26/12 · 08:20 hs', plateTitle: 'Navidad con freno de mano: el consumo empató al 2025', meta: 'Economía · Tiempo Argentino', title: 'LAS VENTAS SUBIERON APENAS 0,1% INTERANUAL SEGÚN CAME', summary: 'Entre la prudencia y el uso de tarjetas de crédito, la Navidad no logró reactivar el comercio minorista. Electrodomésticos cayó más de 17%.', url: 'https://www.tiempoar.com.ar/ta_article/navidad-con-freno-de-mano-el-consumo-empato-al-2025-bajo-el-ajuste-de-milei/' },
-      { icon: 'chart', color: '#0f766e', color2: '#083d39', tag: 'C5N', shortMeta: '26/12', plateTitle: 'Dólar hoy y dólar blue: cotización de cierre', meta: 'Economía · C5N', title: 'DÓLAR OFICIAL A $1.605 / $1.655 EN BANCO NACIÓN', summary: 'Seguimiento de las cotizaciones del dólar oficial, blue y financieros en el cierre de diciembre.', url: 'https://www.c5n.com/economia/dolar-hoy-dolar-blue-hoy-cuanto-cotiza-el-26-diciembre-n258109' },
-      { icon: 'doc', color: '#4c2d66', color2: '#231333', tag: 'EL DESTAPE', shortMeta: '26/12 · 16:37 hs', plateTitle: 'Milei respaldó un video de EEUU contra Cuba en medio de la tensión', meta: 'Política · El Destape Web', title: 'REPERCUSIONES DE LA POSTURA DEL PRESIDENTE EN REDES', summary: 'El mandatario compartió el mensaje estadounidense bajo la consigna “desenmascarando comunistas”.', url: 'https://www.eldestapeweb.com/politica/milei-medidas-gobierno-vivo-hoy-sabado-26-diciembre-2026-ultimas-noticias-anuncios-oficiales-decisiones-politicas-repercusiones-argentina-20261226100114' },
-      { icon: 'city', color: '#166534', color2: '#09341a', tag: 'CLIMA', shortMeta: '27/12', plateTitle: 'Domingo soleado en Quilmes: 16° / 27° sin alerta', meta: 'Clima · Meteored', title: 'BUEN TIEMPO EN EL DISTRITO PARA EL INICIO DEL DOMINGO', summary: 'Pronóstico estable para hoy domingo 27/12 y temperaturas en ascenso hacia el martes.', url: 'https://www.meteored.com.ar/tiempo-en_Quilmes-America+Sur-Argentina-Provincia+de+Buenos+Aires--1-16914.html' },
-      { icon: 'chart', color: '#b91c1c', color2: '#631010', tag: 'SERVICIOS', shortMeta: '26/12 · 12:24 hs', plateTitle: 'Transporte, luz, gas y prepagas: todos los aumentos de enero', meta: 'Economía · Diario Popular', title: 'SUBAS EN GAS (2,13%), LUZ (~1%) Y PREPAGAS (1,77% A 2,95%)', summary: 'Por el Decreto 1525/2026 se postergó hasta el 1° de febrero el ajuste en los impuestos a los combustibles.', url: 'https://www.diariopopular.com.ar/economia/transporte-luz-gas-y-prepagas-todos-los-aumentos-que-llegaran-enero-n935772' }
+      { icon: 'chart', color: '#0e7490', color2: '#073c4b', tag: 'TN ECONOMÍA', shortMeta: '27/12 · 05:09 hs', plateTitle: 'El mapa de la economía argentina: sectores que crecen y rezagados', meta: 'Economía · TN', title: 'EXPORTACIONES EN 25,2% DEL PBI E INDUSTRIA -5,6%', summary: 'Mientras el agro, la energía y la refinación empujan, comercio (-2,9%), industria (-5,6%) y construcción (-11,8%) siguen atrás.', url: 'https://tn.com.ar/economia/2026/12/27/el-mapa-de-la-economia-argentina-los-sectores-que-crecen-y-los-que-todavia-no-logran-recuperarse/' },
+      { icon: 'chart', color: '#b91c1c', color2: '#631010', tag: 'PÁGINA/12', shortMeta: '27/12 · 07:00 hs', plateTitle: 'Un modelo desequilibrado: exportaciones récord y desocupación en 8,3%', meta: 'Economía · Página/12', title: 'INVERSIONES CAÍDAS Y VENCIMIENTOS DE DEUDA EN 2027', summary: 'Análisis sobre la brecha entre minería/hidrocarburos y la caída en obra pública, industria y construcción.', url: 'https://www.pagina12.com.ar/2026/12/27/un-modelo-desequilibrado-e-insostenible/' },
+      { icon: 'doc', color: '#4c2d66', color2: '#231333', tag: 'TN POLÍTICA', shortMeta: '27/12 · 05:12 hs', plateTitle: 'La urgencia económica de Milei en 2027 y el dilema electoral', meta: 'Política · TN', title: 'SUPERÁVIT EXTERNO VS. RECESIÓN TÉCNICA E INTERNA DEL PJ', summary: 'El Gobierno cierra 2026 con superávit comercial pero enfrenta fuertes vencimientos y una encuesta que sacude el tablero 2027.', url: 'https://tn.com.ar/politica/2026/12/27/la-urgencia-economica-de-milei-en-2027-la-encuesta-que-sacude-la-interna-del-pj-y-el-dilema-electoral-de-santilli/' },
+      { icon: 'doc', color: '#166534', color2: '#09341a', tag: 'PROVINCIA', shortMeta: '27/12', plateTitle: 'Axel Kicillof y Máximo Kirchner se reunieron en una cumbre del PJ', meta: 'PBA · El Diario de La Pampa', title: 'ESTRATEGIA ELECTORAL, PASO Y PRESUPUESTO 2027', summary: 'El encuentro incluyó a Verónica Magario, Facundo Tignanelli y Federico Otermín para ordenar la agenda bonaerense.', url: 'https://www.eldiariodelapampa.com.ar/pais/85090/axel-kicillof-y-maximo-kirchner-volvieron-a-encontrarse-en-una-cumbre-del-pj' },
+      { icon: 'city', color: '#0369a1', color2: '#063652', tag: 'CLIMA', shortMeta: '27/12 · 06:00 hs', plateTitle: 'Domingo de cielo claro y máxima de 27° en la provincia', meta: 'Clima · TN', title: 'AMBIENTE SECO Y SIN SOBRESALTOS METEOROLÓGICOS', summary: 'Viento leve del norte-noroeste, humedad baja y temperaturas agradables en toda la región.', url: 'https://tn.com.ar/clima/alertas/2026/12/27/clima-en-buenos-aires-hoy-domingo-27-de-diciembre-cielo-claro-y-temperatura-agradable/' },
+      { icon: 'doc', color: '#0f766e', color2: '#083d39', tag: 'ATN / PBA', shortMeta: '27/12', plateTitle: 'Reclamo al Gobierno para distribuir $1,2 billones de ATN', meta: 'Provincia · Plan B Noticias', title: 'INUNDACIONES Y ASISTENCIA FINANCIERA A LAS PROVINCIAS', summary: 'El planteo legislativo pide liberar fondos para atender las emergencias climáticas en distritos afectados.', url: 'https://www.planbnoticias.com.ar/index.php/2026/12/27/inundaciones-rauschenberger-reclamo-al-gobierno-que-distribuya-12-billones-de-atn/' }
     ],
     sec2: [
       { icon: 'city', color: '#6b4687', color2: '#39224d', tag: 'QUILMES', shortMeta: '26/12 · 12:10 hs', plateTitle: 'Quilmes amaneció con nuevos afiches contra las políticas de Milei', meta: 'Quilmes · Perspectiva Sur', title: 'CARTELES EN EL DISTRITO POR EL CIERRE DE 1.790 INDUSTRIAS Y COMERCIOS', summary: 'Las piezas sin firma aparecieron en distintas zonas de Quilmes atribuyendo el impacto a los tres años de gestión nacional.', url: 'https://www.perspectivasur.com/1048366234-quilmes-amanecio-con-nuevos-afiches-contra-las-politicas-de-milei' },
       { icon: 'city', color: '#1d4ed8', color2: '#0f286e', tag: 'QUILMES', shortMeta: '26/12 · 15:00 hs', plateTitle: 'Violento choque en República del Líbano y Larrea', meta: 'Quilmes · Hecho en Quilmes', title: 'UN AUTO TERMINÓ INCRUSTADO CONTRA LA PUERTA DE UNA CASA', summary: 'El siniestro ocurrió este sábado 26 de diciembre en la esquina de República del Líbano y Larrea.', url: 'https://hechoenquilmes.com/2026/12/26/violento-choque-en-republica-del-libano-y-larrea-un-auto-termino-incrustado-contra-la-puerta-de-una-casa/' },
-      { icon: 'city', color: '#4c2d66', color2: '#231333', tag: 'QUILMES', shortMeta: '26/12 · 16:00 hs', plateTitle: 'Empapelada con carteles contra Milei: denuncian 1.790 cierres', meta: 'Quilmes · La Noticia 1', title: 'REPERCUSIÓN REGIONAL DE LOS AFICHES EN EL DISTRITO', summary: 'Los carteles también señalan cero obras nacionales en Quilmes en medio de la disputa política local.', url: 'https://www.lanoticia1.com/noticia/quilmes-amanecio-empapelada-con-carteles-contra-milei-denuncian-el-cierre-de-1790-industrias-y-comercios' },
+      { icon: 'city', color: '#b91c1c', color2: '#631010', tag: 'POLICIALES REGIÓN', shortMeta: '27/12', plateTitle: 'Tiros, persecución y cinco detenidos en Punta Lara', meta: 'Zona Sur / Región · Infoveloz', title: 'OPERATIVO DURANTE LOS FESTEJOS DE NAVIDAD', summary: 'Cinco personas terminaron aprehendidas tras una persecución policial en la localidad costera.', url: 'https://www.infoveloz.com/post/tiros-persecucion-y-cinco-detenidos-durante-los-festejos-de-navidad-en-punta-lara_287326' },
       { icon: 'city', color: '#0369a1', color2: '#063652', tag: 'ZONA SUR', shortMeta: '26/12 · 13:00 hs', plateTitle: 'Tránsito restringido por los festejos navideños', meta: 'Zona Sur · InfoRegión', title: 'OPERATIVOS Y CORTES PREVENTIVOS EN EL SUR DEL CONURBANO', summary: 'Actualización de circulación y últimos días de inscripción a las colonias gratuitas en la región.', url: 'https://www.inforegion.com.ar/2026/12/26/transito-restringido-por-los-festejos-navidenos/' }
     ],
     sec5: [
-      { icon: 'doc', color: '#0e7490', color2: '#073c4b', tag: 'PROVINCIAL', shortMeta: '26/12 · 12:08 hs', plateTitle: '“Limosnas”: Provincia cuestionó a Nación por fondos de inundaciones', meta: 'PBA · TN', title: 'CRUCE CON EL GOBIERNO NACIONAL POR LA ASISTENCIA CLIMÁTICA', summary: 'El gobierno bonaerense criticó los montos girados a cinco provincias afectadas por las inundaciones.', url: 'https://tn.com.ar/politica/2026/12/26/limosnas-el-gobierno-bonaerense-cuestiono-a-nacion-por-los-fondos-que-giro-a-cinco-provincias-afectadas-por-las-inundaciones/' },
-      { icon: 'doc', color: '#166534', color2: '#09341a', tag: 'PROVINCIAL', shortMeta: '26/12 · 10:34 hs', plateTitle: 'Axel Kicillof firmó convenio a través de Provincia Leasing', meta: 'PBA · Cuarto Político', title: 'AVANCE DEL PROGRAMA PROVINCIA LEASING 2026', summary: 'El gobernador bonaerense rubricó un nuevo convenio destinado a facilitar equipamiento y financiamiento.', url: 'https://www.cuartopolitico.com/nota/2026-12-26-10-34-0-kicillof-firmo-convenio-con-kicillof-a-traves-de-provincia-leasing' },
-      { icon: 'city', color: '#b91c1c', color2: '#631010', tag: 'PILAR / PBA', shortMeta: '26/12', plateTitle: 'Tragedia en Pilar: atropellaron a una joven de 23 años y volcaron', meta: 'PBA · Zona Norte Diario', title: 'UN DETENIDO Y BUSCAN AL SEGUNDO IMPLICADO EN PANAMERICANA', summary: 'La víctima murió en el Hospital Central de Pilar y su pareja sufrió múltiples fracturas.', url: 'https://www.zonanortediario.com.ar/26/12/2026/tragedia-en-pilar-atropellaron-a-una-joven-de-23-anos-y-escaparon-hasta-volcar-en-panamericana/' },
+      { icon: 'doc', color: '#166534', color2: '#09341a', tag: 'PROVINCIAL', shortMeta: '27/12', plateTitle: 'Axel Kicillof y Máximo Kirchner volvieron a reunirse en cumbre del PJ', meta: 'PBA · El Diario de La Pampa', title: 'DIÁLOGO POR ESTRATEGIA ELECTORAL Y PRESUPUESTO 2027', summary: 'Participaron Magario, Tignanelli y Otermín en medio del debate por las PASO provinciales y reelecciones de intendentes.', url: 'https://www.eldiariodelapampa.com.ar/pais/85090/axel-kicillof-y-maximo-kirchner-volvieron-a-encontrarse-en-una-cumbre-del-pj' },
+      { icon: 'doc', color: '#0e7490', color2: '#073c4b', tag: 'PROVINCIAL', shortMeta: '27/12', plateTitle: 'Edición impresa PBA: pirotecnia sonora prohibida y canasta navideña', meta: 'PBA · DIB', title: 'MULTAS VIGENTES Y ALZA DEL 25% EN LA CENA PARA CUATRO', summary: 'Repaso provincial con el control de pirotecnia sonora y costos de fin de año.', url: 'https://dib.com.ar/diario-extra/edicion-impresa-del-dia-domingo-27-diciembre-2026-n58283' },
+      { icon: 'doc', color: '#0f766e', color2: '#083d39', tag: 'INUNDACIONES', shortMeta: '27/12', plateTitle: 'Reclamo por $1,2 billones en ATN para distritos inundados', meta: 'PBA · Plan B Noticias', title: 'TENSIÓN POR LA DISTRIBUCIÓN DE FONDOS NACIONALES', summary: 'El pedido apunta a acelerar la asistencia a las zonas afectadas por las tormentas.', url: 'https://www.planbnoticias.com.ar/index.php/2026/12/27/inundaciones-rauschenberger-reclamo-al-gobierno-que-distribuya-12-billones-de-atn/' },
       { icon: 'city', color: '#0369a1', color2: '#063652', tag: 'PROVINCIAL', shortMeta: '27/12', plateTitle: 'Novedades y servicios en la provincia de Buenos Aires', meta: 'PBA · gba.gob.ar', title: 'PORTAL OFICIAL DE LA PROVINCIA DE BUENOS AIRES', summary: 'Acceso a programas, trámites y comunicaciones oficiales de la provincia.', url: 'https://www.gba.gob.ar/' }
     ],
     sec6: [
-      { icon: 'doc', color: '#0e7490', color2: '#073c4b', tag: 'NACIONAL', shortMeta: '26/12 · 05:38 hs', plateTitle: 'El repunte político de Milei y el desafío del empleo rumbo a 2027', meta: 'Política · TN', title: 'ESTABILIDAD CAMBIARIA Y RESERVA PARA OBRAS SOCIALES', summary: 'Análisis del cierre del tercer año de gestión con logros legislativos y la incógnita sobre los ingresos reales.', url: 'https://tn.com.ar/politica/2026/12/26/milei-cierra-su-ano-mas-dificil-en-el-poder-con-varios-triunfos-politicos-en-el-congreso-y-una-deuda-en-la-economia-real/' },
+      { icon: 'doc', color: '#0e7490', color2: '#073c4b', tag: 'NACIONAL', shortMeta: '27/12 · 05:12 hs', plateTitle: 'La urgencia económica de Milei en 2027 y el dilema electoral', meta: 'Política · TN', title: 'FINANCIAMIENTO 2027, BALOTAJE Y LA INTERNA DEL PJ', summary: 'Cierre de año entre el superávit comercial externo y los vencimientos financieros del próximo año.', url: 'https://tn.com.ar/politica/2026/12/27/la-urgencia-economica-de-milei-en-2027-la-encuesta-que-sacude-la-interna-del-pj-y-el-dilema-electoral-de-santilli/' },
       { icon: 'doc', color: '#1d4ed8', color2: '#0f286e', tag: 'NACIONAL', shortMeta: '26/12 · 11:00 hs', plateTitle: 'Balance 2026: victorias en el Congreso e inflación a la baja', meta: 'Política · Cholila Online', title: 'EL ESCENARIO POLÍTICO DE CARA A LA REELECCIÓN 2027', summary: 'El respaldo financiero externo y la baja inflacionaria contrastan con el freno de la actividad económica.', url: 'https://cholilaonline.ar/2026/12/balance-2026-milei-victorias-congreso-inflacion-empleo-2027.html' },
       { icon: 'doc', color: '#4c2d66', color2: '#231333', tag: 'COMERCIO EXTERIOR', shortMeta: '26/12 · 16:02 hs', plateTitle: 'Estados Unidos desplazó a China como destino de exportaciones', meta: 'Política · Diario Popular', title: 'CAMBIO EN EL DESTINO DE LAS EXPORTACIONES ARGENTINAS', summary: 'El mercado estadounidense superó al gigante asiático en el intercambio comercial argentino.', url: 'https://www.diariopopular.com.ar/politica/estados-unidos-desplazo-china-como-destino-las-exportaciones-argentinas-n935779' },
       { icon: 'doc', color: '#166534', color2: '#09341a', tag: 'NACIONAL', shortMeta: '26/12', plateTitle: 'La CGT y la agenda de cierre de año frente al Gobierno', meta: 'Política · El Destape Web', title: 'TENSIÓN SINDICAL, ENCUESTAS Y DESIGNACIONES JUDICIALES', summary: 'El cierre político de diciembre muestra debates internos en la central obrera y nuevas medidas en agenda.', url: 'https://www.eldestapeweb.com/politica/milei-medidas-gobierno-vivo-hoy-sabado-26-diciembre-2026-ultimas-noticias-anuncios-oficiales-decisiones-politicas-repercusiones-argentina-20261226100114' }
     ],
     sec7: [
-      { icon: 'chart', color: '#0369a1', color2: '#063652', tag: 'ECONOMÍA', shortMeta: '26/12 · 08:20 hs', plateTitle: 'Navidad con freno de mano: el consumo empató al 2025', meta: 'Economía · Tiempo Argentino', title: 'LAS VENTAS SUBIERON APENAS 0,1% INTERANUAL SEGÚN CAME', summary: 'Entre la prudencia y el uso de tarjetas de crédito, la Navidad no logró reactivar el comercio minorista. Electrodomésticos cayó más de 17%.', url: 'https://www.tiempoar.com.ar/ta_article/navidad-con-freno-de-mano-el-consumo-empato-al-2025-bajo-el-ajuste-de-milei/' },
-      { icon: 'chart', color: '#b91c1c', color2: '#631010', tag: 'ECONOMÍA', shortMeta: '26/12 · 00:05 hs', plateTitle: 'Más de la mitad de los hogares recurrió a ahorros o ayuda en 2026', meta: 'Economía · El Destape Web', title: 'EL 75% DE LOS ARGENTINOS NO SE IRÁ DE VACACIONES ESTE VERANO', summary: 'Los hogares de ingresos medios debieron vender pertenencias o endeudarse para afrontar los gastos mensuales.', url: 'https://www.eldestapeweb.com/economia/mitad-hogares-argentinos-recurrio-ahorros-ventas-ayuda-llegar-fin-mes-2026-20261226000544' },
+      { icon: 'chart', color: '#0369a1', color2: '#063652', tag: 'ECONOMÍA', shortMeta: '27/12 · 05:09 hs', plateTitle: 'El mapa de la economía argentina: sectores que crecen y rezagados', meta: 'Economía · TN', title: 'EXPORTACIONES EN MÁXIMOS; CONSTRUCCIÓN E INDUSTRIA EN BAJA', summary: 'Radiografía de cierre de 2026 sobre la actividad sectorial y la inversión privada.', url: 'https://tn.com.ar/economia/2026/12/27/el-mapa-de-la-economia-argentina-los-sectores-que-crecen-y-los-que-todavia-no-logran-recuperarse/' },
+      { icon: 'chart', color: '#b91c1c', color2: '#631010', tag: 'ECONOMÍA', shortMeta: '27/12', plateTitle: 'Un modelo desequilibrado: desocupación en 8,3% y caída de obra pública', meta: 'Economía · Página/12', title: 'VENCIMIENTOS DE DEUDA 2027 Y RETRACCIÓN INVERSORA', summary: 'Análisis sobre el impacto del freno de obra pública y la caída de la inversión en el empleo.', url: 'https://www.pagina12.com.ar/2026/12/27/un-modelo-desequilibrado-e-insostenible/' },
       { icon: 'chart', color: '#4c2d66', color2: '#231333', tag: 'INDEC / PBI', shortMeta: '26/12', plateTitle: 'El Indec confirmó una caída del PBI del 1,6% en el tercer trimestre', meta: 'Economía · C5N', title: 'DATOS OFICIALES SOBRE EL NIVEL DE ACTIVIDAD ECONÓMICA', summary: 'El organismo estadístico ratificó el retroceso de la actividad en el tercer trimestre de 2026.', url: 'https://www.c5n.com/economia/el-indec-confirmo-la-recesion-que-niega-el-gobierno-el-pbi-cayo-16-el-tercer-trimestre-n257253' },
       { icon: 'chart', color: '#0f766e', color2: '#083d39', tag: 'CONSUMO', shortMeta: '26/12', plateTitle: 'Confianza del consumidor subió pero cerró 2026 debajo de 2025', meta: 'Economía · C5N', title: 'RECUPERACIÓN MENSUAL QUE NO ALCANZA LA INTERANUAL', summary: 'El indicador repuntó en diciembre aunque permanece por debajo de los niveles del año anterior.', url: 'https://www.c5n.com/la-confianza-del-consumidor-volvio-subir-diciembre-aunque-cerro-2026-debajo-del-ano-pasado-n257770' }
     ],
