@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Informe Diario de Prensa (28/12/2026 - Corte 09:00 hs) | Secretario Roberto Gaudio — Municipio de Quilmes</title>
+<title>Informe Diario de Prensa (28/12/2026 - Corte 21:00 hs) | Secretario Roberto Gaudio — Municipio de Quilmes</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
@@ -432,10 +432,10 @@
 <div class="top-bar">
   <div class="top-bar-inner">
     <a class="top-bar-link" href="https://girsu.vercel.app" target="_blank" rel="noopener">▸ TABLERO OFICIAL · GIRSU.VERCEL.APP</a>
-    <span>28.12.2026 · CORTE 09:00 HS · NOTAS ACTUALIZADAS DEL DÍA</span>
+    <span>28.12.2026 · CORTE 21:00 HS · CIERRE NOCTURNO (SIN REPETIR 09:00)</span>
     <div class="live-clock-wrap">
       <span>Hora actual:</span>
-      <span id="liveClock">11:56:00</span>
+      <span id="liveClock">21:00:00</span>
     </div>
   </div>
 </div>
@@ -455,7 +455,7 @@
     <h1>Informe Diario de Prensa</h1>
     <div class="hero-date-row">
       <span class="hero-date">28.12.2026</span>
-      <span class="corte-badge">Corte 09:00 hs · Notas Actualizadas del Día</span>
+      <span class="corte-badge">Corte 21:00 hs · Turno Noche (Notas Actualizadas)</span>
     </div>
     <div class="kpi-grid" id="kpiGrid"></div>
   </div>
@@ -475,19 +475,19 @@
       <div class="search-box"><input type="text" id="liveSearch" placeholder="Filtrar titulares, tapas o medios..."></div>
     </div>
   </nav>
-  <section class="block" id="sec-1"><div class="section-header"><h2>1. Lo Más Importante (Apertura Matutina · 28/12)</h2><span class="monitor-badge">Sin duplicados</span></div><div class="cards-grid-3" id="gridSec1"></div></section>
-  <section class="block" id="sec-2"><div class="section-header"><h2>2. Quilmes y Zona Sur (28/12)</h2><span class="monitor-badge">Solo periodísticas</span></div><div class="cards-grid-2" id="gridSec2"></div></section>
+  <section class="block" id="sec-1"><div class="section-header"><h2>1. Lo Más Importante (Cierre Nocturno · 28/12)</h2><span class="monitor-badge">Distinto a 09:00</span></div><div class="cards-grid-3" id="gridSec1"></div></section>
+  <section class="block" id="sec-2"><div class="section-header"><h2>2. Quilmes y Zona Sur (28/12 · 21:00)</h2><span class="monitor-badge">Solo periodísticas</span></div><div class="cards-grid-2" id="gridSec2"></div></section>
   <section class="block" id="sec-3">
-    <div class="section-header"><h2>3. Noticias Institucionales (28/12)</h2><span class="monitor-badge">Quilmes y PBA separadas</span></div>
+    <div class="section-header"><h2>3. Noticias Institucionales (28/12 · 21:00)</h2><span class="monitor-badge">Quilmes y PBA separadas</span></div>
     <div class="inst-split">
       <div><div class="inst-col-head">Municipalidad de Quilmes</div><div class="inst-stack" id="gridInstQuilmes"></div></div>
       <div><div class="inst-col-head pba">Provincia de Buenos Aires</div><div class="inst-stack" id="gridInstPBA"></div></div>
     </div>
   </section>
-  <section class="block" id="sec-4"><div class="section-header"><h2>4. Medios Locales de Quilmes y Zona Sur</h2><span class="monitor-badge">15 portales</span></div><div class="media-grid" id="mediaGrid"></div></section>
-  <section class="block" id="sec-5"><div class="section-header"><h2>5. Provincia de Buenos Aires (28/12)</h2><span class="monitor-badge">Actualizadas</span></div><div class="cards-grid-2" id="gridSec5"></div></section>
-  <section class="block" id="sec-6"><div class="section-header"><h2>6. Política (28/12)</h2><span class="monitor-badge">Actualizadas</span></div><div class="cards-grid-2" id="gridSec6"></div></section>
-  <section class="block" id="sec-7"><div class="section-header"><h2>7. Economía (28/12)</h2><span class="monitor-badge">Actualizadas</span></div><div class="cards-grid-2" id="gridSec7"></div></section>
+  <section class="block" id="sec-4"><div class="section-header"><h2>4. Medios Locales de Quilmes y Zona Sur</h2><span class="monitor-badge">15 portales · Revisar URLs</span></div><div class="media-grid" id="mediaGrid"></div></section>
+  <section class="block" id="sec-5"><div class="section-header"><h2>5. Provincia de Buenos Aires (28/12 · 21:00)</h2><span class="monitor-badge">Cierre nocturno</span></div><div class="cards-grid-2" id="gridSec5"></div></section>
+  <section class="block" id="sec-6"><div class="section-header"><h2>6. Política (28/12 · 21:00)</h2><span class="monitor-badge">Cierre nocturno</span></div><div class="cards-grid-2" id="gridSec6"></div></section>
+  <section class="block" id="sec-7"><div class="section-header"><h2>7. Economía (28/12 · 21:00)</h2><span class="monitor-badge">Cierre nocturno</span></div><div class="cards-grid-2" id="gridSec7"></div></section>
   <section class="block" id="sec-8">
     <div class="section-header"><h2>8. Clima en Quilmes</h2><span class="monitor-badge">Pronóstico 3 días · SMN / Meteored</span></div>
     <div class="clima-layout">
@@ -495,13 +495,13 @@
         <div class="forecast-title">Temperatura y tendencia — Quilmes y AMBA</div>
         <div class="forecast-bars">
           <div class="f-row">
-            <span class="f-day">Hoy 28/12</span>
-            <span class="f-ico">⛅</span>
+            <span class="f-day">Cierre 28/12</span>
+            <span class="f-ico">🌙</span>
             <div class="f-track"><div class="f-fill" style="left:20%; right:18%;"></div></div>
             <span class="f-temp">18° / 28°</span>
           </div>
           <div class="f-row">
-            <span class="f-day">Mañana 29</span>
+            <span class="f-day">Hoy 29/12</span>
             <span class="f-ico">🌤️</span>
             <div class="f-track"><div class="f-fill" style="left:28%; right:10%;"></div></div>
             <span class="f-temp">22° / 31°</span>
@@ -516,8 +516,8 @@
       </div>
       <div class="clima-side">
         <div class="clima-box">
-          <strong>Estado actual</strong>
-          Lunes 28/12 parcialmente nublado con mínima de 18° y máxima de 28°. Sin alerta meteorológica activa en Quilmes.
+          <strong>Estado nocturno</strong>
+          Cierre del lunes 28/12 con condiciones estables en Quilmes y sin alertas meteorológicas vigentes.
         </div>
         <div class="clima-box">
           <strong>Pronóstico extendido y radar</strong>
@@ -528,9 +528,9 @@
       </div>
     </div>
   </section>
-  <section class="block" id="sec-9"><div class="section-header"><h2>9. Tapas del Día (28/12)</h2><span class="monitor-badge">12 portadas</span></div><div class="tapas-grid" id="tapasGrid"></div></section>
+  <section class="block" id="sec-9"><div class="section-header"><h2>9. Tapas del Cierre (28/12 · 21:00)</h2><span class="monitor-badge">12 portadas</span></div><div class="tapas-grid" id="tapasGrid"></div></section>
 </main>
-<footer class="inst-footer">Secretario Roberto Gaudio — Municipio de Quilmes · Notas actualizadas 28/12/2026 · <a href="https://girsu.vercel.app" target="_blank" rel="noopener">https://girsu.vercel.app</a></footer>
+<footer class="inst-footer">Secretario Roberto Gaudio — Municipio de Quilmes · Cierre 21:00 hs 28/12/2026 · <a href="https://girsu.vercel.app" target="_blank" rel="noopener">https://girsu.vercel.app</a></footer>
 <script>
   function updateClock() {
     const now = new Date();
@@ -549,56 +549,56 @@
 
   const DATA = {
     kpis: [
-      { icon: '⛅', label: 'Clima Quilmes', value: 'Parcial · 18° / 28°', cls: 'kpi-green' },
-      { icon: '💵', label: 'Dólar Apertura', value: '$1.605 / $1.655', cls: 'kpi-green' },
-      { icon: '📰', label: 'Edición', value: 'Corte 09:00 hs', cls: '' },
+      { icon: '🌙', label: 'Clima Noche', value: 'Estable · 21°', cls: 'kpi-green' },
+      { icon: '💵', label: 'Dólar Cierre', value: '$1.605 / $1.655', cls: 'kpi-green' },
+      { icon: '📰', label: 'Edición', value: 'Corte 21:00 hs', cls: '' },
       { icon: '🕒', label: 'Fecha', value: 'Lun. 28/12/2026', cls: '' }
     ],
     instQuilmes: [
-      { color: '#4c2d66', color2: '#231333', tag: 'QUILMES', shortMeta: '28/12 · 09:00', plateTitle: 'Operativos matutinos de higiene urbana y GIRSU', meta: 'quilmes.gov.ar', title: 'PARTE DIARIO MUNICIPAL', summary: 'Despliegue de cuadrillas, recolección y puntos activos en el distrito.', url: 'https://www.quilmes.gov.ar/noticias/' },
-      { color: '#166534', color2: '#09341a', tag: 'QUILMES', shortMeta: '28/12 · 09:00', plateTitle: 'Servicios, agenda y trámites del Municipio', meta: 'quilmes.gov.ar', title: 'PORTAL INSTITUCIONAL QUILMES', summary: 'Acceso directo a comunicaciones oficiales y atención al vecino.', url: 'https://www.quilmes.gov.ar/' }
+      { color: '#4c2d66', color2: '#231333', tag: 'QUILMES', shortMeta: '28/12 · 21:00', plateTitle: 'Balance nocturno de recolección y limpieza urbana', meta: 'quilmes.gov.ar', title: 'PARTE NOCTURNO GIRSU', summary: 'Seguimiento de turnos vespertinos y guardias en barrios del distrito.', url: 'https://www.quilmes.gov.ar/noticias/noticia.php?id_noti=6314' },
+      { color: '#166534', color2: '#09341a', tag: 'QUILMES', shortMeta: '28/12 · 21:00', plateTitle: 'Cierre de canales oficiales y avisos vecinales', meta: 'quilmes.gov.ar', title: 'PORTAL INSTITUCIONAL QUILMES', summary: 'Novedades administrativas y servicios habilitados para el martes.', url: 'https://www.quilmes.gov.ar/' }
     ],
     instPBA: [
-      { color: '#0e7490', color2: '#073c4b', tag: 'PBA', shortMeta: '28/12 · 09:00', plateTitle: 'Agenda de inicio de semana en la Provincia', meta: 'gba.gob.ar', title: 'GOBIERNO DE BUENOS AIRES', summary: 'Novedades ministeriales, salud, seguridad y obras en el territorio.', url: 'https://www.gba.gob.ar/gobierno/noticias' },
-      { color: '#0369a1', color2: '#063652', tag: 'PBA', shortMeta: '28/12 · 09:00', plateTitle: 'Comunicados oficiales de apertura', meta: 'gba.gob.ar', title: 'COMUNICACIÓN PÚBLICA PBA', summary: 'Parte de prensa provincial correspondiente al lunes 28/12.', url: 'https://www.gba.gob.ar/comunicacion_publica/gacetillas' }
+      { color: '#0e7490', color2: '#073c4b', tag: 'PBA', shortMeta: '28/12 · 21:00', plateTitle: 'Reunión del Comité de Gestión del Riesgo y Emergencia', meta: 'gba.gob.ar', title: 'GOBIERNO BONAERENSE', summary: 'Coordinación provincial de prevención y respuesta operativa.', url: 'https://www.gba.gob.ar/infraestructura/noticias/katopodis_encabez%C3%B3_la_reuni%C3%B3n_del_comit%C3%A9_de_gesti%C3%B3n_del_riesgo_y_emergencia' },
+      { color: '#0369a1', color2: '#063652', tag: 'PBA', shortMeta: '28/12 · 21:00', plateTitle: 'Parte vespertino de comunicación pública', meta: 'gba.gob.ar', title: 'GACETILLAS OFICIALES PBA', summary: 'Registro de cierre de jornada en ministerios bonaerenses.', url: 'https://www.gba.gob.ar/comunicacion_publica/gacetillas' }
     ],
     sec1: [
-      { color: '#4c2d66', color2: '#231333', tag: 'APERTURA', shortMeta: '28/12 · 09:00', plateTitle: 'Arranca la última semana hábil del año con atención en bancos y comercio', meta: 'Ámbito', title: 'CIERRE DE CAJAS Y MOVIMIENTO FINANCIERO', summary: 'Operativa de fin de año con foco en liquidez, pagos y vencimientos.', url: 'https://www.ambito.com/' },
-      { color: '#0e7490', color2: '#073c4b', tag: 'ECONOMÍA', shortMeta: '28/12 · 09:00', plateTitle: 'Expectativa por datos de actividad y reservas de cierre', meta: 'El Cronista', title: 'MERCADOS EN LA PREVIA DE AÑO NUEVO', summary: 'Seguimiento cambiario y de comercio exterior en la apertura del lunes.', url: 'https://www.cronista.com/' },
-      { color: '#166534', color2: '#09341a', tag: 'PROVINCIA', shortMeta: '28/12 · 09:00', plateTitle: 'Seguimiento de acuerdos municipales y presupuesto en PBA', meta: 'Letra P', title: 'DIÁLOGO TERRITORIAL Y GESTIÓN', summary: 'Repercusiones políticas tras el fin de semana en el Conurbano.', url: 'https://www.letrap.com.ar/' },
-      { color: '#0369a1', color2: '#063652', tag: 'POLÍTICA', shortMeta: '28/12 · 09:00', plateTitle: 'Agenda de emergencia climática y asistencia federal', meta: 'Infobae', title: 'COORDINACIÓN CON GOBERNADORES', summary: 'Monitoreo de operativos y partidas en zonas afectadas.', url: 'https://www.infobae.com/' },
-      { color: '#b91c1c', color2: '#631010', tag: 'AMBA', shortMeta: '28/12 · 09:00', plateTitle: 'Tránsito y refuerzo de controles en accesos metropolitanos', meta: 'TN', title: 'MOVILIDAD DEL LUNES POR LA MAÑANA', summary: 'Reporte de autopistas, trenes y corredores sur en horario pico.', url: 'https://tn.com.ar/' },
-      { color: '#0f766e', color2: '#083d39', tag: 'SOCIEDAD', shortMeta: '28/12 · 09:00', plateTitle: 'Consumo y abastecimiento previo a las fiestas de fin de año', meta: 'Clarín', title: 'PRECIOS Y OFERTAS EN CENTROS COMERCIALES', summary: 'Relevamiento de demanda en alimentos, bebidas y rubros estacionales.', url: 'https://www.clarin.com/' }
+      { color: '#4c2d66', color2: '#231333', tag: 'CIERRE', shortMeta: '28/12 · 21:00', plateTitle: 'Balance del lunes: cruces políticos por PBA y gestión', meta: 'Parlamentario', title: 'REPERCUSIONES DEL DÍA EN EL CONGRESO', summary: 'Debate público y definiciones al cierre de la jornada.', url: 'https://www.parlamentario.com/2026/12/28/santilli-comparo-el-modelo-de-cuba-con-la-gestion-de-kicillof-y-di-tullio-le-salio-al-cruce/' },
+      { color: '#0e7490', color2: '#073c4b', tag: 'ECONOMÍA', shortMeta: '28/12 · 21:00', plateTitle: 'Balance anual: inflación, actividad y empleo en revisión', meta: 'InfoRegión', title: 'LECTURA ECONÓMICA DEL CIERRE 2026', summary: 'Síntesis del desempeño macro y laboral al finalizar el lunes.', url: 'https://www.inforegion.com.ar/2026/12/28/economia-2026-menos-crecimiento-mas-inflacion-y-un-mercado-laboral-en-retroceso/' },
+      { color: '#166534', color2: '#09341a', tag: 'PROVINCIA', shortMeta: '28/12 · 21:00', plateTitle: 'Proyecto para crear un nuevo departamento judicial en el Conurbano', meta: 'La Noticia Web', title: 'REORDENAMIENTO INSTITUCIONAL PBA', summary: 'Iniciativa legislativa con impacto en cinco municipios bonaerenses.', url: 'https://www.lanoticiaweb.com.ar/luis-vivona-presento-un-proyecto-para-crear-un-nuevo-departamento-judicial-que-abarcaria-cinco-municipios-del-conurbano/' },
+      { color: '#0369a1', color2: '#063652', tag: 'BALANCE', shortMeta: '28/12 · 21:00', plateTitle: 'Avances, deudas y desafíos pendientes de fin de año', meta: 'NEA Hoy', title: 'CIERRE FISCAL Y AGENDA 2027', summary: 'Evaluación de cuentas y prioridades para el inicio de enero.', url: 'https://neahoy.com/2026/12/28/balance-economico-2026-avances-deudas-y-desafios-pendientes/' },
+      { color: '#b91c1c', color2: '#631010', tag: 'AMBA', shortMeta: '28/12 · 21:00', plateTitle: 'Cierre de operativos viales y controles nocturnos', meta: 'Infobae', title: 'MOVILIDAD Y PREVENCIÓN NOCTURNA', summary: 'Seguimiento de accesos y corredores del sur al caer la noche.', url: 'https://www.infobae.com/' },
+      { color: '#0f766e', color2: '#083d39', tag: 'CONSUMO', shortMeta: '28/12 · 21:00', plateTitle: 'Balance comercial del lunes previo a Año Nuevo', meta: 'Clarín', title: 'CAJAS, PROMOS Y ABASTECIMIENTO', summary: 'Resumen de ventas y expectativas en centros urbanos.', url: 'https://www.clarin.com/' }
     ],
     sec2: [
-      { color: '#4c2d66', color2: '#231333', tag: 'QUILMES', shortMeta: '28/12 · 09:00', plateTitle: 'Seguimiento de obras y servicios en barrios de Quilmes', meta: 'Perspectiva Sur', title: 'AGENDA LOCAL DE APERTURA', summary: 'Cobertura matutina sobre cuadrillas, tránsito y novedades del distrito.', url: 'https://www.perspectivasur.com/' },
-      { color: '#166534', color2: '#09341a', tag: 'QUILMES', shortMeta: '28/12 · 09:00', plateTitle: 'Controles preventivos y actividad comercial en el centro', meta: 'Diario El Sol', title: 'MOVIMIENTO EN QUILMES CENTRO Y SOLANO', summary: 'Parte de la mañana con foco en seguridad y comercio local.', url: 'https://elsolnoticias.com.ar/' },
-      { color: '#0e7490', color2: '#073c4b', tag: 'ZONA SUR', shortMeta: '28/12 · 09:00', plateTitle: 'Transporte y accesos en el corredor sur del AMBA', meta: 'Info Quilmes', title: 'REPORTE REGIONAL DE LUNES', summary: 'Novedades de movilidad y servicios en Quilmes y distritos vecinos.', url: 'https://www.infoquilmes.com.ar/' },
-      { color: '#0369a1', color2: '#063652', tag: 'CONURBANO', shortMeta: '28/12 · 09:00', plateTitle: 'Balance sanitario y operativos estivales en Zona Sur', meta: 'Infosur Diario', title: 'PANORAMA METROPOLITANO SUR', summary: 'Seguimiento de guardias, limpieza urbana y agenda comunitaria.', url: 'https://infosurdiario.com.ar/' }
+      { color: '#4c2d66', color2: '#231333', tag: 'QUILMES', shortMeta: '28/12 · 21:00', plateTitle: 'Cobertura nocturna de seguridad y tránsito en Quilmes', meta: 'Perspectiva Sur', title: 'CIERRE DISTRITAL DEL LUNES', summary: 'Pendiente de validar permalink puntual de la franja nocturna.', url: 'https://www.perspectivasur.com/' },
+      { color: '#166534', color2: '#09341a', tag: 'QUILMES', shortMeta: '28/12 · 21:00', plateTitle: 'Comercios y guardias locales al final de la jornada', meta: 'Diario El Sol', title: 'MOVIMIENTO EN QUILMES Y SOLANO', summary: 'Pendiente de validar permalink puntual de la franja nocturna.', url: 'https://elsolnoticias.com.ar/' },
+      { color: '#0e7490', color2: '#073c4b', tag: 'ZONA SUR', shortMeta: '28/12 · 21:00', plateTitle: 'Repercusiones regionales del balance económico', meta: 'InfoRegión', title: 'SUR DEL CONURBANO EN CIERRE', summary: 'Seguimiento de empleo y actividad en el corredor sur.', url: 'https://www.inforegion.com.ar/2026/12/28/economia-2026-menos-crecimiento-mas-inflacion-y-un-mercado-laboral-en-retroceso/' },
+      { color: '#0369a1', color2: '#063652', tag: 'CONURBANO', shortMeta: '28/12 · 21:00', plateTitle: 'Debate por estructura judicial en municipios vecinos', meta: 'La Noticia Web', title: 'AGENDA METROPOLITANA SUR', summary: 'Alcances del proyecto presentado en la Legislatura.', url: 'https://www.lanoticiaweb.com.ar/luis-vivona-presento-un-proyecto-para-crear-un-nuevo-departamento-judicial-que-abarcaria-cinco-municipios-del-conurbano/' }
     ],
     sec5: [
-      { color: '#166534', color2: '#09341a', tag: 'PBA', shortMeta: '28/12 · 09:00', plateTitle: 'Negociaciones fiscales y fondos para municipios bonaerenses', meta: 'La Tecla', title: 'MESA POLÍTICA Y PRESUPUESTO', summary: 'Lecturas de inicio de semana sobre recursos y agenda legislativa.', url: 'https://www.latecla.info/' },
-      { color: '#0e7490', color2: '#073c4b', tag: 'PBA', shortMeta: '28/12 · 09:00', plateTitle: 'Operativos viales y recambio en rutas hacia la costa', meta: '0221', title: 'MOVILIDAD EN LA PROVINCIA', summary: 'Estado de corredores y controles de temporada.', url: 'https://www.0221.com.ar/' },
-      { color: '#4c2d66', color2: '#231333', tag: 'PBA', shortMeta: '28/12 · 09:00', plateTitle: 'Reuniones de gestión en La Plata para cerrar diciembre', meta: 'Infocielo', title: 'AGENDA BONAERENSE DE LUNES', summary: 'Seguimiento de áreas de infraestructura, salud y seguridad.', url: 'https://infocielo.com/' },
-      { color: '#0369a1', color2: '#063652', tag: 'PBA', shortMeta: '28/12 · 09:00', plateTitle: 'Actividad comercial y empleo estacional en ciudades PBA', meta: 'El Día', title: 'TERMÓMETRO ECONÓMICO PROVINCIAL', summary: 'Panorama de comercios y servicios al iniciar la semana.', url: 'https://www.eldia.com/' }
+      { color: '#166534', color2: '#09341a', tag: 'PBA', shortMeta: '28/12 · 21:00', plateTitle: 'Seguimiento de emergencias y mesas operativas en PBA', meta: 'GBA Oficial', title: 'COMITÉ DE RIESGO Y TERRITORIO', summary: 'Cierre de coordinación provincial del lunes 28/12.', url: 'https://www.gba.gob.ar/infraestructura/noticias/katopodis_encabez%C3%B3_la_reuni%C3%B3n_del_comit%C3%A9_de_gesti%C3%B3n_del_riesgo_y_emergencia' },
+      { color: '#0e7490', color2: '#073c4b', tag: 'PBA', shortMeta: '28/12 · 21:00', plateTitle: 'Debate por creación de departamento judicial bonaerense', meta: 'La Noticia Web', title: 'JUSTICIA Y MUNICIPIOS PBA', summary: 'Repercusiones del expediente en el cierre nocturno.', url: 'https://www.lanoticiaweb.com.ar/luis-vivona-presento-un-proyecto-para-crear-un-nuevo-departamento-judicial-que-abarcaria-cinco-municipios-del-conurbano/' },
+      { color: '#4c2d66', color2: '#231333', tag: 'PBA', shortMeta: '28/12 · 21:00', plateTitle: 'Cruces políticos por gestión provincial al caer la noche', meta: 'Parlamentario', title: 'TENSIÓN INTERJURISDICCIONAL', summary: 'Lectura del intercambio público registrado el lunes.', url: 'https://www.parlamentario.com/2026/12/28/santilli-comparo-el-modelo-de-cuba-con-la-gestion-de-kicillof-y-di-tullio-le-salio-al-cruce/' },
+      { color: '#0369a1', color2: '#063652', tag: 'PBA', shortMeta: '28/12 · 21:00', plateTitle: 'Guardias y circulación en rutas provinciales', meta: '0221', title: 'CIERRE VIAL EN LA PROVINCIA', summary: 'Pendiente de validar nota puntual de cierre nocturno.', url: 'https://www.0221.com.ar/' }
     ],
     sec6: [
-      { color: '#0e7490', color2: '#073c4b', tag: 'POLÍTICA', shortMeta: '28/12 · 09:00', plateTitle: 'Definiciones del Ejecutivo para el calendario de verano', meta: 'La Política Online', title: 'ESTRATEGIA NACIONAL Y PROVINCIAL', summary: 'Contactos políticos y prioridades de gestión para enero.', url: 'https://www.lapoliticaonline.com/' },
-      { color: '#4c2d66', color2: '#231333', tag: 'POLÍTICA', shortMeta: '28/12 · 09:00', plateTitle: 'Debate sobre financiamiento y acuerdos en el Congreso', meta: 'Página/12', title: 'ESCENARIO PARLAMENTARIO 2027', summary: 'Claves de apertura sobre bloques y proyectos pendientes.', url: 'https://www.pagina12.com.ar/' },
-      { color: '#166534', color2: '#09341a', tag: 'POLÍTICA', shortMeta: '28/12 · 09:00', plateTitle: 'Seguimiento de asistencia a provincias por emergencias', meta: 'El Destape Web', title: 'RECURSOS Y EJECUCIÓN NACIONAL', summary: 'Contraste entre demandas locales y desembolsos previstos.', url: 'https://www.eldestapeweb.com/' },
-      { color: '#b91c1c', color2: '#631010', tag: 'POLÍTICA', shortMeta: '28/12 · 09:00', plateTitle: 'Armado electoral y tensiones en alianzas distritales', meta: 'Perfil', title: 'LECTURAS DE CIERRE DE AÑO', summary: 'Movimientos internos de cara a la campaña 2027.', url: 'https://www.perfil.com/' }
+      { color: '#0e7490', color2: '#073c4b', tag: 'POLÍTICA', shortMeta: '28/12 · 21:00', plateTitle: 'Cruce nacional con repercusiones en la Provincia', meta: 'Parlamentario', title: 'DEBATE POLÍTICO DEL CIERRE', summary: 'Síntesis del intercambio entre referentes de Nación y PBA.', url: 'https://www.parlamentario.com/2026/12/28/santilli-comparo-el-modelo-de-cuba-con-la-gestion-de-kicillof-y-di-tullio-le-salio-al-cruce/' },
+      { color: '#4c2d66', color2: '#231333', tag: 'POLÍTICA', shortMeta: '28/12 · 21:00', plateTitle: 'Proyectos y reacomodos en el cierre de diciembre', meta: 'La Noticia Web', title: 'MOVIMIENTOS LEGISLATIVOS', summary: 'Iniciativas con impacto territorial en el AMBA.', url: 'https://www.lanoticiaweb.com.ar/luis-vivona-presento-un-proyecto-para-crear-un-nuevo-departamento-judicial-que-abarcaria-cinco-municipios-del-conurbano/' },
+      { color: '#166534', color2: '#09341a', tag: 'POLÍTICA', shortMeta: '28/12 · 21:00', plateTitle: 'Agenda de verano y contactos entre jurisdicciones', meta: 'La Política Online', title: 'MESA DE CIERRE 2026', summary: 'Pendiente de validar nota puntual de cierre nocturno.', url: 'https://www.lapoliticaonline.com/' },
+      { color: '#b91c1c', color2: '#631010', tag: 'POLÍTICA', shortMeta: '28/12 · 21:00', plateTitle: 'Balance discursivo del oficialismo y la oposición', meta: 'Página/12', title: 'CIERRE DE JORNADA NACIONAL', summary: 'Pendiente de validar nota puntual de cierre nocturno.', url: 'https://www.pagina12.com.ar/' }
     ],
     sec7: [
-      { color: '#0369a1', color2: '#063652', tag: 'ECONOMÍA', shortMeta: '28/12 · 09:00', plateTitle: 'Apertura cambiaria y expectativas de liquidación', meta: 'BAE Negocios', title: 'DÓLAR, RESERVAS Y COMERCIO', summary: 'Claves de la rueda inicial de la última semana de 2026.', url: 'https://www.baenegocios.com/' },
-      { color: '#166534', color2: '#09341a', tag: 'ECONOMÍA', shortMeta: '28/12 · 09:00', plateTitle: 'Agro y energía sostienen el frente externo del cierre', meta: 'iProfesional', title: 'BALANZA COMERCIAL Y SECTORES', summary: 'Diferencias entre complejos exportadores y mercado interno.', url: 'https://www.iprofesional.com/' },
-      { color: '#4c2d66', color2: '#231333', tag: 'ECONOMÍA', shortMeta: '28/12 · 09:00', plateTitle: 'Industria, construcción y crédito en el balance anual', meta: 'La Nación', title: 'ACTIVIDAD Y FINANCIAMIENTO', summary: 'Análisis de apertura sobre tasas, deuda y consumo.', url: 'https://www.lanacion.com.ar/' },
-      { color: '#0e7490', color2: '#073c4b', tag: 'ECONOMÍA', shortMeta: '28/12 · 09:00', plateTitle: 'Vencimientos y licitaciones en el radar del Tesoro', meta: 'Ámbito', title: 'FRENTE FISCAL DE FIN DE MES', summary: 'Seguimiento de compromisos en pesos y moneda extranjera.', url: 'https://www.ambito.com/' }
+      { color: '#0369a1', color2: '#063652', tag: 'ECONOMÍA', shortMeta: '28/12 · 21:00', plateTitle: 'Inflación, actividad y mercado laboral en el balance 2026', meta: 'InfoRegión', title: 'RESUMEN ECONÓMICO DEL LUNES', summary: 'Indicadores de cierre con foco en el Conurbano.', url: 'https://www.inforegion.com.ar/2026/12/28/economia-2026-menos-crecimiento-mas-inflacion-y-un-mercado-laboral-en-retroceso/' },
+      { color: '#166534', color2: '#09341a', tag: 'ECONOMÍA', shortMeta: '28/12 · 21:00', plateTitle: 'Deudas y desafíos pendientes de cara a 2027', meta: 'NEA Hoy', title: 'FRENTE FISCAL Y FINANCIERO', summary: 'Revisión de compromisos y expectativas de cierre.', url: 'https://neahoy.com/2026/12/28/balance-economico-2026-avances-deudas-y-desafios-pendientes/' },
+      { color: '#4c2d66', color2: '#231333', tag: 'ECONOMÍA', shortMeta: '28/12 · 21:00', plateTitle: 'Expectativa cambiaria tras el cierre de la rueda', meta: 'Ámbito', title: 'DÓLAR Y LIQUIDEZ DE FIN DE MES', summary: 'Pendiente de validar nota puntual de cierre nocturno.', url: 'https://www.ambito.com/' },
+      { color: '#0e7490', color2: '#073c4b', tag: 'ECONOMÍA', shortMeta: '28/12 · 21:00', plateTitle: 'Comercio exterior y reservas en la mira del cierre', meta: 'BAE Negocios', title: 'BALANZA Y FINANCIAMIENTO', summary: 'Pendiente de validar nota puntual de cierre nocturno.', url: 'https://www.baenegocios.com/' }
     ],
     medios15: [
       ['Perspectiva Sur', 'https://www.perspectivasur.com/'], ['Diario El Sol', 'https://elsolnoticias.com.ar/'],
       ['El Quilmeño', 'https://www.diariopopular.com.ar/el-quilmeno'], ['Info Quilmes', 'https://www.infoquilmes.com.ar/'],
       ['El Termómetro', 'https://eltermometroweb.com/'], ['Hecho en Quilmes', 'https://hechoenquilmes.com/'],
-      ['Data Conurbano', 'https://dataconurbano.com/'], ['Quilmes a Diario', 'https://quilmesadiario.com.ar/'],
+      ['Data Conurbano', 'https://dataconurbano.net/'], ['Quilmes a Diario', 'https://quilmesadiario.com.ar/'],
       ['La Noticia Quilmes', 'https://lanoticiadequilmes.com.ar/'], ['El Día Quilmes', 'https://www.eldia.com/quilmes'],
       ['El Progreso', 'https://periodicoelprogreso.com/'], ['Infosur Diario', 'https://infosurdiario.com.ar/'],
       ['Diario Conurbano', 'https://diarioconurbano.com.ar/'], ['La Noticia Sur', 'https://lanoticiasur.com.ar/'],
