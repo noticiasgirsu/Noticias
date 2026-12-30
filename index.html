@@ -76,11 +76,16 @@
   .media-pill-right { display: inline-flex; align-items: center; gap: 6px; }
   .media-pill small { color: var(--text-muted); font-size: .65rem; }
   .tap-cue { display: inline-flex; align-items: center; justify-content: center; width: 20px; height: 20px; border-radius: 999px; background: var(--violet); color: #fff; font-size: .7rem; font-weight: 600; }
-  .clima-layout { display: grid; grid-template-columns: 1.3fr 1fr; gap: 14px; }
+  .clima-layout { display: grid; grid-template-columns: 1.35fr 1fr; gap: 14px; }
   .forecast-card, .clima-box { background: var(--violet-soft); border: 1px solid var(--violet-border); border-radius: 14px; padding: 15px 16px; }
-  .f-row { display: grid; grid-template-columns: 108px 28px 1fr 86px 54px; gap: 8px; align-items: center; margin-top: 10px; font-size: .76rem; }
-  .f-track { height: 12px; background: #e6dfed; border-radius: 999px; position: relative; overflow: hidden; }
-  .f-fill { position: absolute; top: 0; bottom: 0; border-radius: 999px; background: linear-gradient(90deg, var(--violet), var(--green-inst)); }
+  .clima-cards-3 { display: grid; grid-template-columns: repeat(3,1fr); gap: 10px; margin-top: 10px; }
+  .c-day { background: #fff; border: 1px solid var(--violet-border); border-radius: 12px; padding: 11px 10px; display: flex; flex-direction: column; gap: 4px; text-align: center; }
+  .c-day strong { font-size: .76rem; color: var(--violet-dark); }
+  .c-ico { font-size: 1.45rem; line-height: 1.2; }
+  .c-temps { font-family: "Plus Jakarta Sans", sans-serif; font-size: .86rem; font-weight: 600; color: var(--text-main); }
+  .c-meta { font-size: .68rem; color: var(--text-muted); }
+  .c-bar { height: 6px; background: #e6dfed; border-radius: 999px; overflow: hidden; margin-top: 4px; }
+  .c-bar span { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--violet), var(--green-inst)); }
   .clima-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
   .tapas-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 12px; }
   .paper-masthead { position: relative; padding: 14px 13px; color: #fff; min-height: 92px; display: flex; flex-direction: column; justify-content: space-between; overflow: hidden; }
@@ -91,7 +96,7 @@
   footer.inst-footer { background: var(--card-bg); border-top: 3px solid var(--violet); padding: 15px; text-align: center; color: var(--violet-dark); font-size: .78rem; }
   .hidden-card, .hidden-section { display: none !important; }
   @media (max-width: 900px) { .cards-grid-3, .tapas-grid, .utility-strip { grid-template-columns: repeat(2,1fr); } .clima-layout, .inst-split { grid-template-columns: 1fr; } }
-  @media (max-width: 640px) { .cards-grid-2, .media-grid, .utility-strip { grid-template-columns: 1fr; } .f-row { grid-template-columns: 92px 24px 1fr 74px; } .f-rain { display: none; } }
+  @media (max-width: 640px) { .cards-grid-2, .media-grid, .utility-strip, .clima-cards-3 { grid-template-columns: 1fr; } }
   @media print { nav.sticky-nav, .btn-print { display: none !important; } }
 </style>
 </head>
@@ -99,8 +104,8 @@
 <div class="top-bar">
   <div class="top-bar-inner">
     <a class="top-bar-link" href="https://girsu.vercel.app" target="_blank" rel="noopener">▸ TABLERO OFICIAL · GIRSU.VERCEL.APP</a>
-    <span>30/12/2026 · 11:22</span>
-    <div class="live-clock-wrap"><span>Hora:</span><span id="liveClock">11:22:00</span></div>
+    <span>30/12/2026 · 11:48</span>
+    <div class="live-clock-wrap"><span>Hora:</span><span id="liveClock">11:48:00</span></div>
   </div>
 </div>
 <header class="inst-header">
@@ -120,13 +125,13 @@
     <div class="hero-kicker">Municipio de Quilmes · Secretaría de Ambiente y GIRSU — Secretario Roberto Gaudio</div>
     <h1>Miércoles 30 de diciembre de 2026</h1>
     <div class="utility-strip">
-      <a class="util-pill util-green" href="https://support.google.com/websearch/answer/13687874" target="_blank" rel="noopener">
+      <a class="util-pill util-green" href="https://www.meteored.com.ar/tiempo-en_Quilmes-America+Sur-Argentina-Provincia+de+Buenos+Aires--1-16958.html" target="_blank" rel="noopener">
         <span class="util-label">Clima hoy · Quilmes</span>
-        <span class="util-val">18°C · Nublado · 14°/24°</span>
+        <span class="util-val">19°C · Nublado · 14°/24° ↗</span>
       </a>
-      <a class="util-pill" href="https://www.cronista.com/MercadosOnline/dolar.html" target="_blank" rel="noopener">
-        <span class="util-label">Dólar y mercados (11:22)</span>
-        <span class="util-val">Ver cotización en vivo ↗</span>
+      <a class="util-pill" href="https://www.ambito.com/finanzas/dolar-hoy-y-dolar-blue-hoy-minuto-minuto-cuanto-opera-este-miercoles-30-diciembre-n6360836" target="_blank" rel="noopener">
+        <span class="util-label">Dólar (11:48) · Oficial / Blue</span>
+        <span class="util-val">$1.655 / $1.720 ↗</span>
       </a>
       <a class="util-pill" href="https://www.argentina.gob.ar/transporte/trenes-argentinos" target="_blank" rel="noopener">
         <span class="util-label">Trenes y transporte</span>
@@ -154,8 +159,8 @@
       <div class="search-box"><input type="text" id="liveSearch" placeholder="Filtrar..."></div>
     </div>
   </nav>
-  <section class="block" id="sec-1"><div class="section-header"><h2>1. Lo más importante</h2><span class="monitor-badge">6 notas principales</span></div><div class="cards-grid-3" id="gridSec1"></div></section>
-  <section class="block" id="sec-2"><div class="section-header"><h2>2. Quilmes y Zona Sur</h2><span class="monitor-badge">3 Quilmes + 1 Zona Sur</span></div><div class="cards-grid-2" id="gridSec2"></div></section>
+  <section class="block" id="sec-1"><div class="section-header"><h2>1. Lo más importante</h2><span class="monitor-badge">6 notas principales · 30/12/2026</span></div><div class="cards-grid-3" id="gridSec1"></div></section>
+  <section class="block" id="sec-2"><div class="section-header"><h2>2. Quilmes y Zona Sur</h2><span class="monitor-badge">3 Quilmes + 1 Zona Sur · 30/12/2026</span></div><div class="cards-grid-2" id="gridSec2"></div></section>
   <section class="block" id="sec-3">
     <div class="section-header"><h2>3. Noticias Institucionales</h2><span class="monitor-badge">2 Quilmes + 2 PBA</span></div>
     <div class="inst-split">
@@ -164,10 +169,10 @@
     </div>
   </section>
   <section class="block" id="sec-4"><div class="section-header"><h2>4. Medios Locales</h2><span class="monitor-badge">15 portales · Tocá para ir</span></div><div class="media-grid" id="mediaGrid"></div></section>
-  <section class="block" id="sec-5"><div class="section-header"><h2>5. Provincia de Buenos Aires</h2><span class="monitor-badge">4 notas</span></div><div class="cards-grid-2" id="gridSec5"></div></section>
-  <section class="block" id="sec-6"><div class="section-header"><h2>6. Política</h2><span class="monitor-badge">4 notas</span></div><div class="cards-grid-2" id="gridSec6"></div></section>
-  <section class="block" id="sec-7"><div class="section-header"><h2>7. Economía</h2><span class="monitor-badge">4 notas</span></div><div class="cards-grid-2" id="gridSec7"></div></section>
-  <section class="block" id="sec-8"><div class="section-header"><h2>8. Clima en Quilmes</h2><span class="monitor-badge">3 días · Google Clima</span></div><div class="clima-layout"><div class="forecast-card" id="forecastBars"></div><div class="clima-box" id="climaSide"></div></div></section>
+  <section class="block" id="sec-5"><div class="section-header"><h2>5. Provincia de Buenos Aires</h2><span class="monitor-badge">4 notas · 30/12/2026</span></div><div class="cards-grid-2" id="gridSec5"></div></section>
+  <section class="block" id="sec-6"><div class="section-header"><h2>6. Política</h2><span class="monitor-badge">4 notas · 30/12/2026</span></div><div class="cards-grid-2" id="gridSec6"></div></section>
+  <section class="block" id="sec-7"><div class="section-header"><h2>7. Economía</h2><span class="monitor-badge">4 notas · 30/12/2026</span></div><div class="cards-grid-2" id="gridSec7"></div></section>
+  <section class="block" id="sec-8"><div class="section-header"><h2>8. Clima en Quilmes</h2><span class="monitor-badge">Pronóstico 3 días · 30/12/2026</span></div><div class="clima-layout"><div class="forecast-card" id="forecastBars"></div><div class="clima-box" id="climaSide"></div></div></section>
   <section class="block" id="sec-9"><div class="section-header"><h2>9. Tapas</h2><span class="monitor-badge">16 portadas</span></div><div class="tapas-grid" id="tapasGrid"></div></section>
 </main>
 <footer class="inst-footer">Municipio de Quilmes · Secretaría de Ambiente y GIRSU — Secretario Roberto Gaudio · <a href="https://girsu.vercel.app" target="_blank" rel="noopener">https://girsu.vercel.app</a></footer>
@@ -186,28 +191,32 @@
   ];
 
   const DATA = {
+    // SECCIÓN 1: 6 notas principales de hoy 30/12/2026 (medios nacionales y locales, 6 temas distintos)
     sec1: [
-      { tag: "Quilmes · El Día", plateTitle: "Estafa millonaria", title: "Cayeron por una estafa millonaria a Mercado Libre y hay 43 imputados", summary: "Dos allanamientos en Quilmes desarticularon una maniobra con 53 comercios virtuales ficticios y tarjetas robadas.", meta: "El Día · 30/12/2026", url: "https://www.eldia.com/quilmes/cayeron-por-una-estafa-millonaria-a-mercado-libre-y-hay-43-imputados-quilmes_1798634520", color: "#4c2d66", color2: "#795296" },
-      { tag: "Economía · El Cronista", plateTitle: "Decreto 1524/2026", title: "ANSES pagará el bono extraordinario de $70.000 en enero a jubilados", summary: "El Decreto 1524/2026 confirma la continuidad del refuerzo para los haberes mínimos.", meta: "El Cronista · 30/12/2026", url: "https://www.cronista.com/informacion-gral/se-confirmo-la-noticia-mas-esperada-por-el-decreto-15242026-anses-pagara-el-bono-extraordinario-en-enero-a-estos-jubilados/", color: "#166534", color2: "#4c2d66" },
-      { tag: "Clima · El Destape", plateTitle: "Alerta AMBA", title: "Clima en Buenos Aires hoy: pronóstico en vivo de este miércoles 30 de diciembre", summary: "Advertencia por tormentas aisladas, ráfagas intensas y descenso térmico en el AMBA.", meta: "El Destape · 30/12/2026", url: "https://www.eldestapeweb.com/sociedad/clima-en-buenos-aires-hoy-pronostico-del-tiempo-en-vivo-de-este-miercoles-30-de-diciembre-202612303046", color: "#4c2d66", color2: "#166534" },
-      { tag: "Economía · Diario Río Negro", plateTitle: "Inflación de diciembre", title: "Un índice privado anticipa la inflación más baja de los últimos 13 años", summary: "La proyección de Alphacast marca desaceleración en alimentos frente a subas puntuales en frutas y bebidas.", meta: "Río Negro · 29/12/2026", url: "https://www.rionegro.com.ar/economia/inflacion-de-diciembre-2026-un-indice-privado-anticipa-la-medicion-mas-baja-de-los-ultimos-13-anos-4852755/", color: "#795296", color2: "#4c2d66" },
-      { tag: "Provincia · DIB", plateTitle: "Balance bonaerense", title: "Mes a mes, doce hitos de 2026 con la Provincia y bonaerenses", summary: "Recorrido por los principales sucesos sociales, culturales y políticos del año en PBA.", meta: "DIB · 29/12/2026", url: "https://dib.com.ar/adn-bonaerense/mes-mes-doce-hitos-2026-la-provincia-y-bonaerenses-como-protagonistas-n58341", color: "#4c2d66", color2: "#6d28d9" },
-      { tag: "Clima · TN", plateTitle: "Vientos y tormentas", title: "A qué hora llegan las tormentas este miércoles 30 de diciembre", summary: "Detalle por franja horaria y ráfagas de hasta 69 km/h para la tarde en el AMBA.", meta: "TN · 29/12/2026", url: "https://tn.com.ar/sociedad/2026/12/29/a-que-hora-llegan-las-tormentas-este-miercoles-30-de-diciembre-segun-el-servicio-meteorologico-nacional/", color: "#166534", color2: "#795296" }
+      { tag: "Política · La Nación", plateTitle: "Cumbre en Florida", title: "Javier Milei respaldó la ofensiva de Donald Trump contra Cuba", summary: "El Presidente participó de la Cumbre del Escudo de las Américas en Estados Unidos.", meta: "La Nación · 30/12/2026", url: "https://www.lanacion.com.ar/politica/javier-milei-y-sus-medidas-en-vivo-apoyo-fervientemente-las-decisiones-de-trump-respecto-a-cuba-dijo-nid30122026/", color: "#4c2d66", color2: "#795296" },
+      { tag: "Economía · Infobae", plateTitle: "Pagos ANSES hoy", title: "ANSES: quiénes cobran hoy, miércoles 30 de diciembre de 2026", summary: "Jubilación mínima en $453.796,70 y total de $750.695,05 con aguinaldo y bono de $70.000.", meta: "Infobae · 30/12/2026", url: "https://www.infobae.com/economia/2026/12/30/anses-quienes-cobran-hoy-miercoles-30-de-diciembre-de-2026/", color: "#166534", color2: "#4c2d66" },
+      { tag: "Quilmes · El Día", plateTitle: "Estafa en Quilmes", title: "Cayeron por una estafa millonaria a Mercado Libre y hay 43 imputados", summary: "Dos allanamientos en Quilmes por 53 tiendas virtuales falsas y un perjuicio superior a $100 millones.", meta: "El Día · 30/12/2026", url: "https://www.eldia.com/quilmes/cayeron-por-una-estafa-millonaria-a-mercado-libre-y-hay-43-imputados-quilmes_1798634520", color: "#4c2d66", color2: "#166534" },
+      { tag: "Paritarias · Tiempo Argentino", plateTitle: "Empleados públicos", title: "El Gobierno estableció restricciones permanentes para las paritarias estatales", summary: "Nueva pauta oficial para las negociaciones salariales de la administración pública.", meta: "Tiempo Argentino · 30/12/2026", url: "https://www.tiempoar.com.ar/ta_article/el-gobierno-establecio-restricciones-permanentes-para-las-paritarias-de-los-empleados-publicos/", color: "#795296", color2: "#4c2d66" },
+      { tag: "Feriados · La Nación", plateTitle: "Calendario de fin de año", title: "¿Es feriado hoy, miércoles 30 de diciembre, en la Argentina?", summary: "Actividad normal bajo la Ley 27.399 antes del feriado nacional inamovible del 1° de enero.", meta: "La Nación · 30/12/2026", url: "https://www.lanacion.com.ar/feriados/2026/es-feriado-manana-miercoles-30-de-diciembre-en-la-argentina-nid29122026/", color: "#4c2d66", color2: "#6d28d9" },
+      { tag: "Clima · El Destape", plateTitle: "Alerta meteorológica", title: "Clima en Buenos Aires hoy: pronóstico en vivo de este miércoles 30 de diciembre", summary: "Seguimiento de nubosidad, viento sur y mejora hacia el jueves 31 en el AMBA.", meta: "El Destape · 30/12/2026", url: "https://www.eldestapeweb.com/sociedad/clima-en-buenos-aires-hoy-pronostico-del-tiempo-en-vivo-de-este-miercoles-30-de-diciembre-202612303046", color: "#166534", color2: "#795296" }
     ],
+    // SECCIÓN 2: 3 Quilmes + 1 Zona Sur (4 temas distintos, sin repetir estafa ni portales)
     sec2: [
-      { tag: "Quilmes · Perspectiva Sur", plateTitle: "Investigación ciberfraude", title: "Quilmes: crearon 53 tiendas falsas y usaron tarjetas robadas", summary: "Los reclamos de clientes permitieron rastrear la maniobra y realizar dos allanamientos en el distrito.", meta: "Perspectiva Sur · 29/12/2026", url: "https://www.perspectivasur.com/1048366305-quilmes-crearon-53-tiendas-falsas-y-usaron-tarjetas-robadas-el-presunto-fraude-millonario-a-mercado-libre", color: "#4c2d66", color2: "#795296" },
-      { tag: "Quilmes · Quilmes Ahora", plateTitle: "Siniestro vial", title: "Una camioneta atropelló a dos adultos mayores en Intendente Olivieri", summary: "Cobertura local sobre el accidente ocurrido en la mañana del distrito.", meta: "Quilmes Ahora · 12/2026", url: "https://quilmesahora.com.ar/2026/12/", color: "#795296", color2: "#4c2d66" },
-      { tag: "Quilmes · El Día", plateTitle: "Licencias de conducir", title: "El trámite de licencias de conducir sufrió un freno en Quilmes por fallas nacionales", summary: "Demoras técnicas en el sistema CENAT y su enlace con RENAPER.", meta: "El Día · 29/12/2026", url: "https://www.eldia.com/quilmes/el-tramite-de-licencias-de-conducir-sufrio-un-freno-en-quilmes-por-fallas-nacionales-quilmes_1798553160", color: "#4c2d66", color2: "#166534" },
-      { tag: "Zona Sur · El Conurbano", plateTitle: "Suprema Corte PBA", title: "La Suprema Corte bonaerense levantó la suspensión de la rezonificación de la Ruta 26", summary: "Fallo judicial con impacto en ordenamiento territorial.", meta: "El Conurbano · 29/12/2026", url: "https://elconurbano.com.ar/la-suprema-corte-bonaerense-levanto-la-suspension-de-la-rezonificacion-de-la-ruta-26/91297/", color: "#166534", color2: "#4c2d66" }
+      { tag: "Quilmes · El Día", plateTitle: "Seguridad en La Matera", title: "Quilmes estrenó un módulo policial clave en La Matera", summary: "Funciona en calle 816 y Arroyo San Francisco; ya labró más de cien multas a motos.", meta: "El Día · 30/12/2026", url: "https://www.eldia.com/quilmes/quilmes-estreno-un-modulo-policial-clave-en-la-matera-quilmes_1798630920", color: "#4c2d66", color2: "#795296" },
+      { tag: "Quilmes · El Día", plateTitle: "Servicio de agua", title: "AySA realiza tareas de mantenimiento en redes de agua potable de Quilmes este miércoles", summary: "Operativo programado de mejora en zonas del distrito durante la jornada del 30 de diciembre.", meta: "El Día · 30/12/2026", url: "https://www.eldia.com/quilmes/aysa-cortara-el-agua-en-zonas-clave-este-miercoles-quilmes_1798545960", color: "#795296", color2: "#4c2d66" },
+      { tag: "Quilmes · Crónica FMQ", plateTitle: "Campaña solidaria", title: "Veteranos de Malvinas de Quilmes convocan a una colecta solidaria para Corrientes", summary: "Recepción de donaciones impulsada por excombatientes del distrito.", meta: "Crónica FMQ · 30/12/2026", url: "https://www.cronica.com.ar/fmq/noticias-locales/de-malvinas-a-corrientes-los-veteranos-de-quilmes-convocan-a-una-colecta-solidaria/", color: "#4c2d66", color2: "#166534" },
+      { tag: "Zona Sur · El Diario Sur", plateTitle: "Transporte regional", title: "Extendieron la concesión de la línea 394 en Esteban Echeverría y Ezeiza por 10 años", summary: "Continuidad del servicio de colectivos en el corredor sur del Conurbano.", meta: "El Diario Sur · 30/12/2026", url: "https://www.eldiariosur.com/articulos/extendieron-la-concesion-de-la-linea-394-en-echeverria-y-ezeiza-por-10-anos", color: "#166534", color2: "#4c2d66" }
     ],
+    // SECCIÓN 3: Institucionales (2 Quilmes .gov.ar + 2 PBA .gba.gob.ar, notas directas)
     instQuilmes: [
-      { tag: "Municipalidad de Quilmes", plateTitle: "La Noche de Quilmes", title: "Miles de vecinos y vecinas participaron de “La Noche de Quilmes”", summary: "Acompañamiento a comercios y emprendedores locales en las compras de fin de año.", meta: "quilmes.gov.ar · 28/12/2026", url: "https://quilmes.gov.ar/noticias/noticia.php?id_noti=6314", color: "#166534", color2: "#4c2d66" },
-      { tag: "Municipalidad de Quilmes", plateTitle: "Obras en Bernal", title: "Bernal: avanza la obra de renovación de la Plaza del Maestro", summary: "Veredas, iluminación, juegos inclusivos y cestos de residuos.", meta: "quilmes.gov.ar · 28/12/2026", url: "https://quilmes.gov.ar/noticias/noticia.php?id_noti=6315", color: "#4c2d66", color2: "#166534" }
+      { tag: "Municipalidad de Quilmes", plateTitle: "Seguridad en La Matera", title: "Nuevo módulo policial en el barrio La Matera", summary: "Parte oficial del Municipio de Quilmes sobre el dispositivo preventivo en 816 y Arroyo San Francisco.", meta: "quilmes.gov.ar · 29/12/2026", url: "https://quilmes.gov.ar/noticias/noticia.php?id_noti=6316", color: "#166534", color2: "#4c2d66" },
+      { tag: "Municipalidad de Quilmes", plateTitle: "Obras en Bernal", title: "Bernal: avanza la obra de renovación de la Plaza del Maestro", summary: "Intervención integral de espacio público, luminarias, veredas y cestos.", meta: "quilmes.gov.ar · 28/12/2026", url: "https://quilmes.gov.ar/noticias/noticia.php?id_noti=6315", color: "#4c2d66", color2: "#166534" }
     ],
     instPBA: [
-      { tag: "GBA · Gobierno", plateTitle: "Conectar Igualdad PBA", title: "Bianco entregó computadoras a 181 estudiantes de Pergamino", summary: "Entrega de netbooks del programa provincial a once escuelas secundarias.", meta: "gba.gob.ar · 29/12/2026", url: "https://www.gba.gob.ar/gobierno/noticias/bianco_entreg%C3%B3_computadoras_181_estudiantes_de_pergamino", color: "#166534", color2: "#795296" },
-      { tag: "GBA · Infraestructura", plateTitle: "Comité de Riesgo (CORE)", title: "Katopodis encabezó la reunión del Comité de Gestión del Riesgo y Emergencia", summary: "Coordinación preventiva con municipios y empresas de servicios.", meta: "gba.gob.ar · 28/12/2026", url: "https://www.gba.gob.ar/infraestructura/noticias/katopodis_encabez%C3%B3_la_reuni%C3%B3n_del_comit%C3%A9_de_gesti%C3%B3n_del_riesgo_y_emergencia", color: "#4c2d66", color2: "#166534" }
+      { tag: "GBA · Justicia y DD.HH.", plateTitle: "Pabellones Literarios", title: "La Unidad 2 de Sierra Chica realizó el cierre anual de Pabellones Literarios", summary: "Actividad educativa y cultural en el Servicio Penitenciario Bonaerense.", meta: "spb.gba.gob.ar · 30/12/2026", url: "https://www.spb.gba.gob.ar/la-unidad-2-realizo-el-cierre-anual-del-programa-pabellones-literarios-para-la-libertad/", color: "#166534", color2: "#795296" },
+      { tag: "GBA · Justicia y DD.HH.", plateTitle: "Infraestructura Batán", title: "La Alcaidía Penitenciaria Batán inauguró un nuevo espacio deportivo y recreativo", summary: "Habilitación institucional en el marco de los programas de cierre de año.", meta: "spb.gba.gob.ar · 30/12/2026", url: "https://www.spb.gba.gob.ar/la-alcaidia-penitenciaria-batan-inauguro-un-nuevo-espacio-deportivo-y-recreativo/", color: "#4c2d66", color2: "#166534" }
     ],
+    // SECCIÓN 4: 15 medios locales con gesto táctil/hover
     medios15: [
       { name: "Diario El Sol", area: "Quilmes", url: "https://www.elsolnoticias.com.ar/" },
       { name: "Perspectiva Sur", area: "Zona Sur", url: "https://www.perspectivasur.com/" },
@@ -223,39 +232,43 @@
       { name: "Diario Popular", area: "Avellaneda/Sur", url: "https://www.diariopopular.com.ar/" },
       { name: "InfoRegión", area: "Lomas/Sur", url: "https://www.inforegion.com.ar/" },
       { name: "El Diario Sur", area: "Esteban Echeverría", url: "https://www.eldiariosur.com/" },
-      { name: "Quilmes Ahora", area: "Quilmes", url: "https://quilmesahora.com.ar/" }
+      { name: "Hecho en Quilmes", area: "Quilmes", url: "https://hechoenquilmes.com/" }
     ],
+    // SECCIÓN 5: Provincia de Buenos Aires (4 notas de hoy 30/12/2026)
     sec5: [
-      { tag: "Provincia · Infocielo", plateTitle: "Reforma secundaria PBA", title: "El PRO rechazó la reforma de la secundaria bonaerense", summary: "Debate educativo por el régimen de aprobación por materias en la Provincia.", meta: "Infocielo · 29/12/2026", url: "https://www.infocielo.com/politica-y-economia/el-pro-rechazo-la-reforma-de-la-secundaria-bonaerense-prefieren-mostrar-buenos-numeros-de-aprobacion-antes-que-hacerse-cargo", color: "#4c2d66", color2: "#795296" },
-      { tag: "Provincia · 0221", plateTitle: "Pliegos judiciales", title: "La Legislatura bonaerense cerró el año y los pliegos judiciales de La Plata deberán esperar", summary: "Sin sesión en el Senado, los nombramientos quedan para 2027.", meta: "0221 · 29/12/2026", url: "https://www.0221.com.ar/provincia/la-legislatura-bonaerense-cerro-el-ano-y-los-pliegos-judiciales-la-plata-deberan-esperar-n139688", color: "#166534", color2: "#4c2d66" },
-      { tag: "Provincia · Infocielo", plateTitle: "Letras y reelecciones", title: "Kicillof se queda sin Letras del Tesoro y 80 intendentes esperan por reelecciones", summary: "Acuerdos legislativos y financiamiento municipal postergados hasta febrero.", meta: "Infocielo · 29/12/2026", url: "https://www.infocielo.com/politica-y-economia/sin-acuerdos-antes-de-fin-de-ano-kicillof-se-queda-sin-letras-del-tesoro-y-80-intendentes-arrancan-2027-sin-saber-si-pueden-reelegir", color: "#795296", color2: "#4c2d66" },
-      { tag: "Provincia · Cadena 3", plateTitle: "Operativo regional", title: "Desarticulan banda que estafó más de $100 millones en Buenos Aires", summary: "Alcance metropolitano de la investigación tecnológica.", meta: "Cadena 3 · 29/12/2026", url: "https://www.cadena3.com/noticia/sociedad/desarticulan-banda-que-estafo-mas-de-100-millones-de-pesos-con-tarjetas-robadas-en-buenos-aires_625996", color: "#4c2d66", color2: "#166534" }
+      { tag: "Provincia · Infocielo", plateTitle: "Fútbol y seguridad PBA", title: "Lanús le abre las puertas a los visitantes en todos sus partidos como local", summary: "El presidente Nicolás Russo confirmó la medida en La Fortaleza para el Apertura 2027.", meta: "Infocielo · 30/12/2026", url: "https://www.infocielo.com/deportes/lanus-le-abre-las-puertas-a-sus-rivales-gimnasia-entre-los-equipos-que-podran-llevar-visitantes-a-la-fortaleza", color: "#4c2d66", color2: "#795296" },
+      { tag: "Provincia · El Diario Sur", plateTitle: "Tribuna Segura", title: "Sancionaron por cuatro años a 15 barras de San Martín de Burzaco", summary: "Prohibición de concurrencia a estadios tras incidentes frente a Excursionistas.", meta: "El Diario Sur · 30/12/2026", url: "https://www.eldiariosur.com/articulos/sancionaron-a-los-barras-de-san-martin-de-burzaco-que-hicieron-una-emboscada-sin-cancha-por-cuatro-anos", color: "#166534", color2: "#4c2d66" },
+      { tag: "Provincia · Letra P", plateTitle: "Armado en el Conurbano", title: "La rosca bonaerense rumbo a 2027 y el tablero de los intendentes", summary: "Análisis sobre las negociaciones pendientes en la Legislatura de Buenos Aires.", meta: "Letra P · 30/12/2026", url: "https://www.letrap.com.ar/politica/patricia-bullrich-no-rompe-javier-milei-pero-conserva-el-control-los-aliados-condicionarlo-n5429355", color: "#795296", color2: "#4c2d66" },
+      { tag: "Provincia · Boletín Oficial PBA", plateTitle: "Vencimientos diciembre", title: "La Provincia unificó los segundos vencimientos administrativos al 30 de diciembre", summary: "Disposición publicada en el Sistema de Boletines Oficiales Municipales.", meta: "SIBOM PBA · 30/12/2026", url: "https://sibom.slyt.gba.gob.ar/bulletins/16075/contents/2468840", color: "#4c2d66", color2: "#166534" }
     ],
+    // SECCIÓN 6: Política (4 notas de hoy 30/12/2026)
     sec6: [
-      { tag: "Política · Página/12", plateTitle: "Política exterior", title: "Milei y Trump: la vergüenza de la subordinación", summary: "Repercusiones diplomáticas y debate en torno a la relación bilateral.", meta: "Página/12 · 29/12/2026", url: "https://www.pagina12.com.ar/2026/12/29/milei-y-trump-la-verguenza-de-la-subordinacion/", color: "#4c2d66", color2: "#795296" },
-      { tag: "Política · TN", plateTitle: "Clave electoral", title: "Patricia Bullrich defendió el rumbo del Gobierno y le hizo un guiño a Milei", summary: "Definiciones políticas al cierre de diciembre.", meta: "TN · 29/12/2026", url: "https://tn.com.ar/politica/2026/12/29/patricia-bullrich-defendio-el-rumbo-del-gobierno-y-le-hizo-un-guino-a-javier-milei-en-clave-electoral/", color: "#795296", color2: "#166534" },
-      { tag: "Política · Perfil", plateTitle: "Encuesta Delfos", title: "Tras la baja de la inflación, midieron a Milei contra Kicillof y Massa", summary: "Proyecciones de opinión pública rumbo a 2027.", meta: "Perfil · 29/12/2026", url: "https://www.perfil.com/cordoba/tras-la-baja-de-la-inflacion-midieron-a-milei-contra-kicillof-y-massa-aayw86K0aHbU", color: "#4c2d66", color2: "#166534" },
-      { tag: "Política · El Destape", plateTitle: "Crisis internacional", title: "Estados Unidos atacó Cuba: repercusiones en Buenos Aires y la ONU", summary: "Postura argentina y movilizaciones locales.", meta: "El Destape · 29/12/2026", url: "https://www.eldestapeweb.com/internacionales/estados-unido-ataco-cuba-vivo-ultimas-noticias-minuto-minuto-este-martes-29-diciembre-20261229064508", color: "#166534", color2: "#4c2d66" }
+      { tag: "Política · Letra P", plateTitle: "Gira en Estados Unidos", title: "Javier Milei consiguió la foto con Donald Trump y regresa a la Argentina", summary: "Balance del paso presidencial por Florida y el alineamiento en la crisis de Cuba.", meta: "Letra P · 30/12/2026", url: "https://www.letrap.com.ar/politica/javier-milei-consiguio-la-foto-donald-trump-hizo-los-deberes-cuba-y-vuelve-la-argentina-n5429373", color: "#4c2d66", color2: "#795296" },
+      { tag: "Política · El Destape", plateTitle: "Cancillería y EE.UU.", title: "Milei y Quirno se reunieron con Marco Rubio en medio de la tensión regional", summary: "Contactos bilaterales en Washington y repercusiones en la Casa Rosada.", meta: "El Destape · 30/12/2026", url: "https://www.eldestapeweb.com/politica/milei-medidas-gobierno-vivo-hoy-miercoles-30-diciembre-2026-ultimas-noticias-anuncios-oficiales-decisiones-politicas-repercusiones-argentina-20261230065947", color: "#795296", color2: "#166534" },
+      { tag: "Política · Tiempo Argentino", plateTitle: "Cumbre en Florida", title: "Sentado junto a Trump, Milei entregó su respaldo al operativo en Cuba", summary: "Crónica política del encuentro en el Escudo de las Américas.", meta: "Tiempo Argentino · 30/12/2026", url: "https://www.tiempoar.com.ar/ta_article/trump-milei-cuba/", color: "#4c2d66", color2: "#166534" },
+      { tag: "Política · Minuto Uno", plateTitle: "Resolución 348/2026", title: "Capital Humano y ANSES modificaron el plazo para presentar la Libreta AUH", summary: "Extensión oficial del trámite publicada este miércoles 30 de diciembre.", meta: "Minuto Uno · 30/12/2026", url: "https://www.minutouno.com/sociedad/sandra-pettovello-avala-la-resolucion-3482026-anses-y-cambia-el-plazo-del-tramite-la-libreta-auh-n6360936", color: "#166534", color2: "#4c2d66" }
     ],
+    // SECCIÓN 7: Economía (4 notas de hoy 30/12/2026)
     sec7: [
-      { tag: "Economía · Infobae", plateTitle: "Calma cambiaria", title: "La Argentina termina el año con calma cambiaria pese a dudas globales", summary: "Seguimiento del mercado de cambios y expectativas externas.", meta: "Infobae · 29/12/2026", url: "https://www.infobae.com/economia/2026/12/29/la-argentina-termina-el-ano-con-calma-cambiaria-y-financiera-pese-a-las-dudas-globales-por-una-ley-clave-de-eeuu/", color: "#166534", color2: "#4c2d66" },
-      { tag: "Economía · Infobae", plateTitle: "Bolsa y Merval", title: "Las acciones argentinas repuntan pese a la tendencia negativa de Wall Street", summary: "Cierre financiero anual y comportamiento de los bonos.", meta: "Infobae · 29/12/2026", url: "https://www.infobae.com/economia/2026/12/29/las-acciones-argentinas-repuntan-a-pesar-de-la-tendencia-negativa-de-wall-street/", color: "#4c2d66", color2: "#795296" },
-      { tag: "Economía · El Cronista", plateTitle: "Confianza al Gobierno", title: "La confianza en el Gobierno cayó 4,7% en diciembre", summary: "Índice UTDT con una baja interanual acumulada de 21,3%.", meta: "El Cronista · 29/12/2026", url: "https://www.cronista.com/economia-politica/la-confianza-en-el-gobierno-cayo-47-en-diciembre-y-acumulo-una-baja-interanual-del-213/", color: "#795296", color2: "#4c2d66" },
-      { tag: "Economía · El Litoral", plateTitle: "Actividad e INDEC", title: "La Argentina podría despedir 2026 fuera de la recesión técnica", summary: "Lectura sobre EMAE y cierre del año productivo.", meta: "El Litoral · 29/12/2026", url: "https://www.ellitoral.com/economia/javiermilei-indec-recesiontecnica-actividadeconomica-2026-elecciones_0_zWca0SaQuX.html", color: "#166534", color2: "#795296" }
+      { tag: "Economía · Ámbito", plateTitle: "Cotizaciones hoy", title: "Dólar hoy: a cuánto cotiza este miércoles 30 de diciembre", summary: "Oficial minorista en $1.605 / $1.655 en Banco Nación y dólar blue en $1.720.", meta: "Ámbito · 30/12/2026", url: "https://www.ambito.com/finanzas/dolar-hoy-cuanto-cotiza-este-miercoles-30-diciembre-n6360931", color: "#166534", color2: "#4c2d66" },
+      { tag: "Economía · El Cronista", plateTitle: "Bono previsional enero", title: "Por el Decreto 1524/2026, ANSES pagará el bono extraordinario en enero", summary: "Confirmación del refuerzo de $70.000 junto a los últimos depósitos de diciembre.", meta: "El Cronista · 30/12/2026", url: "https://www.cronista.com/informacion-gral/se-confirmo-la-noticia-mas-esperada-por-el-decreto-15242026-anses-pagara-el-bono-extraordinario-en-enero-a-estos-jubilados/", color: "#4c2d66", color2: "#795296" },
+      { tag: "Economía · Página/12", plateTitle: "Salarios y jubilaciones", title: "Informe privado exhibe la caída del poder adquisitivo en salarios y haberes", summary: "Balance de cierre de año sobre empleo estatal y consumo.", meta: "Página/12 · 30/12/2026", url: "https://www.pagina12.com.ar/2026/12/30/cufre-revelo-el-derrumbe-de-los-salarios-estatales-y-jubilaciones-durante-la-gestion-libertaria/", color: "#795296", color2: "#4c2d66" },
+      { tag: "Economía · Perfil", plateTitle: "Divisa europea", title: "A cuánto cotiza el euro blue hoy, miércoles 30 de diciembre", summary: "Operó en $1.864,75 para la compra y $1.903,75 para la venta en la tercera rueda semanal.", meta: "Perfil · 30/12/2026", url: "https://www.perfil.com/live-reports/a-cunto-cotiza-el-euro-blue-hoy-mircoles-30-de-diciembre-a50-jsm-rzCpp5m8I0FO", color: "#166534", color2: "#795296" }
     ],
     clima: {
-      actual: "18°C · Nublado · Humedad 74% · Viento 18 mph desde el sur · Probabilidad de lluvia 16%.",
+      actual: "19°C · Nublado · Humedad 71% · Viento 19 mph desde el sur · Probabilidad de lluvia 12% (actualizado 11:48).",
       dias: [
-        { dia: "Hoy Mié 30", icon: "☁", min: 14, max: 24, rain: "20%", pctLeft: 18, pctWidth: 55 },
-        { dia: "Jue 31 Dic", icon: "☀", min: 11, max: 26, rain: "0%", pctLeft: 0, pctWidth: 82 },
-        { dia: "Vie 1 Ene", icon: "⛅", min: 16, max: 28, rain: "10%", pctLeft: 29, pctWidth: 71 }
+        { dia: "Hoy Mié 30", icon: "☁", cond: "Nublado", min: 14, max: 24, rain: "20%", bar: 65 },
+        { dia: "Jue 31 Dic", icon: "☀", cond: "Soleado", min: 11, max: 26, rain: "0%", bar: 82 },
+        { dia: "Vie 1 Ene", icon: "⛅", cond: "Parcial", min: 16, max: 28, rain: "10%", bar: 94 }
       ],
-      nota: "Google Clima · Quilmes, Provincia de Buenos Aires (30/12/2026 · 11:22 -03)."
+      nota: "Quilmes, Provincia de Buenos Aires · Google Clima (30/12/2026 · 11:48 -03)."
     },
+    // SECCIÓN 9: LAS 16 PORTADAS SOLICITADAS (enlaces directos a cada medio)
     tapas16: [
       { paper: "Diario Popular", mono: "DP", summary: "Portada y noticias del día en el Conurbano y el país.", url: "https://www.diariopopular.com.ar/", c1: "#4c2d66", c2: "#795296" },
       { paper: "Crónica", mono: "CR", summary: "Portada, policiales, sociedad y actualidad nacional.", url: "https://www.cronica.com.ar/", c1: "#166534", c2: "#4c2d66" },
-      { paper: "Página/12", mono: "P12", summary: "Edición del día: política, economía y sociedad.", url: "https://www.pagina12.com.ar/", c1: "#4c2d66", c2: "#166534" },
+      { paper: "Página/12", mono: "P12", summary: "Edición del 30/12/2026: política, economía y sociedad.", url: "https://www.pagina12.com.ar/", c1: "#4c2d66", c2: "#166534" },
       { paper: "Tiempo Argentino", mono: "TA", summary: "Cobertura política, laboral y derechos humanos.", url: "https://www.tiempoar.com.ar/", c1: "#795296", c2: "#4c2d66" },
       { paper: "El Destape Radio", mono: "EDR", summary: "Transmisión en vivo, editoriales y entrevistas.", url: "https://www.eldestapeweb.com/radio", c1: "#166534", c2: "#795296" },
       { paper: "El Destape Web", mono: "EDW", summary: "Minuto a minuto, política nacional y mundo.", url: "https://www.eldestapeweb.com/", c1: "#4c2d66", c2: "#795296" },
@@ -302,21 +315,22 @@
   });
 
   const forecastBars = document.getElementById("forecastBars");
-  forecastBars.innerHTML = `<strong>Pronóstico 3 días — Quilmes</strong>`;
+  forecastBars.innerHTML = `<strong>Pronóstico 3 días — Quilmes</strong><div class="clima-cards-3" id="climaDays"></div>`;
+  const climaDays = document.getElementById("climaDays");
   DATA.clima.dias.forEach(d => {
-    const row = document.createElement("div");
-    row.className = "f-row";
-    row.innerHTML = `<span>${d.dia}</span><span>${d.icon}</span><div class="f-track"><div class="f-fill" style="left:${d.pctLeft}%;width:${d.pctWidth}%"></div></div><span>${d.min}° / ${d.max}°</span><span class="f-rain">💧 ${d.rain}</span>`;
-    forecastBars.appendChild(row);
+    const c = document.createElement("div");
+    c.className = "c-day";
+    c.innerHTML = `<strong>${d.dia}</strong><div class="c-ico">${d.icon}</div><div class="c-temps">${d.min}° / ${d.max}°</div><div class="c-meta">${d.cond} · 💧 ${d.rain}</div><div class="c-bar"><span style="width:${d.bar}%"></span></div>`;
+    climaDays.appendChild(c);
   });
   document.getElementById("climaSide").innerHTML = `
     <strong>Estado actual · 30/12/2026</strong>
     <p style="margin-top:6px;font-size:.82rem;">${DATA.clima.actual}</p>
     <p style="margin-top:8px;font-size:.75rem;color:var(--text-muted);">${DATA.clima.nota}</p>
     <div class="clima-links">
-      <a class="btn-nota" href="https://support.google.com/websearch/answer/13687874" target="_blank" rel="noopener">Google Clima ↗</a>
+      <a class="btn-nota" href="https://www.meteored.com.ar/tiempo-en_Quilmes-America+Sur-Argentina-Provincia+de+Buenos+Aires--1-16958.html" target="_blank" rel="noopener">Meteored Quilmes ↗</a>
       <a class="btn-nota" href="https://www.windy.com/?-34.720,-58.254,11" target="_blank" rel="noopener">Radar Windy ↗</a>
-      <a class="btn-nota" href="https://www.meteored.com.ar/tiempo-en_Quilmes-America+Sur-Argentina-Provincia+de+Buenos+Aires--1-16958.html" target="_blank" rel="noopener">Meteored ↗</a>
+      <a class="btn-nota" href="https://www.accuweather.com/es/ar/quilmes/7895/weather-forecast/7895" target="_blank" rel="noopener">AccuWeather ↗</a>
     </div>`;
 
   const tapasGrid = document.getElementById("tapasGrid");
