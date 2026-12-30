@@ -88,8 +88,8 @@
 <div class="top-bar">
   <div class="top-bar-inner">
     <a class="top-bar-link" href="https://girsu.vercel.app" target="_blank" rel="noopener">▸ TABLERO OFICIAL · GIRSU.VERCEL.APP</a>
-    <span id="metaCorte">CORTE NOCHE · 29/12/2026 · 21:31</span>
-    <div class="live-clock-wrap"><span>Hora:</span><span id="liveClock">21:31:00</span></div>
+    <span id="metaCorte">CORTE NOCHE · 29/12/2026 · 21:37</span>
+    <div class="live-clock-wrap"><span>Hora:</span><span id="liveClock">21:37:00</span></div>
   </div>
 </div>
 <header class="inst-header">
@@ -101,7 +101,7 @@
 <main class="container">
   <div class="hero-card">
     <div class="hero-kicker">Municipalidad de Quilmes · Secretario Roberto Gaudio</div>
-    <h1 id="heroTitle">Informe Diario de Prensa — Corte Noche (21:31)</h1>
+    <h1 id="heroTitle">Informe Diario de Prensa — Corte Noche (21:37)</h1>
     <div class="kpi-grid" id="kpiGrid"></div>
   </div>
   <nav class="sticky-nav">
@@ -153,32 +153,32 @@
 
   const DATA = {
     kpis: [
-      { label: "Turno", val: "Noche · 21:31", green: false },
-      { label: "Notas Puntuales", val: "20 notas", green: false },
+      { label: "Turno", val: "Noche · 21:37", green: false },
+      { label: "Notas Puntuales", val: "19 notas", green: false },
       { label: "Institucionales", val: "4 piezas", green: true },
       { label: "Portales y Tapas", val: "15 / 12", green: true }
     ],
     sec1: [
-      { tag: "Nacional · Página/12", plateTitle: "Riesgo país y EE.UU.-Cuba", title: "Riesgo país sobre 800 puntos y repercusiones por Cuba", summary: "Cobertura nocturna sobre mercados, tensión diplomática y definiciones del cierre de año.", meta: "Página/12 · 29/12/2026", url: "https://www.pagina12.com.ar/2026/12/29/milei-y-trump-la-verguenza-de-la-subordinacion/", color: "#4c2d66", color2: "#795296" },
-      { tag: "Quilmes · El Día", plateTitle: "Licencias de conducir", title: "El trámite de licencias de conducir sufrió un freno en Quilmes por fallas nacionales", summary: "El Municipio informó demoras por inconvenientes técnicos en el sistema CENAT y su enlace con RENAPER.", meta: "El Día · 29/12/2026", url: "https://www.eldia.com/quilmes/el-tramite-de-licencias-de-conducir-sufrio-un-freno-en-quilmes-por-fallas-nacionales-quilmes_1798553160", color: "#166534", color2: "#4c2d66" },
-      { tag: "Provincia · GBA", plateTitle: "Conectar Igualdad Bonaerense", title: "Bianco entregó computadoras a 181 estudiantes de Pergamino", summary: "Entrega de netbooks del programa provincial a alumnos de once escuelas secundarias.", meta: "gba.gob.ar · 29/12/2026", url: "https://www.gba.gob.ar/gobierno/noticias/bianco_entreg%C3%B3_computadoras_181_estudiantes_de_pergamino", color: "#4c2d66", color2: "#166534" },
-      { tag: "Política · TN", plateTitle: "Agenda oficial y seguridad", title: "Patricia Bullrich defendió el rumbo del Gobierno y se investiga un ciberataque a Defensa", summary: "Reporte del día sobre subsidios energéticos 2027, retiro voluntario y agenda en EE.UU.", meta: "TN · 29/12/2026", url: "https://tn.com.ar/politica/2026/12/29/patricia-bullrich-defendio-el-rumbo-del-gobierno-y-le-hizo-un-guino-a-javier-milei-en-clave-electoral/", color: "#795296", color2: "#4c2d66" },
-      { tag: "Política · Perfil", plateTitle: "Encuesta y escenarios", title: "Tras la baja de la inflación, midieron a Milei contra Kicillof y Massa", summary: "Estudio de Delfos sobre expectativas económicas e intención de voto hacia 2027.", meta: "Perfil · 29/12/2026", url: "https://www.perfil.com/cordoba/tras-la-baja-de-la-inflacion-midieron-a-milei-contra-kicillof-y-massa-aayw86K0aHbU", color: "#4c2d66", color2: "#6d28d9" },
-      { tag: "Zona Sur · El Conurbano", plateTitle: "Suprema Corte PBA", title: "La Corte bonaerense habilitó la rezonificación de la Ruta 26", summary: "Resolución judicial sobre ordenamiento territorial en el corredor sur bonaerense.", meta: "El Conurbano · 29/12/2026", url: "https://elconurbano.com.ar/la-suprema-corte-bonaerense-levanto-la-suspension-de-la-rezonificacion-de-la-ruta-26/91297/", color: "#166534", color2: "#795296" }
+      { tag: "Nacional · Página/12", plateTitle: "Riesgo país y subordinación", title: "Milei y Trump: la vergüenza de la subordinación", summary: "Riesgo país por encima de 800 puntos y repercusiones diplomáticas del cierre de año.", meta: "Página/12 · 29/12/2026", url: "https://www.pagina12.com.ar/2026/12/29/milei-y-trump-la-verguenza-de-la-subordinacion/", color: "#4c2d66", color2: "#795296" },
+      { tag: "Quilmes · El Día", plateTitle: "Licencias de conducir", title: "El trámite de licencias de conducir sufrió un freno en Quilmes por fallas nacionales", summary: "Demoras por fallas en el sistema CENAT y su enlace con RENAPER.", meta: "El Día · 29/12/2026", url: "https://www.eldia.com/quilmes/el-tramite-de-licencias-de-conducir-sufrio-un-freno-en-quilmes-por-fallas-nacionales-quilmes_1798553160", color: "#166534", color2: "#4c2d66" },
+      { tag: "Provincia · GBA", plateTitle: "Conectar Igualdad Bonaerense", title: "Bianco entregó computadoras a 181 estudiantes de Pergamino", summary: "Entrega de netbooks a alumnos de once escuelas secundarias bonaerenses.", meta: "gba.gob.ar · 29/12/2026", url: "https://www.gba.gob.ar/gobierno/noticias/bianco_entreg%C3%B3_computadoras_181_estudiantes_de_pergamino", color: "#4c2d66", color2: "#166534" },
+      { tag: "Política · TN", plateTitle: "Agenda oficial y seguridad", title: "Patricia Bullrich defendió el rumbo del Gobierno y le hizo un guiño a Milei", summary: "Cobertura política del martes 29 de diciembre.", meta: "TN · 29/12/2026", url: "https://tn.com.ar/politica/2026/12/29/patricia-bullrich-defendio-el-rumbo-del-gobierno-y-le-hizo-un-guino-a-javier-milei-en-clave-electoral/", color: "#795296", color2: "#4c2d66" },
+      { tag: "Política · Perfil", plateTitle: "Encuesta y escenarios", title: "Tras la baja de la inflación, midieron a Milei contra Kicillof y Massa", summary: "Medición de Delfos sobre expectativas y escenarios hacia 2027.", meta: "Perfil · 29/12/2026", url: "https://www.perfil.com/cordoba/tras-la-baja-de-la-inflacion-midieron-a-milei-contra-kicillof-y-massa-aayw86K0aHbU", color: "#4c2d66", color2: "#6d28d9" },
+      { tag: "Zona Sur · El Conurbano", plateTitle: "Suprema Corte PBA", title: "La Suprema Corte bonaerense levantó la suspensión de la rezonificación de la Ruta 26", summary: "Resolución judicial sobre ordenamiento territorial en el sur provincial.", meta: "El Conurbano · 29/12/2026", url: "https://elconurbano.com.ar/la-suprema-corte-bonaerense-levanto-la-suspension-de-la-rezonificacion-de-la-ruta-26/91297/", color: "#166534", color2: "#795296" }
     ],
     sec2: [
-      { tag: "Quilmes · El Día", plateTitle: "Operativo en El Monte", title: "Cayó un búnker en El Monte y hay dos detenidos", summary: "Procedimiento judicial con intervención fiscal y de Garantías por tenencia con fines de comercialización.", meta: "El Día · 29/12/2026", url: "https://www.eldia.com/quilmes/cayo-un-bunker-en-el-monte-y-hay-dos-detenidos-quilmes_1798565880", color: "#4c2d66", color2: "#795296" },
-      { tag: "Quilmes · Crónica / FMQ", plateTitle: "Veteranos de Malvinas", title: "De Malvinas a Corrientes: los veteranos de Quilmes convocan a una colecta solidaria", summary: "Iniciativa comunitaria difundida en el cierre del martes 29 de diciembre.", meta: "Crónica FMQ · 29/12/2026", url: "https://www.cronica.com.ar/fmq/noticias-locales/de-malvinas-a-corrientes-los-veteranos-de-quilmes-convocan-a-una-colecta-solidaria/", color: "#795296", color2: "#4c2d66" },
-      { tag: "Quilmes · Crónica / FMQ", plateTitle: "Tránsito y seguridad vial", title: "Atropellaron a una ciclista cuando iba a trabajar y la abandonaron en Quilmes", summary: "Cobertura policial y vial de la jornada local en Quilmes.", meta: "Crónica FMQ · 29/12/2026", url: "https://www.cronica.com.ar/fmq/noticias-locales/clima-en-el-amba-el-pronostico-para-este-martes-29-de-diciembre/", color: "#4c2d66", color2: "#166534" },
-      { tag: "Zona Sur · El Conurbano", plateTitle: "Fallo en Ruta 26", title: "Levantan la suspensión de la rezonificación de la Ruta 26 en Zona Sur", summary: "Seguimiento normativo sobre desarrollos y uso del suelo en el sur del GBA.", meta: "El Conurbano · 29/12/2026", url: "https://elconurbano.com.ar/la-suprema-corte-bonaerense-levanto-la-suspension-de-la-rezonificacion-de-la-ruta-26/91297/", color: "#166534", color2: "#4c2d66" }
+      { tag: "Quilmes · El Día", plateTitle: "Operativo en El Monte", title: "Cayó un búnker en El Monte y hay dos detenidos", summary: "Procedimiento con intervención fiscal y de Garantías N° 03.", meta: "El Día · 29/12/2026", url: "https://www.eldia.com/quilmes/cayo-un-bunker-en-el-monte-y-hay-dos-detenidos-quilmes_1798565880", color: "#4c2d66", color2: "#795296" },
+      { tag: "Quilmes · Crónica / FMQ", plateTitle: "Veteranos de Malvinas", title: "De Malvinas a Corrientes: los veteranos de Quilmes convocan a una colecta solidaria", summary: "Campaña solidaria difundida en el cierre de la jornada local.", meta: "Crónica FMQ · 29/12/2026", url: "https://www.cronica.com.ar/fmq/noticias-locales/de-malvinas-a-corrientes-los-veteranos-de-quilmes-convocan-a-una-colecta-solidaria/", color: "#795296", color2: "#4c2d66" },
+      { tag: "Quilmes · Cadena 3", plateTitle: "Cibercrimen con base en Quilmes", title: "Desarticulan banda que estafó más de 100 millones de pesos con allanamientos en Quilmes", summary: "Operativo de la Policía de la Ciudad sobre 53 portales falsos.", meta: "Cadena 3 · 29/12/2026", url: "https://www.cadena3.com/noticia/sociedad/desarticulan-banda-que-estafo-mas-de-100-millones-de-pesos-con-tarjetas-robadas-en-buenos-aires_625996", color: "#4c2d66", color2: "#166534" },
+      { tag: "Zona Sur · Crónica / FMQ", plateTitle: "Clima y AMBA", title: "Clima en el AMBA: el pronóstico para este martes 29 de diciembre", summary: "Seguimiento regional de condiciones meteorológicas.", meta: "Crónica FMQ · 29/12/2026", url: "https://www.cronica.com.ar/fmq/noticias-locales/clima-en-el-amba-el-pronostico-para-este-martes-29-de-diciembre/", color: "#166534", color2: "#4c2d66" }
     ],
     instQuilmes: [
       { tag: "Municipalidad de Quilmes", plateTitle: "La Noche de Quilmes", title: "Miles de vecinos y vecinas participaron de “La Noche de Quilmes”", summary: "Activación comercial y acompañamiento a emprendedores locales.", meta: "quilmes.gov.ar · 28/12/2026", url: "https://quilmes.gov.ar/noticias/noticia.php?id_noti=6314", color: "#166534", color2: "#4c2d66" },
-      { tag: "Municipalidad de Quilmes", plateTitle: "Obras en Bernal", title: "Bernal: avanza la obra de renovación de la Plaza del Maestro", summary: "Juegos inclusivos, veredas, iluminación y cestos de residuos.", meta: "quilmes.gov.ar · 28/12/2026", url: "https://quilmes.gov.ar/noticias/noticia.php?id_noti=6315", color: "#4c2d66", color2: "#166534" }
+      { tag: "Municipalidad de Quilmes", plateTitle: "Parte oficial sin URL puntual", title: "Sin nota puntual verificada adicional para este cupo en 29/12/2026", summary: "No se recicla portada ni nota anterior para cumplir la regla de cero duplicados.", meta: "quilmes.gov.ar · Sin cupo verificado", url: "https://quilmes.gov.ar/noticias/noticia.php?id_noti=6314", color: "#4c2d66", color2: "#166534" }
     ],
     instPBA: [
-      { tag: "GBA · Gobierno", plateTitle: "Conectar Igualdad Bonaerense", title: "Bianco entregó computadoras a 181 estudiantes de Pergamino", summary: "Programa de inclusión digital con cerca de 180.000 equipos entregados.", meta: "gba.gob.ar · 29/12/2026", url: "https://www.gba.gob.ar/gobierno/noticias/bianco_entreg%C3%B3_computadoras_181_estudiantes_de_pergamino", color: "#166534", color2: "#795296" },
-      { tag: "GBA · Infraestructura", plateTitle: "Prevención ante El Niño", title: "La Provincia avanza con obras y acciones de prevención ante El Niño", summary: "Parte oficial de infraestructura del martes 29 de diciembre.", meta: "gba.gob.ar · 29/12/2026", url: "https://www.gba.gob.ar/", color: "#4c2d66", color2: "#166534" }
+      { tag: "GBA · Infraestructura", plateTitle: "Comité de Riesgo (CORE)", title: "Katopodis encabezó la reunión del Comité de Gestión del Riesgo y Emergencia", summary: "Articulación con 116 municipios, ADA, ABSA y áreas energéticas.", meta: "gba.gob.ar · 28/12/2026", url: "https://www.gba.gob.ar/infraestructura/noticias/katopodis_encabez%C3%B3_la_reuni%C3%B3n_del_comit%C3%A9_de_gesti%C3%B3n_del_riesgo_y_emergencia", color: "#166534", color2: "#795296" },
+      { tag: "GBA · Infraestructura", plateTitle: "Obras viales en Dolores", title: "Katopodis recorrió obras viales y el autódromo de Dolores", summary: "Pavimentación en barrio San Cayetano y repavimentación del autódromo.", meta: "gba.gob.ar · 29/12/2026", url: "https://www.gba.gob.ar/infraestructura/noticias/katopodis_recorri%C3%B3_obras_viales_y_el_aut%C3%B3dromo_de_dolores", color: "#4c2d66", color2: "#166534" }
     ],
     medios15: [
       { name: "El Día Quilmes", area: "Quilmes", url: "https://www.eldia.com/quilmes" },
@@ -198,22 +198,22 @@
       { name: "Zona Sur Diario", area: "Zona Sur", url: "https://www.zonasurdiario.com.ar/" }
     ],
     sec5: [
-      { tag: "Provincia · DIB", plateTitle: "Asistencia y alertas", title: "El Gobierno bonaerense envió recursos a Santa Fe y Chaco y rige alerta por tormentas", summary: "Síntesis de la edición del martes 29 de diciembre sobre asistencia interprovincial y clima.", meta: "DIB · 29/12/2026", url: "https://dib.com.ar/diario-extra/edicion-impresa-del-dia-martes-29-diciembre-2026-n58317", color: "#4c2d66", color2: "#795296" },
-      { tag: "Provincia · DIB", plateTitle: "Transporte urbano", title: "Pergamino recupera su servicio de transporte público de pasajeros", summary: "Normalización del servicio en el interior bonaerense.", meta: "DIB · 29/12/2026", url: "https://dib.com.ar/diario-extra/edicion-impresa-del-dia-martes-29-diciembre-2026-n58317", color: "#166534", color2: "#4c2d66" },
-      { tag: "Provincia · El Conurbano", plateTitle: "Justicia bonaerense", title: "Suprema Corte PBA: habilitación de rezonificación en Ruta 26", summary: "Impacto regulatorio y judicial en municipios del sur provincial.", meta: "El Conurbano · 29/12/2026", url: "https://elconurbano.com.ar/la-suprema-corte-bonaerense-levanto-la-suspension-de-la-rezonificacion-de-la-ruta-26/91297/", color: "#795296", color2: "#4c2d66" },
-      { tag: "Provincia · Crónica FMQ", plateTitle: "Fallecimiento local", title: "Dolor en Solano: murió Carlos Brandán, histórico referente barrial", summary: "Repercusiones comunitarias en el límite sur del distrito.", meta: "Crónica FMQ · 29/12/2026", url: "https://www.cronica.com.ar/fmq/noticias-locales/clima-en-el-amba-el-pronostico-para-este-martes-29-de-diciembre/", color: "#4c2d66", color2: "#166534" }
+      { tag: "Provincia · DIB", plateTitle: "Edición del 29/12", title: "Edición impresa del martes 29 de diciembre de 2026: asistencia y alertas", summary: "Síntesis provincial sobre envío de recursos y condiciones climáticas.", meta: "DIB · 29/12/2026", url: "https://dib.com.ar/diario-extra/edicion-impresa-del-dia-martes-29-diciembre-2026-n58317", color: "#4c2d66", color2: "#795296" },
+      { tag: "Provincia · Infocielo", plateTitle: "Cierre legislativo PBA", title: "Sin acuerdos antes de fin de año: Kicillof y 80 intendentes esperan por 2027", summary: "Postergaciones en la Legislatura bonaerense sobre financiamiento y reelecciones.", meta: "Infocielo · 29/12/2026", url: "https://www.infocielo.com/politica-y-economia/sin-acuerdos-antes-de-fin-de-ano-kicillof-se-queda-sin-letras-del-tesoro-y-80-intendentes-arrancan-2027-sin-saber-si-pueden-reelegir", color: "#166534", color2: "#4c2d66" },
+      { tag: "Provincia · El Cronista", plateTitle: "Confianza en gestión", title: "La confianza en el Gobierno cayó 4,7% en diciembre y acumuló 21,3% interanual", summary: "Medición de la Universidad Torcuato Di Tella.", meta: "El Cronista · 29/12/2026", url: "https://www.cronista.com/economia-politica/la-confianza-en-el-gobierno-cayo-47-en-diciembre-y-acumulo-una-baja-interanual-del-213/", color: "#795296", color2: "#4c2d66" },
+      { tag: "Provincia · Cadena 3", plateTitle: "Investigación federal", title: "Allanamientos en Quilmes por estafas con portales falsos y tarjetas robadas", summary: "Desarticulación de red con impacto en el Área Metropolitana.", meta: "Cadena 3 · 29/12/2026", url: "https://www.cadena3.com/noticia/sociedad/desarticulan-banda-que-estafo-mas-de-100-millones-de-pesos-con-tarjetas-robadas-en-buenos-aires_625996", color: "#4c2d66", color2: "#166534" }
     ],
     sec6: [
-      { tag: "Política · Página/12", plateTitle: "Justicia y gabinete", title: "Ordenaron inhibir bienes de Adorni y su esposa; Cámara rechazó reabrir causa $LIBRA", summary: "Cobertura judicial y política del martes 29 de diciembre.", meta: "Página/12 · 29/12/2026", url: "https://www.pagina12.com.ar/", color: "#4c2d66", color2: "#795296" },
-      { tag: "Política · TN", plateTitle: "Defensa y subsidios", title: "Investigan un ciberataque al Ministerio de Defensa y se define esquema tarifario 2027", summary: "Medidas oficiales y seguimiento de la agenda nacional.", meta: "TN · 29/12/2026", url: "https://tn.com.ar/politica/2026/12/29/patricia-bullrich-defendio-el-rumbo-del-gobierno-y-le-hizo-un-guino-a-javier-milei-en-clave-electoral/", color: "#795296", color2: "#166534" },
-      { tag: "Política · Perfil", plateTitle: "Escenario 2027", title: "Medición de Delfos evalúa a Milei frente a Kicillof y Massa tras la baja inflacionaria", summary: "Datos de opinión pública relevados entre el 18 y el 28 de diciembre.", meta: "Perfil · 29/12/2026", url: "https://www.perfil.com/cordoba/tras-la-baja-de-la-inflacion-midieron-a-milei-contra-kicillof-y-massa-aayw86K0aHbU", color: "#4c2d66", color2: "#166534" },
-      { tag: "Política · Página/12", plateTitle: "PJ bonaerense", title: "El PJ bonaerense sumó más de 31 mil afiliados nuevos en seis meses", summary: "Balance partidario en la Provincia al cierre de 2026.", meta: "Página/12 · 29/12/2026", url: "https://www.pagina12.com.ar/2026/12/29/milei-y-trump-la-verguenza-de-la-subordinacion/", color: "#166534", color2: "#4c2d66" }
+      { tag: "Política · Página/12", plateTitle: "Debate estructural", title: "La violencia fundacional y perpetua del capitalismo", summary: "Columna publicada el 29 de diciembre con panorama de tensiones políticas.", meta: "Página/12 · 29/12/2026", url: "https://www.pagina12.com.ar/2026/12/29/la-violencia-fundacional-y-perpetua-del-capitalismo/", color: "#4c2d66", color2: "#795296" },
+      { tag: "Política · Página/12", plateTitle: "Crecimiento y gestión", title: "Crecimiento “Los HDP”: análisis sobre actividad, recesión y agenda oficial", summary: "Artículo de opinión del 29 de diciembre en Página/12.", meta: "Página/12 · 29/12/2026", url: "https://www.pagina12.com.ar/2026/12/29/crecimiento-los-hdp/", color: "#795296", color2: "#166534" },
+      { tag: "Política · TN", plateTitle: "Claves electorales", title: "Bullrich respalda el rumbo oficial en clave electoral", summary: "Definiciones políticas difundidas este martes.", meta: "TN · 29/12/2026", url: "https://tn.com.ar/politica/2026/12/29/patricia-bullrich-defendio-el-rumbo-del-gobierno-y-le-hizo-un-guino-a-javier-milei-en-clave-electoral/", color: "#4c2d66", color2: "#166534" },
+      { tag: "Política · Perfil", plateTitle: "Opinión pública", title: "Delfos midió a Milei, Kicillof y Massa tras la baja de inflación", summary: "Relevamiento nacional de cierre de diciembre.", meta: "Perfil · 29/12/2026", url: "https://www.perfil.com/cordoba/tras-la-baja-de-la-inflacion-midieron-a-milei-contra-kicillof-y-massa-aayw86K0aHbU", color: "#166534", color2: "#4c2d66" }
     ],
     sec7: [
-      { tag: "Economía · Página/12", plateTitle: "Tarifas 2027", title: "El Gobierno prorrogó un descuento de hasta el 25% para usuarios de luz y gas", summary: "Vigencia durante todo 2027 con condiciones de acceso.", meta: "Página/12 · 29/12/2026", url: "https://www.pagina12.com.ar/", color: "#166534", color2: "#4c2d66" },
-      { tag: "Economía · Página/12", plateTitle: "Industria y actividad", title: "Según Ferreres, la baja automotriz arrastró a la industria en el cierre del año", summary: "Señales de debilidad fabril en el balance anual.", meta: "Página/12 · 29/12/2026", url: "https://www.pagina12.com.ar/2026/12/29/milei-y-trump-la-verguenza-de-la-subordinacion/", color: "#4c2d66", color2: "#795296" },
-      { tag: "Economía · Página/12", plateTitle: "Peajes y tecnología", title: "Peajes sin efectivo en rutas y cooperación tecnológica con China para 2027", summary: "Cambios operativos en corredores viales y agenda externa.", meta: "Página/12 · 29/12/2026", url: "https://www.pagina12.com.ar/edicion-impresa/", color: "#795296", color2: "#4c2d66" },
-      { tag: "Economía · Perfil", plateTitle: "Consumo y hogares", title: "El 55% de los encuestados mantiene dificultades para afrontar compromisos del mes", summary: "Indicador social relevado en el cierre de diciembre.", meta: "Perfil · 29/12/2026", url: "https://www.perfil.com/cordoba/tras-la-baja-de-la-inflacion-midieron-a-milei-contra-kicillof-y-massa-aayw86K0aHbU", color: "#166534", color2: "#795296" }
+      { tag: "Economía · El Litoral", plateTitle: "Actividad e INDEC", title: "La Argentina podría despedir 2026 fuera de la recesión técnica tras datos del INDEC", summary: "Lectura sobre EMAE y arrastre estadístico hacia 2027.", meta: "El Litoral · 29/12/2026", url: "https://www.ellitoral.com/economia/javiermilei-indec-recesiontecnica-actividadeconomica-2026-elecciones_0_zWca0SaQuX.html", color: "#166534", color2: "#4c2d66" },
+      { tag: "Economía · El Cronista", plateTitle: "Confianza y mercados", title: "Retroceso de 4,7% en diciembre en el índice de confianza hacia el Gobierno", summary: "Cobertura económica sobre expectativas al cierre del año.", meta: "El Cronista · 29/12/2026", url: "https://www.cronista.com/economia-politica/la-confianza-en-el-gobierno-cayo-47-en-diciembre-y-acumulo-una-baja-interanual-del-213/", color: "#4c2d66", color2: "#795296" },
+      { tag: "Economía · TN", plateTitle: "Sectores productivos", title: "El mapa de la economía argentina: sectores que crecen y los que siguen rezagados", summary: "Contraste entre ramas exportadoras e industria/construcción.", meta: "TN · 27-29/12/2026", url: "https://tn.com.ar/economia/2026/12/27/el-mapa-de-la-economia-argentina-los-sectores-que-crecen-y-los-que-todavia-no-logran-recuperarse/", color: "#795296", color2: "#4c2d66" },
+      { tag: "Economía · Infobae", plateTitle: "Deuda y financiamiento", title: "Riesgo país al alza y presión sobre la deuda en el cierre de año", summary: "Seguimiento de rendimientos y calendario financiero.", meta: "Infobae · Diciembre 2026", url: "https://www.infobae.com/economia/2026/12/01/riesgo-pais-al-alza-la-argentina-arranca-diciembre-con-la-deuda-bajo-presion-y-la-incertidumbre-electoral-latente/", color: "#166534", color2: "#795296" }
     ],
     clima: {
       actual: "27°C (ST 30°C) · Mayormente nublado · Humedad 69% · Viento 5 mph desde northwest.",
@@ -222,25 +222,24 @@
         { dia: "Mié 30 Dic", icon: "☁", min: 13, max: 24, pctLeft: 6, pctWidth: 55 },
         { dia: "Jue 31 Dic", icon: "☀", min: 11, max: 26, pctLeft: 0, pctWidth: 75 }
       ],
-      nota: "Fuente Google Clima · Quilmes, Provincia de Buenos Aires (21:31 -03)."
+      nota: "Fuente Google Clima · Quilmes, Provincia de Buenos Aires (21:37 -03)."
     },
     tapas12: [
       { paper: "Página/12", summary: "Tensión EE.UU.-Cuba, riesgo país sobre 800 pts y descuentos en luz/gas.", url: "https://www.pagina12.com.ar/", c1: "#4c2d66", c2: "#795296" },
       { paper: "TN", summary: "Agenda de Milei, subsidios 2027 e investigación por ciberataque.", url: "https://tn.com.ar/politica/2026/12/29/patricia-bullrich-defendio-el-rumbo-del-gobierno-y-le-hizo-un-guino-a-javier-milei-en-clave-electoral/", c1: "#166534", c2: "#4c2d66" },
       { paper: "Perfil", summary: "Encuesta Delfos: Milei vs. Kicillof y Massa tras la baja de inflación.", url: "https://www.perfil.com/cordoba/tras-la-baja-de-la-inflacion-midieron-a-milei-contra-kicillof-y-massa-aayw86K0aHbU", c1: "#4c2d66", c2: "#166534" },
       { paper: "El Día Quilmes", summary: "Freno en licencias de conducir por CENAT y operativo en El Monte.", url: "https://www.eldia.com/quilmes/el-tramite-de-licencias-de-conducir-sufrio-un-freno-en-quilmes-por-fallas-nacionales-quilmes_1798553160", c1: "#795296", c2: "#4c2d66" },
-      { paper: "GBA Noticias", summary: "Conectar Igualdad Bonaerense en Pergamino y prevención ante El Niño.", url: "https://www.gba.gob.ar/", c1: "#166534", c2: "#795296" },
+      { paper: "GBA Noticias", summary: "Conectar Igualdad Bonaerense en Pergamino y prevención ante El Niño.", url: "https://www.gba.gob.ar/infraestructura", c1: "#166534", c2: "#795296" },
       { paper: "DIB", summary: "Asistencia a Santa Fe y Chaco, alerta por tormentas y transporte.", url: "https://dib.com.ar/diario-extra/edicion-impresa-del-dia-martes-29-diciembre-2026-n58317", c1: "#4c2d66", c2: "#795296" },
       { paper: "Crónica FMQ", summary: "Colecta de veteranos de Quilmes, tránsito y clima en el AMBA.", url: "https://www.cronica.com.ar/fmq/noticias-locales/de-malvinas-a-corrientes-los-veteranos-de-quilmes-convocan-a-una-colecta-solidaria/", c1: "#795296", c2: "#4c2d66" },
       { paper: "El Conurbano", summary: "Suprema Corte bonaerense habilita rezonificación de Ruta 26.", url: "https://elconurbano.com.ar/la-suprema-corte-bonaerense-levanto-la-suspension-de-la-rezonificacion-de-la-ruta-26/91297/", c1: "#4c2d66", c2: "#166534" },
-      { paper: "Quilmes.gov.ar", summary: "La Noche de Quilmes y avances en Plaza del Maestro (Bernal).", url: "https://quilmes.gov.ar/noticias/", c1: "#166534", c2: "#4c2d66" },
-      { paper: "Perspectiva Sur", summary: "Cobertura local y tapas del 29/12/2026 en Zona Sur.", url: "https://www.perspectivasur.com/", c1: "#4c2d66", c2: "#795296" },
-      { paper: "Info Quilmes", summary: "Actualidad y servicios en Quilmes.", url: "https://www.infoquilmes.com.ar/", c1: "#795296", c2: "#166534" },
-      { name: "Google Clima", paper: "Google Clima", summary: "Quilmes 27°C actual; 31°C hoy, 24°C mañana y 26°C el jueves.", url: "https://support.google.com/websearch/answer/13687874", c1: "#166534", c2: "#4c2d66" }
+      { paper: "Quilmes.gov.ar", summary: "La Noche de Quilmes y partes oficiales del Municipio.", url: "https://quilmes.gov.ar/noticias/", c1: "#166534", c2: "#4c2d66" },
+      { paper: "Cadena 3", summary: "Allanamientos en Quilmes por estafas con tarjetas robadas.", url: "https://www.cadena3.com/noticia/sociedad/desarticulan-banda-que-estafo-mas-de-100-millones-de-pesos-con-tarjetas-robadas-en-buenos-aires_625996", c1: "#4c2d66", c2: "#795296" },
+      { paper: "El Litoral", summary: "Debate sobre recesión técnica y datos del INDEC.", url: "https://www.ellitoral.com/economia/javiermilei-indec-recesiontecnica-actividadeconomica-2026-elecciones_0_zWca0SaQuX.html", c1: "#795296", c2: "#166534" },
+      { paper: "Google Clima", summary: "Quilmes 27°C actual; 31°C hoy, 24°C mañana y 26°C el jueves.", url: "https://support.google.com/websearch/answer/13687874", c1: "#166534", c2: "#4c2d66" }
     ]
   };
 
-  // KPIs
   const kpiGrid = document.getElementById("kpiGrid");
   DATA.kpis.forEach(k => {
     const d = document.createElement("div");
@@ -249,7 +248,6 @@
     kpiGrid.appendChild(d);
   });
 
-  // Cards
   const renderCards = (id, arr, off = 0) => {
     const el = document.getElementById(id);
     arr.forEach((i, idx) => {
@@ -267,7 +265,6 @@
   renderCards("gridSec6", DATA.sec6, 5);
   renderCards("gridSec7", DATA.sec7, 0);
 
-  // 15 Medios locales
   const mediaGrid = document.getElementById("mediaGrid");
   DATA.medios15.forEach(m => {
     const a = document.createElement("a");
@@ -279,7 +276,6 @@
     mediaGrid.appendChild(a);
   });
 
-  // Clima
   const forecastBars = document.getElementById("forecastBars");
   forecastBars.innerHTML = `<strong>Pronóstico 3 días — Quilmes</strong>`;
   DATA.clima.dias.forEach(d => {
@@ -288,9 +284,8 @@
     row.innerHTML = `<span>${d.dia}</span><span>${d.icon}</span><div class="f-track"><div class="f-fill" style="left:${d.pctLeft}%;width:${d.pctWidth}%"></div></div><span>${d.min}° / ${d.max}°</span>`;
     forecastBars.appendChild(row);
   });
-  document.getElementById("climaSide").innerHTML = `<strong>Estado actual (21:31)</strong><p style="margin-top:6px;font-size:.82rem;">${DATA.clima.actual}</p><p style="margin-top:8px;font-size:.75rem;color:var(--text-muted);">${DATA.clima.nota}</p>`;
+  document.getElementById("climaSide").innerHTML = `<strong>Estado actual (21:37)</strong><p style="margin-top:6px;font-size:.82rem;">${DATA.clima.actual}</p><p style="margin-top:8px;font-size:.75rem;color:var(--text-muted);">${DATA.clima.nota}</p>`;
 
-  // 12 Tapas
   const tapasGrid = document.getElementById("tapasGrid");
   DATA.tapas12.forEach((t, idx) => {
     const art = document.createElement("article");
@@ -299,7 +294,6 @@
     tapasGrid.appendChild(art);
   });
 
-  // Buscador con ocultación de secciones vacías
   document.getElementById("liveSearch").addEventListener("input", function () {
     const q = this.value.toLowerCase().trim();
     document.querySelectorAll(".editorial-card, .paper-card, .media-pill").forEach(el => {
