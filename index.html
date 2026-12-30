@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Informe Diario de Prensa | Secretario Roberto Gaudio — Municipio de Quilmes</title>
+<title>Secretaría de Ambiente y GIRSU — Municipio de Quilmes</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root {
     --violet-dark: #4c2d66; --violet: #795296; --violet-soft: #f6f2fa; --violet-border: #dfd3ea;
@@ -25,65 +25,73 @@
   .live-clock-wrap { display: inline-flex; gap: 8px; background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.24); padding: 3px 10px; border-radius: 999px; font-size: .7rem; }
   header.inst-header { background: var(--card-bg); border-bottom: 1px solid var(--border-light); padding: 12px 16px; }
   .header-inner { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
-  .logo-text { text-decoration: none; color: var(--violet-dark); }
-  .logo-text strong { display: block; font-family: "Plus Jakarta Sans", sans-serif; font-size: 1.12rem; font-weight: 600; letter-spacing: 1px; }
-  .logo-text span { display: block; font-size: .6rem; color: var(--text-muted); letter-spacing: 2.5px; }
-  .btn-print { background: var(--violet-soft); color: var(--violet-dark); border: 1px solid var(--violet-border); border-radius: 8px; padding: 6px 12px; font-size: .73rem; cursor: pointer; }
+  .brand-lockup { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; color: var(--violet-dark); }
+  .logo-text strong { display: block; font-family: "Plus Jakarta Sans", sans-serif; font-size: 1.15rem; font-weight: 700; letter-spacing: 1px; line-height: 1.05; color: #1d1922; }
+  .logo-text span { display: block; font-size: .62rem; color: var(--text-muted); letter-spacing: 3px; }
+  .btn-print { background: var(--violet); color: #fff; border: none; border-radius: 999px; padding: 8px 16px; font-size: .73rem; font-weight: 500; cursor: pointer; transition: background .18s ease, transform .18s ease; }
+  .btn-print:hover { background: var(--violet-dark); transform: translateY(-1px); }
   main.container { padding: 20px 16px 48px; display: flex; flex-direction: column; gap: 18px; }
   .hero-card, section.block { background: var(--card-bg); border: 1px solid var(--violet-border); border-radius: 18px; padding: 20px 22px; box-shadow: var(--shadow-sm); }
   .hero-card { position: relative; overflow: hidden; }
   .hero-card::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 4px; background: linear-gradient(90deg, var(--violet-dark), var(--violet), var(--green-inst)); }
-  .hero-kicker { font-size: .74rem; color: var(--violet-dark); font-weight: 500; margin-bottom: 4px; }
-  .hero-card h1 { font-family: "Plus Jakarta Sans", sans-serif; font-size: clamp(1.45rem, 2.5vw, 1.92rem); font-weight: 500; letter-spacing: -.025em; }
-  .kpi-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 10px; margin-top: 16px; }
-  .kpi-item { background: var(--violet-soft); border: 1px solid var(--violet-border); border-top: 3px solid var(--violet); border-radius: 12px; padding: 11px 13px; display: flex; flex-direction: column; gap: 2px; }
-  .kpi-item.kpi-green { background: var(--green-soft); border-color: var(--green-border); border-top-color: var(--green-inst); }
-  .kpi-label { font-size: .68rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: .04em; }
-  .kpi-val { font-family: "Plus Jakarta Sans", sans-serif; font-size: 1.05rem; font-weight: 600; color: var(--violet-dark); }
-  .kpi-item.kpi-green .kpi-val { color: var(--green-inst); }
+  .hero-kicker { font-size: .76rem; color: var(--violet-dark); font-weight: 600; margin-bottom: 4px; }
+  .hero-card h1 { font-family: "Plus Jakarta Sans", sans-serif; font-size: clamp(1.35rem, 2.4vw, 1.82rem); font-weight: 600; letter-spacing: -.02em; color: var(--text-main); }
+  .utility-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 14px; }
+  .util-pill { display: flex; flex-direction: column; gap: 2px; text-decoration: none; background: var(--violet-soft); border: 1px solid var(--violet-border); border-left: 3px solid var(--violet); border-radius: 12px; padding: 10px 12px; color: var(--text-main); transition: transform .18s ease, background .18s ease, border-color .18s ease; }
+  .util-pill:hover { transform: translateY(-2px); background: #efe8f7; border-color: var(--violet); }
+  .util-pill.util-green { background: var(--green-soft); border-color: var(--green-border); border-left-color: var(--green-inst); }
+  .util-pill.util-green:hover { background: #dcfce7; }
+  .util-label { font-size: .66rem; text-transform: uppercase; letter-spacing: .05em; color: var(--text-muted); }
+  .util-val { font-family: "Plus Jakarta Sans", sans-serif; font-size: .88rem; font-weight: 600; color: var(--violet-dark); }
+  .util-pill.util-green .util-val { color: var(--green-inst); }
   nav.sticky-nav { position: sticky; top: 8px; z-index: 40; background: rgba(255,255,255,.96); backdrop-filter: blur(10px); border: 1px solid var(--violet-border); border-radius: 14px; padding: 8px 12px; }
   .nav-inner { display: flex; justify-content: space-between; gap: 10px; align-items: center; }
   .nav-links { display: flex; gap: 5px; overflow-x: auto; white-space: nowrap; }
-  .nav-links a { text-decoration: none; color: var(--violet-dark); font-size: .72rem; padding: 6px 10px; border-radius: 9px; }
+  .nav-links a { text-decoration: none; color: var(--violet-dark); font-size: .72rem; padding: 6px 10px; border-radius: 9px; transition: background .15s ease, color .15s ease; }
   .nav-links a.active, .nav-links a:hover { background: var(--violet); color: #fff; }
-  .search-box input { width: 235px; padding: 7px 12px; border: 1px solid var(--violet-border); border-radius: 9px; background: var(--bg-page); font-size: .78rem; }
+  .search-box input { width: 220px; padding: 7px 12px; border: 1px solid var(--violet-border); border-radius: 9px; background: var(--bg-page); font-size: .78rem; }
   .section-header { display: flex; justify-content: space-between; gap: 8px; margin-bottom: 14px; padding-bottom: 9px; border-bottom: 2px solid var(--violet-soft); }
-  .section-header h2 { font-family: "Plus Jakarta Sans", sans-serif; font-size: .92rem; font-weight: 500; color: var(--violet-dark); text-transform: uppercase; }
+  .section-header h2 { font-family: "Plus Jakarta Sans", sans-serif; font-size: .92rem; font-weight: 600; color: var(--violet-dark); text-transform: uppercase; }
   .monitor-badge { font-size: .69rem; background: var(--violet-soft); color: var(--violet-dark); border: 1px solid var(--violet-border); padding: 3px 10px; border-radius: 999px; }
   .cards-grid-2 { display: grid; grid-template-columns: repeat(2,1fr); gap: 13px; }
   .cards-grid-3 { display: grid; grid-template-columns: repeat(3,1fr); gap: 13px; }
   .inst-split { display: grid; grid-template-columns: repeat(2,1fr); gap: 16px; }
-  .inst-col-title { font-size: .75rem; font-weight: 600; color: var(--green-inst); text-transform: uppercase; letter-spacing: .04em; margin-bottom: 6px; }
+  .inst-col-title { font-size: .75rem; font-weight: 600; color: var(--green-inst); text-transform: uppercase; letter-spacing: .04em; margin-bottom: 8px; }
   .inst-stack { display: flex; flex-direction: column; gap: 11px; }
   .editorial-card, .paper-card { background: var(--card-bg); border: 1px solid var(--violet-border); border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; transition: transform .22s ease, box-shadow .22s ease; }
   .editorial-card:hover, .paper-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
-  .plate { position: relative; padding: 13px 15px 14px; color: #fff; min-height: 102px; display: flex; flex-direction: column; justify-content: space-between; gap: 9px; overflow: hidden; }
+  .plate { position: relative; padding: 13px 15px 14px; color: #fff; min-height: 100px; display: flex; flex-direction: column; justify-content: space-between; gap: 8px; overflow: hidden; }
   .plate-watermark { position: absolute; inset: 0; width: 100%; height: 100%; opacity: .18; pointer-events: none; }
-  .plate-tag { position: relative; font-size: .66rem; text-transform: uppercase; letter-spacing: .08em; opacity: .92; }
+  .plate-tag { position: relative; font-size: .65rem; text-transform: uppercase; letter-spacing: .08em; opacity: .92; }
   .plate-title { position: relative; font-family: "Plus Jakarta Sans", sans-serif; font-size: .92rem; font-weight: 600; line-height: 1.25; }
   .card-body { padding: 12px 14px 13px; display: flex; flex-direction: column; gap: 6px; flex-grow: 1; }
   .card-body h3 { font-size: .9rem; font-weight: 600; color: var(--text-main); line-height: 1.3; }
   .card-body p { font-size: .78rem; color: var(--text-secondary); }
-  .btn-nota { display: inline-flex; padding: 5px 12px; background: var(--violet-soft); color: var(--violet-dark); border: 1px solid var(--violet-border); border-radius: 8px; text-decoration: none; font-size: .71rem; }
+  .btn-nota { display: inline-flex; align-items: center; gap: 4px; padding: 5px 12px; background: var(--violet-soft); color: var(--violet-dark); border: 1px solid var(--violet-border); border-radius: 8px; text-decoration: none; font-size: .71rem; font-weight: 500; transition: background .18s ease, color .18s ease, border-color .18s ease; }
+  .btn-nota:hover { background: var(--violet); color: #fff; border-color: var(--violet); }
+  .btn-nota:active { background: var(--violet-dark); color: #fff; }
   .media-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 8px; }
   .media-pill { display: flex; justify-content: space-between; align-items: center; gap: 8px; text-decoration: none; background: var(--violet-soft); border: 1px solid var(--violet-border); border-left: 3px solid var(--violet); padding: 9px 12px; border-radius: 8px; font-size: .72rem; color: var(--violet-dark); transition: transform .18s ease, box-shadow .18s ease, background .18s ease; }
   .media-pill:hover { transform: translateY(-2px) translateX(2px); background: #efe8f7; box-shadow: var(--shadow-sm); }
   .media-pill-right { display: inline-flex; align-items: center; gap: 6px; }
   .media-pill small { color: var(--text-muted); font-size: .65rem; }
   .tap-cue { display: inline-flex; align-items: center; justify-content: center; width: 20px; height: 20px; border-radius: 999px; background: var(--violet); color: #fff; font-size: .7rem; font-weight: 600; }
-  .clima-layout { display: grid; grid-template-columns: 1.25fr 1fr; gap: 14px; }
-  .forecast-card, .clima-box { background: var(--violet-soft); border: 1px solid var(--violet-border); border-radius: 14px; padding: 14px 16px; }
-  .f-row { display: grid; grid-template-columns: 104px 26px 1fr 82px; gap: 8px; align-items: center; margin-top: 8px; font-size: .76rem; }
-  .f-track { height: 10px; background: #e6dfed; border-radius: 999px; position: relative; overflow: hidden; }
+  .clima-layout { display: grid; grid-template-columns: 1.3fr 1fr; gap: 14px; }
+  .forecast-card, .clima-box { background: var(--violet-soft); border: 1px solid var(--violet-border); border-radius: 14px; padding: 15px 16px; }
+  .f-row { display: grid; grid-template-columns: 108px 28px 1fr 86px 54px; gap: 8px; align-items: center; margin-top: 10px; font-size: .76rem; }
+  .f-track { height: 12px; background: #e6dfed; border-radius: 999px; position: relative; overflow: hidden; }
   .f-fill { position: absolute; top: 0; bottom: 0; border-radius: 999px; background: linear-gradient(90deg, var(--violet), var(--green-inst)); }
+  .clima-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
   .tapas-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 12px; }
   .paper-masthead { position: relative; padding: 14px 13px; color: #fff; min-height: 92px; display: flex; flex-direction: column; justify-content: space-between; overflow: hidden; }
+  .monogram { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 8px; background: rgba(255,255,255,.22); border: 1px solid rgba(255,255,255,.38); font-family: "Plus Jakarta Sans", sans-serif; font-size: .72rem; font-weight: 700; }
+  .paper-head-row { position: relative; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
   .paper-body { padding: 11px 13px; font-size: .76rem; color: var(--text-secondary); flex-grow: 1; }
   .paper-footer, .card-footer { margin-top: auto; padding: 8px 13px; background: var(--violet-soft); border-top: 1px solid var(--violet-border); display: flex; justify-content: space-between; align-items: center; font-size: .69rem; color: var(--text-muted); }
   footer.inst-footer { background: var(--card-bg); border-top: 3px solid var(--violet); padding: 15px; text-align: center; color: var(--violet-dark); font-size: .78rem; }
   .hidden-card, .hidden-section { display: none !important; }
-  @media (max-width: 900px) { .cards-grid-3, .tapas-grid { grid-template-columns: repeat(2,1fr); } .clima-layout, .inst-split { grid-template-columns: 1fr; } }
-  @media (max-width: 640px) { .cards-grid-2, .kpi-grid, .media-grid { grid-template-columns: 1fr; } }
+  @media (max-width: 900px) { .cards-grid-3, .tapas-grid, .utility-strip { grid-template-columns: repeat(2,1fr); } .clima-layout, .inst-split { grid-template-columns: 1fr; } }
+  @media (max-width: 640px) { .cards-grid-2, .media-grid, .utility-strip { grid-template-columns: 1fr; } .f-row { grid-template-columns: 92px 24px 1fr 74px; } .f-rain { display: none; } }
   @media print { nav.sticky-nav, .btn-print { display: none !important; } }
 </style>
 </head>
@@ -91,26 +99,49 @@
 <div class="top-bar">
   <div class="top-bar-inner">
     <a class="top-bar-link" href="https://girsu.vercel.app" target="_blank" rel="noopener">▸ TABLERO OFICIAL · GIRSU.VERCEL.APP</a>
-    <span id="metaCorte">CORTE MAÑANA · 30/12/2026 · 07:30</span>
-    <div class="live-clock-wrap"><span>Hora:</span><span id="liveClock">07:30:00</span></div>
+    <span>30/12/2026 · 11:22</span>
+    <div class="live-clock-wrap"><span>Hora:</span><span id="liveClock">11:22:00</span></div>
   </div>
 </div>
 <header class="inst-header">
   <div class="header-inner">
-    <a class="logo-text" href="https://www.quilmes.gov.ar/" target="_blank" rel="noopener"><strong>QUILMES</strong><span>GOBIERNO</span></a>
+    <a class="brand-lockup" href="https://www.quilmes.gov.ar/" target="_blank" rel="noopener">
+      <svg width="42" height="42" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+        <circle cx="32" cy="28" r="21" stroke="#6d4c8e" stroke-width="6.5"/>
+        <path d="M16 49C25 56 39 56 48 49" stroke="#6d4c8e" stroke-width="5" stroke-linecap="round"/>
+      </svg>
+      <div class="logo-text"><strong>QUILMES</strong><span>GOBIERNO</span></div>
+    </a>
     <button type="button" class="btn-print" onclick="window.print()">Imprimir / Guardar PDF</button>
   </div>
 </header>
 <main class="container">
   <div class="hero-card">
-    <div class="hero-kicker">Municipalidad de Quilmes · Secretario Roberto Gaudio</div>
-    <h1 id="heroTitle">Informe Diario de Prensa — Corte Mañana (07:30)</h1>
-    <div class="kpi-grid" id="kpiGrid"></div>
+    <div class="hero-kicker">Municipio de Quilmes · Secretaría de Ambiente y GIRSU — Secretario Roberto Gaudio</div>
+    <h1>Miércoles 30 de diciembre de 2026</h1>
+    <div class="utility-strip">
+      <a class="util-pill util-green" href="https://support.google.com/websearch/answer/13687874" target="_blank" rel="noopener">
+        <span class="util-label">Clima hoy · Quilmes</span>
+        <span class="util-val">18°C · Nublado · 14°/24°</span>
+      </a>
+      <a class="util-pill" href="https://www.cronista.com/MercadosOnline/dolar.html" target="_blank" rel="noopener">
+        <span class="util-label">Dólar y mercados (11:22)</span>
+        <span class="util-val">Ver cotización en vivo ↗</span>
+      </a>
+      <a class="util-pill" href="https://www.argentina.gob.ar/transporte/trenes-argentinos" target="_blank" rel="noopener">
+        <span class="util-label">Trenes y transporte</span>
+        <span class="util-val">Estado del servicio ↗</span>
+      </a>
+      <a class="util-pill" href="https://buenosaires.gob.ar/movilidad/transito" target="_blank" rel="noopener">
+        <span class="util-label">Tránsito y accesos AMBA</span>
+        <span class="util-val">Consultar mapa ↗</span>
+      </a>
+    </div>
   </div>
   <nav class="sticky-nav">
     <div class="nav-inner">
       <div class="nav-links">
-        <a href="#sec-1" class="active">1. Claves</a>
+        <a href="#sec-1" class="active">1. Lo más importante</a>
         <a href="#sec-2">2. Quilmes</a>
         <a href="#sec-3">3. Institucionales</a>
         <a href="#sec-4">4. Medios</a>
@@ -123,7 +154,7 @@
       <div class="search-box"><input type="text" id="liveSearch" placeholder="Filtrar..."></div>
     </div>
   </nav>
-  <section class="block" id="sec-1"><div class="section-header"><h2>1. Lo Más Importante</h2><span class="monitor-badge">6 notas · Medios</span></div><div class="cards-grid-3" id="gridSec1"></div></section>
+  <section class="block" id="sec-1"><div class="section-header"><h2>1. Lo más importante</h2><span class="monitor-badge">6 notas principales</span></div><div class="cards-grid-3" id="gridSec1"></div></section>
   <section class="block" id="sec-2"><div class="section-header"><h2>2. Quilmes y Zona Sur</h2><span class="monitor-badge">3 Quilmes + 1 Zona Sur</span></div><div class="cards-grid-2" id="gridSec2"></div></section>
   <section class="block" id="sec-3">
     <div class="section-header"><h2>3. Noticias Institucionales</h2><span class="monitor-badge">2 Quilmes + 2 PBA</span></div>
@@ -133,13 +164,13 @@
     </div>
   </section>
   <section class="block" id="sec-4"><div class="section-header"><h2>4. Medios Locales</h2><span class="monitor-badge">15 portales · Tocá para ir</span></div><div class="media-grid" id="mediaGrid"></div></section>
-  <section class="block" id="sec-5"><div class="section-header"><h2>5. Provincia de Buenos Aires</h2><span class="monitor-badge">4 notas · Medios PBA</span></div><div class="cards-grid-2" id="gridSec5"></div></section>
+  <section class="block" id="sec-5"><div class="section-header"><h2>5. Provincia de Buenos Aires</h2><span class="monitor-badge">4 notas</span></div><div class="cards-grid-2" id="gridSec5"></div></section>
   <section class="block" id="sec-6"><div class="section-header"><h2>6. Política</h2><span class="monitor-badge">4 notas</span></div><div class="cards-grid-2" id="gridSec6"></div></section>
   <section class="block" id="sec-7"><div class="section-header"><h2>7. Economía</h2><span class="monitor-badge">4 notas</span></div><div class="cards-grid-2" id="gridSec7"></div></section>
-  <section class="block" id="sec-8"><div class="section-header"><h2>8. Clima en Quilmes</h2><span class="monitor-badge">3 días</span></div><div class="clima-layout"><div class="forecast-card" id="forecastBars"></div><div class="clima-box" id="climaSide"></div></div></section>
-  <section class="block" id="sec-9"><div class="section-header"><h2>9. Tapas</h2><span class="monitor-badge">12 portadas</span></div><div class="tapas-grid" id="tapasGrid"></div></section>
+  <section class="block" id="sec-8"><div class="section-header"><h2>8. Clima en Quilmes</h2><span class="monitor-badge">3 días · Google Clima</span></div><div class="clima-layout"><div class="forecast-card" id="forecastBars"></div><div class="clima-box" id="climaSide"></div></div></section>
+  <section class="block" id="sec-9"><div class="section-header"><h2>9. Tapas</h2><span class="monitor-badge">16 portadas</span></div><div class="tapas-grid" id="tapasGrid"></div></section>
 </main>
-<footer class="inst-footer">Secretario Roberto Gaudio — Municipio de Quilmes · <a href="https://girsu.vercel.app" target="_blank" rel="noopener">https://girsu.vercel.app</a></footer>
+<footer class="inst-footer">Municipio de Quilmes · Secretaría de Ambiente y GIRSU — Secretario Roberto Gaudio · <a href="https://girsu.vercel.app" target="_blank" rel="noopener">https://girsu.vercel.app</a></footer>
 <script>
   const clock = document.getElementById("liveClock");
   const tick = () => { clock.textContent = new Date().toLocaleTimeString("es-AR", { hour12: false }); };
@@ -155,33 +186,27 @@
   ];
 
   const DATA = {
-    kpis: [
-      { label: "Turno", val: "Mañana · 07:30", green: false },
-      { label: "Notas Puntuales", val: "24 notas", green: false },
-      { label: "Institucionales", val: "4 piezas", green: true },
-      { label: "Portales y Tapas", val: "15 / 12", green: true }
-    ],
     sec1: [
-      { tag: "Nacional · Página/12", plateTitle: "Efemérides y agenda", title: "Efemérides de hoy: qué pasó un 30 de diciembre", summary: "Repaso histórico y apertura editorial del miércoles 30 de diciembre.", meta: "Página/12 · 30/12/2026", url: "https://www.pagina12.com.ar/2026/12/30/efemerides-de-hoy-que-paso-un-30-de-diciembre/", color: "#4c2d66", color2: "#795296" },
-      { tag: "Quilmes · Perfil", plateTitle: "Estafas en Quilmes", title: "La Policía de la Ciudad desarticuló una banda que realizó estafas por más de $100 millones", summary: "Allanamientos en Quilmes sobre 53 tiendas virtuales y 44 intermediarios.", meta: "Perfil · 30/12/2026", url: "https://www.perfil.com/sociedad/la-policia-de-la-ciudad-logro-desarticular-una-banda-que-realizo-estafas-con-tarjetas-robadas-por-mas-de-100-millones-de-pesos-a190y4J1EHxf", color: "#166534", color2: "#4c2d66" },
-      { tag: "Economía · Infobae", plateTitle: "Cobros ANSES", title: "ANSES: quiénes cobran hoy, miércoles 30 de diciembre de 2026", summary: "Cronograma oficial de haberes, aguinaldo y refuerzos.", meta: "Infobae · 30/12/2026", url: "https://www.infobae.com/economia/2026/12/30/anses-quienes-cobran-hoy-miercoles-30-de-diciembre-de-2026/", color: "#4c2d66", color2: "#166534" },
-      { tag: "Política · Noticias Argentinas", plateTitle: "Minuto a minuto", title: "Javier Milei EN VIVO: anuncios y medidas del Gobierno del 30 de diciembre de 2026", summary: "Seguimiento de la jornada oficial y repercusiones en PBA.", meta: "Noticias Argentinas · 30/12/2026", url: "https://noticiasargentinas.com/politica/---javier-milei-en-vivo--anuncios-y-medidas-del-gobierno-minuto-a-minuto-del-30-de-diciembre-de-2026_a6b34cf00cef1413a96eae65d", color: "#795296", color2: "#4c2d66" },
-      { tag: "Zona Sur · Agencia Comunas", plateTitle: "Seguridad en Lomas", title: "Lomas presenta su nuevo Sistema de Seguridad con IA y anillo digital", summary: "Inversión en monitoreo, patrulleros inteligentes y enlaces con el 911.", meta: "Agencia Comunas · 30/12/2026", url: "https://agenciacomunas.com.ar/lomas-presenta-su-nuevo-sistema-de-seguridad-inteligencia-artificial-inversion-en-infraestructura-y-el-anillo-digital-mas-grande-del-pais/", color: "#4c2d66", color2: "#6d28d9" },
-      { tag: "Cultura · Página/12", plateTitle: "Cine y estrenos", title: "“Drunken Noodles”: un poco de belleza para siempre", summary: "Reseña publicada hoy en la edición del 30 de diciembre.", meta: "Página/12 · 30/12/2026", url: "https://www.pagina12.com.ar/2026/12/30/drunken-noodles-un-poco-de-belleza-para-siempre/", color: "#166534", color2: "#795296" }
+      { tag: "Quilmes · El Día", plateTitle: "Estafa millonaria", title: "Cayeron por una estafa millonaria a Mercado Libre y hay 43 imputados", summary: "Dos allanamientos en Quilmes desarticularon una maniobra con 53 comercios virtuales ficticios y tarjetas robadas.", meta: "El Día · 30/12/2026", url: "https://www.eldia.com/quilmes/cayeron-por-una-estafa-millonaria-a-mercado-libre-y-hay-43-imputados-quilmes_1798634520", color: "#4c2d66", color2: "#795296" },
+      { tag: "Economía · El Cronista", plateTitle: "Decreto 1524/2026", title: "ANSES pagará el bono extraordinario de $70.000 en enero a jubilados", summary: "El Decreto 1524/2026 confirma la continuidad del refuerzo para los haberes mínimos.", meta: "El Cronista · 30/12/2026", url: "https://www.cronista.com/informacion-gral/se-confirmo-la-noticia-mas-esperada-por-el-decreto-15242026-anses-pagara-el-bono-extraordinario-en-enero-a-estos-jubilados/", color: "#166534", color2: "#4c2d66" },
+      { tag: "Clima · El Destape", plateTitle: "Alerta AMBA", title: "Clima en Buenos Aires hoy: pronóstico en vivo de este miércoles 30 de diciembre", summary: "Advertencia por tormentas aisladas, ráfagas intensas y descenso térmico en el AMBA.", meta: "El Destape · 30/12/2026", url: "https://www.eldestapeweb.com/sociedad/clima-en-buenos-aires-hoy-pronostico-del-tiempo-en-vivo-de-este-miercoles-30-de-diciembre-202612303046", color: "#4c2d66", color2: "#166534" },
+      { tag: "Economía · Diario Río Negro", plateTitle: "Inflación de diciembre", title: "Un índice privado anticipa la inflación más baja de los últimos 13 años", summary: "La proyección de Alphacast marca desaceleración en alimentos frente a subas puntuales en frutas y bebidas.", meta: "Río Negro · 29/12/2026", url: "https://www.rionegro.com.ar/economia/inflacion-de-diciembre-2026-un-indice-privado-anticipa-la-medicion-mas-baja-de-los-ultimos-13-anos-4852755/", color: "#795296", color2: "#4c2d66" },
+      { tag: "Provincia · DIB", plateTitle: "Balance bonaerense", title: "Mes a mes, doce hitos de 2026 con la Provincia y bonaerenses", summary: "Recorrido por los principales sucesos sociales, culturales y políticos del año en PBA.", meta: "DIB · 29/12/2026", url: "https://dib.com.ar/adn-bonaerense/mes-mes-doce-hitos-2026-la-provincia-y-bonaerenses-como-protagonistas-n58341", color: "#4c2d66", color2: "#6d28d9" },
+      { tag: "Clima · TN", plateTitle: "Vientos y tormentas", title: "A qué hora llegan las tormentas este miércoles 30 de diciembre", summary: "Detalle por franja horaria y ráfagas de hasta 69 km/h para la tarde en el AMBA.", meta: "TN · 29/12/2026", url: "https://tn.com.ar/sociedad/2026/12/29/a-que-hora-llegan-las-tormentas-este-miercoles-30-de-diciembre-segun-el-servicio-meteorologico-nacional/", color: "#166534", color2: "#795296" }
     ],
     sec2: [
-      { tag: "Quilmes · El Argentino", plateTitle: "Tiendas falsas en Quilmes", title: "Cayó una red acusada de estafar a Mercado Libre con tiendas falsas", summary: "Dos allanamientos en Quilmes y 43 imputados por defraudación.", meta: "El Argentino · 30/12/2026", url: "https://elargentino.com.ar/comunidad/sociedad/29/12/2026/cayo-una-red-acusada-de-estafar-a-mercado-libre-con-tiendas-falsas/", color: "#4c2d66", color2: "#795296" },
-      { tag: "Quilmes · El Conurbano", plateTitle: "Club Quilmes", title: "Leonardo Lemos destaca el orgullo de llevar el escudo de Quilmes", summary: "Declaraciones sobre estructura deportiva y pretemporada en enero.", meta: "El Conurbano · 29-30/12/2026", url: "https://elconurbano.com.ar/tener-el-escudo-de-quilmes-es-un-orgullo-senalo-leonardo-lemos/91416/", color: "#795296", color2: "#4c2d66" },
-      { tag: "Quilmes · Diario La Tercera", plateTitle: "Comercio local", title: "Descuentos y promociones: miles de vecinos participaron de “La Noche de Quilmes”", summary: "Balance de la activación comercial y emprendedores del distrito.", meta: "Diario La Tercera · 29-30/12/2026", url: "https://diariolatercera.com.ar/contenido/10332/descuentos-y-promociones-en-las-compras-de-navidad-miles-de-vecinos-y-vecinas-pa", color: "#4c2d66", color2: "#166534" },
-      { tag: "Zona Sur · La Noticia Sur", plateTitle: "Lanús · Verano", title: "Lanús: el Municipio impulsa el Ciclo “Verano activo”", summary: "Agenda recreativa y de verano en el corredor sur.", meta: "La Noticia Sur · 30/12/2026", url: "https://lanoticiasur.com.ar/lanus-el-municipio-impulsa-el-ciclo-verano-activo/", color: "#166534", color2: "#4c2d66" }
+      { tag: "Quilmes · Perspectiva Sur", plateTitle: "Investigación ciberfraude", title: "Quilmes: crearon 53 tiendas falsas y usaron tarjetas robadas", summary: "Los reclamos de clientes permitieron rastrear la maniobra y realizar dos allanamientos en el distrito.", meta: "Perspectiva Sur · 29/12/2026", url: "https://www.perspectivasur.com/1048366305-quilmes-crearon-53-tiendas-falsas-y-usaron-tarjetas-robadas-el-presunto-fraude-millonario-a-mercado-libre", color: "#4c2d66", color2: "#795296" },
+      { tag: "Quilmes · Quilmes Ahora", plateTitle: "Siniestro vial", title: "Una camioneta atropelló a dos adultos mayores en Intendente Olivieri", summary: "Cobertura local sobre el accidente ocurrido en la mañana del distrito.", meta: "Quilmes Ahora · 12/2026", url: "https://quilmesahora.com.ar/2026/12/", color: "#795296", color2: "#4c2d66" },
+      { tag: "Quilmes · El Día", plateTitle: "Licencias de conducir", title: "El trámite de licencias de conducir sufrió un freno en Quilmes por fallas nacionales", summary: "Demoras técnicas en el sistema CENAT y su enlace con RENAPER.", meta: "El Día · 29/12/2026", url: "https://www.eldia.com/quilmes/el-tramite-de-licencias-de-conducir-sufrio-un-freno-en-quilmes-por-fallas-nacionales-quilmes_1798553160", color: "#4c2d66", color2: "#166534" },
+      { tag: "Zona Sur · El Conurbano", plateTitle: "Suprema Corte PBA", title: "La Suprema Corte bonaerense levantó la suspensión de la rezonificación de la Ruta 26", summary: "Fallo judicial con impacto en ordenamiento territorial.", meta: "El Conurbano · 29/12/2026", url: "https://elconurbano.com.ar/la-suprema-corte-bonaerense-levanto-la-suspension-de-la-rezonificacion-de-la-ruta-26/91297/", color: "#166534", color2: "#4c2d66" }
     ],
     instQuilmes: [
-      { tag: "Municipalidad de Quilmes", plateTitle: "La Noche de Quilmes", title: "Miles de vecinos y vecinas participaron de “La Noche de Quilmes”", summary: "Activación comercial junto a cámaras y emprendedores locales.", meta: "quilmes.gov.ar · Diciembre 2026", url: "https://quilmes.gov.ar/noticias/noticia.php?id_noti=6314", color: "#166534", color2: "#4c2d66" },
-      { tag: "Municipalidad de Quilmes", plateTitle: "Defensa Civil Quilmes", title: "El Municipio presentó una unidad 4x4 y equipamiento para Defensa Civil", summary: "Parte institucional de emergencia y protección civil.", meta: "quilmes.gov.ar · Diciembre 2026", url: "https://quilmes.gov.ar/noticias/", color: "#4c2d66", color2: "#166534" }
+      { tag: "Municipalidad de Quilmes", plateTitle: "La Noche de Quilmes", title: "Miles de vecinos y vecinas participaron de “La Noche de Quilmes”", summary: "Acompañamiento a comercios y emprendedores locales en las compras de fin de año.", meta: "quilmes.gov.ar · 28/12/2026", url: "https://quilmes.gov.ar/noticias/noticia.php?id_noti=6314", color: "#166534", color2: "#4c2d66" },
+      { tag: "Municipalidad de Quilmes", plateTitle: "Obras en Bernal", title: "Bernal: avanza la obra de renovación de la Plaza del Maestro", summary: "Veredas, iluminación, juegos inclusivos y cestos de residuos.", meta: "quilmes.gov.ar · 28/12/2026", url: "https://quilmes.gov.ar/noticias/noticia.php?id_noti=6315", color: "#4c2d66", color2: "#166534" }
     ],
     instPBA: [
-      { tag: "GBA · Comunicación Pública", plateTitle: "Operativo De Sol a Sol", title: "Kicillof presentó el Operativo De Sol a Sol 2026-2027", summary: "Despliegue preventivo en la costa y rutas bonaerenses.", meta: "gba.gob.ar · Diciembre 2026", url: "https://www.gba.gob.ar/comunicacion_publica/gacetillas/kicillof_present%C3%B3_el_operativo_de_sol_sol_2026_2027", color: "#166534", color2: "#795296" },
-      { tag: "GBA · Infraestructura", plateTitle: "Comité de Riesgo (CORE)", title: "Katopodis encabezó la reunión del Comité de Gestión del Riesgo y Emergencia", summary: "Coordinación con municipios y áreas de servicios.", meta: "gba.gob.ar · Diciembre 2026", url: "https://www.gba.gob.ar/infraestructura/noticias/katopodis_encabez%C3%B3_la_reuni%C3%B3n_del_comit%C3%A9_de_gesti%C3%B3n_del_riesgo_y_emergencia", color: "#4c2d66", color2: "#166534" }
+      { tag: "GBA · Gobierno", plateTitle: "Conectar Igualdad PBA", title: "Bianco entregó computadoras a 181 estudiantes de Pergamino", summary: "Entrega de netbooks del programa provincial a once escuelas secundarias.", meta: "gba.gob.ar · 29/12/2026", url: "https://www.gba.gob.ar/gobierno/noticias/bianco_entreg%C3%B3_computadoras_181_estudiantes_de_pergamino", color: "#166534", color2: "#795296" },
+      { tag: "GBA · Infraestructura", plateTitle: "Comité de Riesgo (CORE)", title: "Katopodis encabezó la reunión del Comité de Gestión del Riesgo y Emergencia", summary: "Coordinación preventiva con municipios y empresas de servicios.", meta: "gba.gob.ar · 28/12/2026", url: "https://www.gba.gob.ar/infraestructura/noticias/katopodis_encabez%C3%B3_la_reuni%C3%B3n_del_comit%C3%A9_de_gesti%C3%B3n_del_riesgo_y_emergencia", color: "#4c2d66", color2: "#166534" }
     ],
     medios15: [
       { name: "Diario El Sol", area: "Quilmes", url: "https://www.elsolnoticias.com.ar/" },
@@ -198,58 +223,54 @@
       { name: "Diario Popular", area: "Avellaneda/Sur", url: "https://www.diariopopular.com.ar/" },
       { name: "InfoRegión", area: "Lomas/Sur", url: "https://www.inforegion.com.ar/" },
       { name: "El Diario Sur", area: "Esteban Echeverría", url: "https://www.eldiariosur.com/" },
-      { name: "Agencia Comunas", area: "Zona Sur", url: "https://agenciacomunas.com.ar/" }
+      { name: "Quilmes Ahora", area: "Quilmes", url: "https://quilmesahora.com.ar/" }
     ],
     sec5: [
-      { tag: "Provincia · Noticias Argentinas", plateTitle: "Drones y multas PBA", title: "Kicillof desmintió que se vayan a imponer multas por tomar mate al volante", summary: "Aclaración oficial sobre controles con IA en rutas bonaerenses.", meta: "NA · 30/12/2026", url: "https://noticiasargentinas.com/politica/---javier-milei-en-vivo--anuncios-y-medidas-del-gobierno-minuto-a-minuto-del-30-de-diciembre-de-2026_a6b34cf00cef1413a96eae65d", color: "#4c2d66", color2: "#795296" },
-      { tag: "Provincia · La Noticia Sur", plateTitle: "Obras y fondos PBA", title: "Alak reclamó por fondos para la provincia y cuestionó la paralización de obras", summary: "Debate sobre financiamiento e inversión pública en municipios.", meta: "La Noticia Sur · 30/12/2026", url: "https://lanoticiasur.com.ar/lanus-el-municipio-impulsa-el-ciclo-verano-activo/", color: "#166534", color2: "#4c2d66" },
-      { tag: "Provincia · Agencia Comunas", plateTitle: "Seguridad regional", title: "Lomas de Zamora estrenó anillo digital y monitoreo con IA", summary: "Articulación con el 911 y prevención en corredores urbanos.", meta: "Agencia Comunas · 30/12/2026", url: "https://agenciacomunas.com.ar/lomas-presenta-su-nuevo-sistema-de-seguridad-inteligencia-artificial-inversion-en-infraestructura-y-el-anillo-digital-mas-grande-del-pais/", color: "#795296", color2: "#4c2d66" },
-      { tag: "Provincia · El Conurbano", plateTitle: "Fútbol y clubes PBA", title: "Preparativos de pretemporada en clubes del sur bonaerense", summary: "Seguimiento institucional y deportivo de cierre de año.", meta: "El Conurbano · 30/12/2026", url: "https://elconurbano.com.ar/tener-el-escudo-de-quilmes-es-un-orgullo-senalo-leonardo-lemos/91416/", color: "#4c2d66", color2: "#166534" }
+      { tag: "Provincia · Infocielo", plateTitle: "Reforma secundaria PBA", title: "El PRO rechazó la reforma de la secundaria bonaerense", summary: "Debate educativo por el régimen de aprobación por materias en la Provincia.", meta: "Infocielo · 29/12/2026", url: "https://www.infocielo.com/politica-y-economia/el-pro-rechazo-la-reforma-de-la-secundaria-bonaerense-prefieren-mostrar-buenos-numeros-de-aprobacion-antes-que-hacerse-cargo", color: "#4c2d66", color2: "#795296" },
+      { tag: "Provincia · 0221", plateTitle: "Pliegos judiciales", title: "La Legislatura bonaerense cerró el año y los pliegos judiciales de La Plata deberán esperar", summary: "Sin sesión en el Senado, los nombramientos quedan para 2027.", meta: "0221 · 29/12/2026", url: "https://www.0221.com.ar/provincia/la-legislatura-bonaerense-cerro-el-ano-y-los-pliegos-judiciales-la-plata-deberan-esperar-n139688", color: "#166534", color2: "#4c2d66" },
+      { tag: "Provincia · Infocielo", plateTitle: "Letras y reelecciones", title: "Kicillof se queda sin Letras del Tesoro y 80 intendentes esperan por reelecciones", summary: "Acuerdos legislativos y financiamiento municipal postergados hasta febrero.", meta: "Infocielo · 29/12/2026", url: "https://www.infocielo.com/politica-y-economia/sin-acuerdos-antes-de-fin-de-ano-kicillof-se-queda-sin-letras-del-tesoro-y-80-intendentes-arrancan-2027-sin-saber-si-pueden-reelegir", color: "#795296", color2: "#4c2d66" },
+      { tag: "Provincia · Cadena 3", plateTitle: "Operativo regional", title: "Desarticulan banda que estafó más de $100 millones en Buenos Aires", summary: "Alcance metropolitano de la investigación tecnológica.", meta: "Cadena 3 · 29/12/2026", url: "https://www.cadena3.com/noticia/sociedad/desarticulan-banda-que-estafo-mas-de-100-millones-de-pesos-con-tarjetas-robadas-en-buenos-aires_625996", color: "#4c2d66", color2: "#166534" }
     ],
     sec6: [
-      { tag: "Política · Noticias Argentinas", plateTitle: "Agenda nacional", title: "Seguimiento de anuncios y medidas del Gobierno nacional del 30 de diciembre", summary: "Repercusiones políticas y definiciones de fin de año.", meta: "NA · 30/12/2026", url: "https://noticiasargentinas.com/politica/---javier-milei-en-vivo--anuncios-y-medidas-del-gobierno-minuto-a-minuto-del-30-de-diciembre-de-2026_a6b34cf00cef1413a96eae65d", color: "#4c2d66", color2: "#795296" },
-      { tag: "Política · Infobae", plateTitle: "Balance 2026", title: "Apreciación real del peso y debate electoral rumbo a 2027", summary: "Análisis sobre tipo de cambio, inflación y expectativas políticas.", meta: "Infobae · 30/12/2026", url: "https://www.infobae.com/economia/2026/12/30/el-que-aposto-al-dolar-perdio-en-2026-se-repetira-la-historia-el-ano-que-viene/", color: "#795296", color2: "#166534" },
-      { tag: "Política · Página/12", plateTitle: "Memoria y crónica", title: "Efemérides y lecturas del 30 de diciembre en Página/12", summary: "Cobertura editorial de la jornada.", meta: "Página/12 · 30/12/2026", url: "https://www.pagina12.com.ar/2026/12/30/efemerides-de-hoy-que-paso-un-30-de-diciembre/", color: "#4c2d66", color2: "#166534" },
-      { tag: "Política · Perfil", plateTitle: "Investigación y justicia", title: "Causa por estafas virtuales con ramificaciones en Quilmes", summary: "Seguimiento judicial y policial del operativo.", meta: "Perfil · 30/12/2026", url: "https://www.perfil.com/sociedad/la-policia-de-la-ciudad-logro-desarticular-una-banda-que-realizo-estafas-con-tarjetas-robadas-por-mas-de-100-millones-de-pesos-a190y4J1EHxf", color: "#166534", color2: "#4c2d66" }
+      { tag: "Política · Página/12", plateTitle: "Política exterior", title: "Milei y Trump: la vergüenza de la subordinación", summary: "Repercusiones diplomáticas y debate en torno a la relación bilateral.", meta: "Página/12 · 29/12/2026", url: "https://www.pagina12.com.ar/2026/12/29/milei-y-trump-la-verguenza-de-la-subordinacion/", color: "#4c2d66", color2: "#795296" },
+      { tag: "Política · TN", plateTitle: "Clave electoral", title: "Patricia Bullrich defendió el rumbo del Gobierno y le hizo un guiño a Milei", summary: "Definiciones políticas al cierre de diciembre.", meta: "TN · 29/12/2026", url: "https://tn.com.ar/politica/2026/12/29/patricia-bullrich-defendio-el-rumbo-del-gobierno-y-le-hizo-un-guino-a-javier-milei-en-clave-electoral/", color: "#795296", color2: "#166534" },
+      { tag: "Política · Perfil", plateTitle: "Encuesta Delfos", title: "Tras la baja de la inflación, midieron a Milei contra Kicillof y Massa", summary: "Proyecciones de opinión pública rumbo a 2027.", meta: "Perfil · 29/12/2026", url: "https://www.perfil.com/cordoba/tras-la-baja-de-la-inflacion-midieron-a-milei-contra-kicillof-y-massa-aayw86K0aHbU", color: "#4c2d66", color2: "#166534" },
+      { tag: "Política · El Destape", plateTitle: "Crisis internacional", title: "Estados Unidos atacó Cuba: repercusiones en Buenos Aires y la ONU", summary: "Postura argentina y movilizaciones locales.", meta: "El Destape · 29/12/2026", url: "https://www.eldestapeweb.com/internacionales/estados-unido-ataco-cuba-vivo-ultimas-noticias-minuto-minuto-este-martes-29-diciembre-20261229064508", color: "#166534", color2: "#4c2d66" }
     ],
     sec7: [
-      { tag: "Economía · Infobae", plateTitle: "Dólar vs. inflación", title: "El que apostó al dólar perdió en 2026: ¿se repetirá la historia el año que viene?", summary: "Inflación cercana al 30,5% frente a avance cambiario del 12% y riesgo país sobre 800 pts.", meta: "Infobae · 30/12/2026", url: "https://www.infobae.com/economia/2026/12/30/el-que-aposto-al-dolar-perdio-en-2026-se-repetira-la-historia-el-ano-que-viene/", color: "#166534", color2: "#4c2d66" },
-      { tag: "Economía · Infobae", plateTitle: "Jubilaciones y ANSES", title: "ANSES: montos vigentes de jubilaciones, aguinaldo y bono de diciembre", summary: "Mínima en $453.796,70 y total con aguinaldo y bono de $750.695,05.", meta: "Infobae · 30/12/2026", url: "https://www.infobae.com/economia/2026/12/30/anses-quienes-cobran-hoy-miercoles-30-de-diciembre-de-2026/", color: "#4c2d66", color2: "#795296" },
-      { tag: "Economía · El Argentino", plateTitle: "Fraude y comercio", title: "Perjuicio superior a $100 millones por tiendas virtuales ficticias", summary: "Impacto financiero detectado en la causa investigada.", meta: "El Argentino · 30/12/2026", url: "https://elargentino.com.ar/comunidad/sociedad/29/12/2026/cayo-una-red-acusada-de-estafar-a-mercado-libre-con-tiendas-falsas/", color: "#795296", color2: "#4c2d66" },
-      { tag: "Economía · Diario La Tercera", plateTitle: "Consumo local", title: "Promociones y tarjeta Somos Quilmes en el cierre de fin de año", summary: "Seguimiento del movimiento comercial en el distrito.", meta: "Diario La Tercera · 30/12/2026", url: "https://diariolatercera.com.ar/contenido/10332/descuentos-y-promociones-en-las-compras-de-navidad-miles-de-vecinos-y-vecinas-pa", color: "#166534", color2: "#795296" }
+      { tag: "Economía · Infobae", plateTitle: "Calma cambiaria", title: "La Argentina termina el año con calma cambiaria pese a dudas globales", summary: "Seguimiento del mercado de cambios y expectativas externas.", meta: "Infobae · 29/12/2026", url: "https://www.infobae.com/economia/2026/12/29/la-argentina-termina-el-ano-con-calma-cambiaria-y-financiera-pese-a-las-dudas-globales-por-una-ley-clave-de-eeuu/", color: "#166534", color2: "#4c2d66" },
+      { tag: "Economía · Infobae", plateTitle: "Bolsa y Merval", title: "Las acciones argentinas repuntan pese a la tendencia negativa de Wall Street", summary: "Cierre financiero anual y comportamiento de los bonos.", meta: "Infobae · 29/12/2026", url: "https://www.infobae.com/economia/2026/12/29/las-acciones-argentinas-repuntan-a-pesar-de-la-tendencia-negativa-de-wall-street/", color: "#4c2d66", color2: "#795296" },
+      { tag: "Economía · El Cronista", plateTitle: "Confianza al Gobierno", title: "La confianza en el Gobierno cayó 4,7% en diciembre", summary: "Índice UTDT con una baja interanual acumulada de 21,3%.", meta: "El Cronista · 29/12/2026", url: "https://www.cronista.com/economia-politica/la-confianza-en-el-gobierno-cayo-47-en-diciembre-y-acumulo-una-baja-interanual-del-213/", color: "#795296", color2: "#4c2d66" },
+      { tag: "Economía · El Litoral", plateTitle: "Actividad e INDEC", title: "La Argentina podría despedir 2026 fuera de la recesión técnica", summary: "Lectura sobre EMAE y cierre del año productivo.", meta: "El Litoral · 29/12/2026", url: "https://www.ellitoral.com/economia/javiermilei-indec-recesiontecnica-actividadeconomica-2026-elecciones_0_zWca0SaQuX.html", color: "#166534", color2: "#795296" }
     ],
     clima: {
-      actual: "Mañana de 30/12/2026 · Quilmes (PBA) con cielo variable y seguimiento de alertas en el AMBA.",
+      actual: "18°C · Nublado · Humedad 74% · Viento 18 mph desde el sur · Probabilidad de lluvia 16%.",
       dias: [
-        { dia: "Hoy Mié 30", icon: "🌦", min: 13, max: 24, pctLeft: 10, pctWidth: 45 },
-        { dia: "Jue 31 Dic", icon: "☀", min: 11, max: 26, pctLeft: 0, pctWidth: 65 },
-        { dia: "Vie 1 Ene", icon: "⛅", min: 15, max: 28, pctLeft: 20, pctWidth: 55 }
+        { dia: "Hoy Mié 30", icon: "☁", min: 14, max: 24, rain: "20%", pctLeft: 18, pctWidth: 55 },
+        { dia: "Jue 31 Dic", icon: "☀", min: 11, max: 26, rain: "0%", pctLeft: 0, pctWidth: 82 },
+        { dia: "Vie 1 Ene", icon: "⛅", min: 16, max: 28, rain: "10%", pctLeft: 29, pctWidth: 71 }
       ],
-      nota: "Quilmes, Provincia de Buenos Aires (07:30 -03). Precaución en desagües y operativos GIRSU."
+      nota: "Google Clima · Quilmes, Provincia de Buenos Aires (30/12/2026 · 11:22 -03)."
     },
-    tapas12: [
-      { paper: "Diario Popular", summary: "Portada y noticias del día en el Conurbano y el país.", url: "https://www.diariopopular.com.ar/", c1: "#4c2d66", c2: "#795296" },
-      { paper: "Crónica", summary: "Portada, policiales, sociedad y actualidad nacional.", url: "https://www.cronica.com.ar/", c1: "#166534", c2: "#4c2d66" },
-      { paper: "Página/12", summary: "Edición del 30/12/2026: política, economía y sociedad.", url: "https://www.pagina12.com.ar/", c1: "#4c2d66", c2: "#166534" },
-      { paper: "Tiempo Argentino", summary: "Cobertura política, laboral y derechos humanos.", url: "https://www.tiempoar.com.ar/", c1: "#795296", c2: "#4c2d66" },
-      { paper: "El Destape Radio", summary: "Transmisión en vivo, editoriales y entrevistas.", url: "https://www.eldestapeweb.com/radio", c1: "#166534", c2: "#795296" },
-      { paper: "El Destape Web", summary: "Minuto a minuto, política nacional y panorama internacional.", url: "https://www.eldestapeweb.com/", c1: "#4c2d66", c2: "#795296" },
-      { paper: "Clarín", summary: "Portada nacional, economía, política y deportes.", url: "https://www.clarin.com/", c1: "#795296", c2: "#4c2d66" },
-      { paper: "La Nación", summary: "Edición del día, mercados, política y mundo.", url: "https://www.lanacion.com.ar/", c1: "#4c2d66", c2: "#166534" },
-      { paper: "Minuto Uno", summary: "Noticias de último momento y agenda del AMBA.", url: "https://www.minutouno.com/", c1: "#166534", c2: "#4c2d66" },
-      { paper: "Diario El Sol (Quilmes)", summary: "Portada local de Quilmes y la región.", url: "https://www.elsolnoticias.com.ar/", c1: "#4c2d66", c2: "#795296" },
-      { paper: "Perspectiva Sur", summary: "Cobertura de Quilmes y Zona Sur.", url: "https://www.perspectivasur.com/", c1: "#795296", c2: "#166534" },
-      { paper: "Futurock", summary: "Radio y portal: cultura, política y actualidad.", url: "https://futurock.fm/", c1: "#166534", c2: "#4c2d66" }
+    tapas16: [
+      { paper: "Diario Popular", mono: "DP", summary: "Portada y noticias del día en el Conurbano y el país.", url: "https://www.diariopopular.com.ar/", c1: "#4c2d66", c2: "#795296" },
+      { paper: "Crónica", mono: "CR", summary: "Portada, policiales, sociedad y actualidad nacional.", url: "https://www.cronica.com.ar/", c1: "#166534", c2: "#4c2d66" },
+      { paper: "Página/12", mono: "P12", summary: "Edición del día: política, economía y sociedad.", url: "https://www.pagina12.com.ar/", c1: "#4c2d66", c2: "#166534" },
+      { paper: "Tiempo Argentino", mono: "TA", summary: "Cobertura política, laboral y derechos humanos.", url: "https://www.tiempoar.com.ar/", c1: "#795296", c2: "#4c2d66" },
+      { paper: "El Destape Radio", mono: "EDR", summary: "Transmisión en vivo, editoriales y entrevistas.", url: "https://www.eldestapeweb.com/radio", c1: "#166534", c2: "#795296" },
+      { paper: "El Destape Web", mono: "EDW", summary: "Minuto a minuto, política nacional y mundo.", url: "https://www.eldestapeweb.com/", c1: "#4c2d66", c2: "#795296" },
+      { paper: "Clarín", mono: "CL", summary: "Portada nacional, economía, política y deportes.", url: "https://www.clarin.com/", c1: "#795296", c2: "#4c2d66" },
+      { paper: "La Nación", mono: "LN", summary: "Edición del día, mercados, política y mundo.", url: "https://www.lanacion.com.ar/", c1: "#4c2d66", c2: "#166534" },
+      { paper: "Minuto Uno", mono: "M1", summary: "Noticias de último momento y agenda del AMBA.", url: "https://www.minutouno.com/", c1: "#166534", c2: "#4c2d66" },
+      { paper: "Diario El Sol (Quilmes)", mono: "ES", summary: "Portada local de Quilmes y la región.", url: "https://www.elsolnoticias.com.ar/", c1: "#4c2d66", c2: "#795296" },
+      { paper: "Perspectiva Sur", mono: "PS", summary: "Cobertura de Quilmes y Zona Sur.", url: "https://www.perspectivasur.com/", c1: "#795296", c2: "#166534" },
+      { paper: "Futurock", mono: "FR", summary: "Radio y portal: cultura, política y actualidad.", url: "https://futurock.fm/", c1: "#166534", c2: "#4c2d66" },
+      { paper: "Cenital", mono: "CN", summary: "Análisis político, economía y boletines diarios.", url: "https://cenital.com/", c1: "#4c2d66", c2: "#795296" },
+      { paper: "Infobae", mono: "IB", summary: "Últimas noticias de Argentina, economía y mundo.", url: "https://www.infobae.com/", c1: "#166534", c2: "#4c2d66" },
+      { paper: "Letra P", mono: "LP", summary: "Política bonaerense, federal y municipios.", url: "https://www.letrap.com.ar/", c1: "#795296", c2: "#4c2d66" },
+      { paper: "Ámbito Financiero", mono: "AF", summary: "Mercados, dólar, política económica y negocios.", url: "https://www.ambito.com/", c1: "#4c2d66", c2: "#166534" }
     ]
   };
-
-  const kpiGrid = document.getElementById("kpiGrid");
-  DATA.kpis.forEach(k => {
-    const d = document.createElement("div");
-    d.className = "kpi-item" + (k.green ? " kpi-green" : "");
-    d.innerHTML = `<span class="kpi-label">${k.label}</span><span class="kpi-val">${k.val}</span>`;
-    kpiGrid.appendChild(d);
-  });
 
   const renderCards = (id, arr, off = 0) => {
     const el = document.getElementById(id);
@@ -285,16 +306,24 @@
   DATA.clima.dias.forEach(d => {
     const row = document.createElement("div");
     row.className = "f-row";
-    row.innerHTML = `<span>${d.dia}</span><span>${d.icon}</span><div class="f-track"><div class="f-fill" style="left:${d.pctLeft}%;width:${d.pctWidth}%"></div></div><span>${d.min}° / ${d.max}°</span>`;
+    row.innerHTML = `<span>${d.dia}</span><span>${d.icon}</span><div class="f-track"><div class="f-fill" style="left:${d.pctLeft}%;width:${d.pctWidth}%"></div></div><span>${d.min}° / ${d.max}°</span><span class="f-rain">💧 ${d.rain}</span>`;
     forecastBars.appendChild(row);
   });
-  document.getElementById("climaSide").innerHTML = `<strong>Estado actual (07:30)</strong><p style="margin-top:6px;font-size:.82rem;">${DATA.clima.actual}</p><p style="margin-top:8px;font-size:.75rem;color:var(--text-muted);">${DATA.clima.nota}</p>`;
+  document.getElementById("climaSide").innerHTML = `
+    <strong>Estado actual · 30/12/2026</strong>
+    <p style="margin-top:6px;font-size:.82rem;">${DATA.clima.actual}</p>
+    <p style="margin-top:8px;font-size:.75rem;color:var(--text-muted);">${DATA.clima.nota}</p>
+    <div class="clima-links">
+      <a class="btn-nota" href="https://support.google.com/websearch/answer/13687874" target="_blank" rel="noopener">Google Clima ↗</a>
+      <a class="btn-nota" href="https://www.windy.com/?-34.720,-58.254,11" target="_blank" rel="noopener">Radar Windy ↗</a>
+      <a class="btn-nota" href="https://www.meteored.com.ar/tiempo-en_Quilmes-America+Sur-Argentina-Provincia+de+Buenos+Aires--1-16958.html" target="_blank" rel="noopener">Meteored ↗</a>
+    </div>`;
 
   const tapasGrid = document.getElementById("tapasGrid");
-  DATA.tapas12.forEach((t, idx) => {
+  DATA.tapas16.forEach((t, idx) => {
     const art = document.createElement("article");
     art.className = "paper-card";
-    art.innerHTML = `<div class="paper-masthead" style="background:linear-gradient(135deg,${t.c1},${t.c2})">${WATERMARKS[idx%WATERMARKS.length]}<div class="plate-tag">Portada ${idx+1}</div><div class="plate-title">${t.paper}</div></div><div class="paper-body">${t.summary}</div><div class="paper-footer"><span>30/12/2026</span><a class="btn-nota" href="${t.url}" target="_blank" rel="noopener">Abrir ›</a></div>`;
+    art.innerHTML = `<div class="paper-masthead" style="background:linear-gradient(135deg,${t.c1},${t.c2})">${WATERMARKS[idx%WATERMARKS.length]}<div class="paper-head-row"><span class="plate-tag">Portada ${idx+1}</span><span class="monogram">${t.mono}</span></div><div class="plate-title">${t.paper}</div></div><div class="paper-body">${t.summary}</div><div class="paper-footer"><span>30/12/2026</span><a class="btn-nota" href="${t.url}" target="_blank" rel="noopener">Abrir ›</a></div>`;
     tapasGrid.appendChild(art);
   });
 
