@@ -1,771 +1,981 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Tablero de Prensa · 1 de enero de 2027</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Municipio de Quilmes · Secretaría de Ambiente y GIRSU — 01/01/2027</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
   <style>
-    :root{
-      --brand-900:#3e1f62;
-      --brand-700:#5d348a;
-      --brand-600:#6d4e94;
-      --brand-500:#7c4db0;
-      --brand-100:#efe8f7;
-      --brand-50:#f7f3fb;
-      --green-700:#1f6f4a;
-      --green-100:#e3f3ea;
-      --ink:#1b1724;
-      --muted:#5b5469;
-      --line:#e4dceb;
-      --surface:#ffffff;
-      --bg:#f6f4f8;
-      --warn-bg:#fef3dc;
-      --warn-ink:#875100;
-      --shadow:0 1px 2px rgba(32,16,51,.05),0 6px 20px rgba(32,16,51,.045);
-      --radius:14px;
-    }
-    *{box-sizing:border-box}
-    html{scroll-behavior:smooth}
-    body{
-      margin:0;
-      font-family:"Plus Jakarta Sans",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
-      background:var(--bg);
-      color:var(--ink);
-      line-height:1.45;
-    }
-    a{color:inherit;text-decoration:none}
-    .wrap{max-width:1280px;margin:0 auto;padding:0 18px}
-
-    /* Barra de cotizaciones */
-    .utility-bar{
-      background:var(--brand-900);
-      color:#f4effa;
-      font-size:12px;
-      border-bottom:1px solid rgba(255,255,255,.12);
-    }
-    .utility-inner{
-      display:flex;align-items:center;justify-content:space-between;
-      gap:14px;padding:7px 0;flex-wrap:wrap;
-    }
-    .fx-strip{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
-    .fx-item{display:flex;align-items:center;gap:6px;white-space:nowrap}
-    .fx-item strong{font-weight:700;color:#fff}
-    .fx-label{color:#cbb9e2;font-weight:600;text-transform:uppercase;letter-spacing:.04em;font-size:10.5px}
-    .fx-note{color:#cbb9e2;font-size:11px;white-space:nowrap}
-
-    /* Encabezado institucional */
-    .masthead{
-      background:linear-gradient(135deg,var(--brand-700) 0%,var(--brand-500) 65%,#4d7a64 100%);
-      color:#fff;
-      padding:22px 0 20px;
-    }
-    .masthead-inner{
-      display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;
-    }
-    .brand{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
-    .brand-logo-box{
-      background:#ffffff;
-      border-radius:14px;
-      padding:7px 14px 6px 12px;
-      display:inline-flex;
-      align-items:center;
-      justify-content:center;
-      box-shadow:0 4px 14px rgba(24,10,44,.22);
-      flex-shrink:0;
-    }
-    .brand-logo-box svg{
-      display:block;
-      width:186px;
-      height:auto;
-    }
-    .brand-sep{
-      width:1px;
-      height:38px;
-      background:rgba(255,255,255,.28);
-      flex-shrink:0;
-    }
-    .brand h1{
-      margin:0;
-      font-family:"Instrument Serif",Georgia,serif;
-      font-weight:400;
-      font-size:clamp(28px,3.6vw,40px);
-      letter-spacing:.01em;
-      line-height:1.05;
-    }
-    .brand p{
-      margin:3px 0 0;
-      font-size:12.5px;
-      color:rgba(255,255,255,.9);
-      font-weight:500;
-    }
-    .edition-meta{
-      text-align:right;
-      font-size:12px;
-      color:rgba(255,255,255,.92);
-    }
-    .edition-meta strong{display:block;font-size:14px;color:#fff;margin-bottom:2px}
-    .status-pill{
-      display:inline-flex;align-items:center;gap:6px;
-      background:rgba(255,255,255,.16);
-      border:1px solid rgba(255,255,255,.25);
-      padding:3px 10px;border-radius:999px;font-size:11px;margin-top:5px;
-    }
-    .dot-live{width:7px;height:7px;border-radius:50%;background:#6ef2a9}
-
-    /* Navegación + buscador */
-    .sticky-nav{
-      position:sticky;top:0;z-index:30;
-      background:rgba(255,255,255,.94);
-      backdrop-filter:blur(10px);
-      border-bottom:1px solid var(--line);
-    }
-    .nav-inner{
-      display:flex;align-items:center;justify-content:space-between;
-      gap:12px;padding:10px 0;flex-wrap:wrap;
-    }
-    .nav-links{display:flex;gap:6px;flex-wrap:wrap}
-    .nav-links a{
-      font-size:12.5px;font-weight:600;color:var(--muted);
-      padding:6px 11px;border-radius:999px;transition:.16s ease;
-    }
-    .nav-links a:hover{background:var(--brand-50);color:var(--brand-700)}
-    .controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-    .search-box{
-      border:1px solid var(--line);border-radius:999px;background:#fff;
-      padding:6px 13px;font:inherit;font-size:12.5px;width:230px;max-width:62vw;color:var(--ink);
-    }
-    .search-box:focus{outline:2px solid #c9b4e4;border-color:var(--brand-500)}
-    .chip-btn{
-      border:1px solid var(--line);background:#fff;color:var(--ink);
-      padding:6px 12px;border-radius:999px;font:inherit;font-size:12px;font-weight:600;
-      cursor:pointer;transition:.15s ease;
-    }
-    .chip-btn:hover{border-color:var(--brand-500);color:var(--brand-700)}
-    .chip-btn.active{background:var(--brand-700);border-color:var(--brand-700);color:#fff}
-
-    /* Secciones */
-    main{padding:26px 0 46px}
-    section{margin-bottom:36px;scroll-margin-top:74px}
-    .sec-head{
-      display:flex;align-items:flex-end;justify-content:space-between;
-      gap:12px;margin-bottom:14px;padding-bottom:8px;border-bottom:2px solid var(--brand-700);
-      flex-wrap:wrap;
-    }
-    .sec-head h2{
-      margin:0;font-size:20px;font-weight:800;letter-spacing:-.015em;color:var(--brand-900);
-      display:flex;align-items:center;gap:8px;
-    }
-    .sec-num{
-      display:inline-flex;align-items:center;justify-content:center;
-      width:24px;height:24px;border-radius:7px;
-      background:var(--brand-700);color:#fff;font-size:12px;font-weight:800;
-    }
-    .sec-sub{font-size:12.5px;color:var(--muted);font-weight:500}
-
-    /* Grids */
-    .cards-grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
-    .cards-grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-    .locals-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
-    .tapas-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
-
-    @media (max-width:1100px){
-      .cards-grid-4{grid-template-columns:repeat(2,1fr)}
-      .cards-grid-3{grid-template-columns:repeat(2,1fr)}
-      .locals-grid{grid-template-columns:repeat(3,1fr)}
-      .tapas-grid{grid-template-columns:repeat(2,1fr)}
-    }
-    @media (max-width:640px){
-      .cards-grid-4,.cards-grid-3,.locals-grid,.tapas-grid{grid-template-columns:1fr}
-      .edition-meta{text-align:left}
-      .brand-sep{display:none}
+    :root {
+      --violet-900: #2f1f48;
+      --violet-800: #3f2a60;
+      --violet-700: #543a7d;
+      --violet-600: #6d4e94;
+      --violet-500: #8364ad;
+      --violet-100: #efeaf6;
+      --violet-50: #f7f4fb;
+      --green-800: #164e3d;
+      --green-700: #1f6b53;
+      --green-600: #2a8568;
+      --green-100: #e6f4ef;
+      --bg: #f4f2f8;
+      --surface: #ffffff;
+      --ink: #1e192b;
+      --muted: #625a70;
+      --line: #e4dfee;
+      --shadow-sm: 0 2px 8px rgba(47, 31, 72, 0.06);
+      --shadow-md: 0 12px 26px rgba(47, 31, 72, 0.14);
+      --radius: 14px;
     }
 
-    /* Tarjeta de noticia */
-    .news-card{
-      background:var(--surface);
-      border:1px solid var(--line);
-      border-radius:var(--radius);
-      padding:14px 15px 13px;
-      display:flex;flex-direction:column;justify-content:space-between;gap:10px;
-      box-shadow:var(--shadow);
-      transition:transform .15s ease,border-color .15s ease;
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
     }
-    .news-card:hover{transform:translateY(-2px);border-color:#c6b0e1}
-    .card-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
-    .outlet{font-size:11.5px;font-weight:800;color:var(--brand-700);letter-spacing:.01em}
-    .date-badge{
-      font-size:10.5px;font-weight:700;padding:2px 8px;border-radius:999px;white-space:nowrap;
-    }
-    .date-today{background:var(--green-100);color:var(--green-700)}
-    .date-prev{background:var(--warn-bg);color:var(--warn-ink)}
-    .news-card h3{
-      margin:6px 0 6px;font-size:14.5px;line-height:1.32;font-weight:700;color:var(--ink);
-    }
-    .news-card p{
-      margin:0;font-size:12.5px;line-height:1.45;color:var(--muted);
-    }
-    .card-foot{
-      display:flex;align-items:center;justify-content:space-between;gap:8px;
-      padding-top:8px;border-top:1px dashed var(--line);font-size:11.5px;
-    }
-    .topic-tag{color:var(--muted);font-weight:600}
-    .read-link{
-      font-weight:700;color:var(--brand-700);display:inline-flex;align-items:center;gap:4px;
-      white-space:nowrap;
-    }
-    .read-link:hover{text-decoration:underline}
 
-    /* Locales */
-    .local-pill{
-      background:#fff;border:1px solid var(--line);border-radius:12px;
-      padding:11px 12px;display:flex;align-items:center;justify-content:space-between;gap:8px;
-      box-shadow:var(--shadow);transition:.15s ease;
+    /* Barra superior dólar */
+    .fx-bar {
+      background: linear-gradient(90deg, var(--violet-900), var(--violet-800) 55%, #372357);
+      color: #f3effa;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      font-size: 12px;
     }
-    .local-pill:hover{border-color:var(--brand-500);background:var(--brand-50);transform:translateY(-1px)}
-    .local-pill strong{display:block;font-size:13px;color:var(--ink);font-weight:700}
-    .local-pill span{display:block;font-size:11px;color:var(--muted)}
-    .arrow-ext{font-size:14px;font-weight:800;color:var(--brand-700);flex-shrink:0}
+    .fx-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 8px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 18px;
+    }
+    .fx-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-weight: 700;
+      font-size: 11px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #e6dcf5;
+      background: rgba(255,255,255,0.11);
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .fx-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #c8b6e6;
+    }
+    .fx-items {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px 16px;
+    }
+    .fx-item {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 6px;
+      white-space: nowrap;
+    }
+    .fx-label {
+      color: #c8bce0;
+      font-weight: 500;
+    }
+    .fx-val {
+      color: #ffffff;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
 
-    /* Clima */
-    .weather-panel{
-      background:linear-gradient(125deg,#3e1f62 0%,#5b3388 55%,#1f6f4a 100%);
-      color:#fff;border-radius:18px;padding:20px 22px;box-shadow:var(--shadow);
-      display:grid;grid-template-columns:1.1fr 1.5fr;gap:20px;align-items:center;
+    /* Header original */
+    .site-header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--line);
+      box-shadow: var(--shadow-sm);
     }
-    @media (max-width:860px){.weather-panel{grid-template-columns:1fr}}
-    .w-now-temp{display:flex;align-items:baseline;gap:12px;margin:4px 0 6px}
-    .w-temp{font-size:52px;font-weight:800;line-height:1;letter-spacing:-.03em}
-    .w-cond{font-size:15px;font-weight:600;color:#efe9f7}
-    .w-meta{display:flex;flex-wrap:wrap;gap:10px 16px;font-size:12.5px;color:rgba(255,255,255,.88);margin:8px 0 14px}
-    .w-link{
-      display:inline-flex;align-items:center;gap:6px;
-      background:#fff;color:var(--brand-900);font-weight:800;font-size:12.5px;
-      padding:8px 14px;border-radius:999px;
+    .header-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 18px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      flex-wrap: wrap;
     }
-    .w-link:hover{background:#efe8f7}
-    .w-days{display:grid;gap:9px}
-    .w-day{
-      display:grid;grid-template-columns:92px 1fr 120px 44px;gap:10px;align-items:center;
-      background:rgba(255,255,255,.11);border:1px solid rgba(255,255,255,.16);
-      padding:9px 12px;border-radius:11px;font-size:12.5px;
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 16px;
     }
-    @media (max-width:520px){.w-day{grid-template-columns:76px 1fr 78px 36px;font-size:11.5px}}
-    .w-bar{height:6px;background:rgba(255,255,255,.22);border-radius:999px;overflow:hidden;position:relative}
-    .w-fill{position:absolute;top:0;bottom:0;border-radius:999px;background:linear-gradient(90deg,#a6e8c8,#ffd27d)}
-    .w-range{font-weight:700;text-align:right;white-space:nowrap}
-    .w-rain{font-size:11.5px;color:#cdecd9;text-align:right;white-space:nowrap}
+    .logo-wrap {
+      width: 72px;
+      height: 72px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .brand-text h1 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: clamp(19px, 2.3vw, 25px);
+      font-weight: 800;
+      color: var(--violet-900);
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+    }
+    .brand-sub {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--violet-600);
+      margin-top: 2px;
+    }
+    .header-meta {
+      text-align: right;
+    }
+    .date-pill {
+      display: inline-block;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 700;
+      font-size: 13.5px;
+      color: var(--violet-800);
+      background: var(--violet-50);
+      border: 1px solid var(--line);
+      padding: 8px 14px;
+      border-radius: 999px;
+    }
+    .quick-nav {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 20px 12px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .quick-nav a {
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      background: #f8f6fc;
+      border: 1px solid var(--line);
+      padding: 5px 11px;
+      border-radius: 999px;
+      transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
+    }
+    .quick-nav a:hover {
+      background: var(--violet-600);
+      color: #ffffff;
+      border-color: var(--violet-600);
+      transform: translateY(-1px);
+    }
 
-    /* Tapas */
-    .tapa-card{
-      background:#fff;border:1px solid var(--line);border-radius:13px;
-      padding:13px 14px;display:flex;align-items:center;gap:12px;
-      box-shadow:var(--shadow);transition:.15s ease;
+    /* Contenedor y secciones */
+    main {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 26px 20px 56px;
+      display: flex;
+      flex-direction: column;
+      gap: 36px;
     }
-    .tapa-card:hover{border-color:var(--brand-500);transform:translateY(-2px)}
-    .tapa-mono{
-      width:44px;height:44px;border-radius:11px;flex-shrink:0;
-      display:flex;align-items:center;justify-content:center;
-      background:var(--brand-100);color:var(--brand-900);
-      font-weight:800;font-size:13px;letter-spacing:.02em;
+    .sec-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid var(--line);
     }
-    .tapa-mono.g{background:var(--green-100);color:var(--green-700)}
-    .tapa-card strong{display:block;font-size:13.5px;color:var(--ink)}
-    .tapa-card span{display:block;font-size:11.5px;color:var(--muted)}
+    .sec-title {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--violet-900);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .sec-num {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, var(--violet-700), var(--violet-500));
+      color: #fff;
+      font-size: 13px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .sec-num.green {
+      background: linear-gradient(135deg, var(--green-800), var(--green-600));
+    }
+    .sec-count {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--violet-700);
+      background: var(--violet-100);
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
 
-    .empty-msg{
-      display:none;text-align:center;padding:24px;background:#fff;border:1px dashed var(--line);
-      border-radius:14px;color:var(--muted);font-size:13.5px;
+    /* Grid de fichas */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
     }
-    footer{
-      border-top:1px solid var(--line);padding:18px 0 28px;font-size:12px;color:var(--muted);
+    .cards-grid.cols-3 {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
     }
-    .footer-inner{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.24s ease, border-color 0.24s ease;
+    }
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-md);
+      border-color: #cabbe2;
+    }
+    .card-banner {
+      position: relative;
+      height: 76px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      overflow: hidden;
+      color: #fff;
+    }
+    .card-banner.violet {
+      background: linear-gradient(135deg, #4b326f 0%, #6d4e94 60%, #8667b2 100%);
+    }
+    .card-banner.green {
+      background: linear-gradient(135deg, #164e3d 0%, #1f6b53 58%, #2e8d6f 100%);
+    }
+    .card-banner .wm {
+      position: absolute;
+      right: -8px;
+      bottom: -10px;
+      width: 84px;
+      height: 84px;
+      opacity: 0.22;
+      color: #ffffff;
+      pointer-events: none;
+      transition: transform 0.35s ease, opacity 0.25s ease;
+    }
+    .card:hover .card-banner .wm {
+      transform: scale(1.1) rotate(-4deg);
+      opacity: 0.32;
+    }
+    .outlet-tag {
+      position: relative;
+      z-index: 1;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      background: rgba(255,255,255,0.18);
+      backdrop-filter: blur(4px);
+      padding: 4px 9px;
+      border-radius: 999px;
+    }
+    .sec-tag {
+      position: relative;
+      z-index: 1;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: rgba(255,255,255,0.92);
+      text-align: right;
+    }
+    .card-body {
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      gap: 8px;
+    }
+    .card-title {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 14.5px;
+      font-weight: 700;
+      line-height: 1.32;
+      color: var(--ink);
+    }
+    .card-desc {
+      font-size: 12.6px;
+      color: var(--muted);
+      line-height: 1.45;
+      flex: 1;
+    }
+    .card-foot {
+      margin-top: 6px;
+      padding-top: 10px;
+      border-top: 1px solid #f0ecf6;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .card-date {
+      font-size: 11px;
+      font-weight: 600;
+      color: #7b728b;
+    }
+    .btn-link {
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--violet-700);
+      background: var(--violet-50);
+      border: 1px solid #dcd1ec;
+      padding: 5px 11px;
+      border-radius: 8px;
+      transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
+      white-space: nowrap;
+    }
+    .btn-link:hover {
+      background: var(--violet-700);
+      color: #ffffff;
+      border-color: var(--violet-700);
+      transform: translateX(2px);
+    }
+    .card.is-green .btn-link {
+      color: var(--green-700);
+      background: var(--green-100);
+      border-color: #bfe0d3;
+    }
+    .card.is-green .btn-link:hover {
+      background: var(--green-700);
+      color: #ffffff;
+      border-color: var(--green-700);
+    }
+
+    /* Medios Locales (15) */
+    .local-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .local-pill {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      text-decoration: none;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-left: 4px solid var(--green-600);
+      border-radius: 10px;
+      padding: 11px 12px;
+      color: var(--ink);
+      font-size: 12.6px;
+      font-weight: 600;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+    }
+    .local-pill:nth-child(even) {
+      border-left-color: var(--violet-600);
+    }
+    .local-pill span.arrow {
+      color: var(--muted);
+      font-weight: 700;
+      transition: transform 0.2s ease, color 0.2s ease;
+    }
+    .local-pill:hover {
+      transform: translateX(4px);
+      background: var(--violet-50);
+      border-color: #c8b8e0;
+      box-shadow: 0 6px 14px rgba(47, 31, 72, 0.08);
+    }
+    .local-pill:hover span.arrow {
+      color: var(--violet-700);
+      transform: translateX(2px);
+    }
+
+    /* Clima en Quilmes */
+    .weather-panel {
+      background: linear-gradient(135deg, #3b265c 0%, #583c82 54%, #6d4e94 100%);
+      color: #ffffff;
+      border-radius: 18px;
+      padding: 22px;
+      box-shadow: 0 12px 30px rgba(47, 31, 72, 0.2);
+      display: grid;
+      grid-template-columns: 1.05fr 1.25fr 1fr;
+      gap: 20px;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .weather-panel::after {
+      content: '';
+      position: absolute;
+      width: 240px;
+      height: 240px;
+      right: -70px;
+      top: -90px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.06);
+      pointer-events: none;
+    }
+    .wx-now {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      position: relative;
+      z-index: 1;
+    }
+    .wx-loc {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #ddd2f0;
+    }
+    .wx-temp-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .wx-temp {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 52px;
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: -0.03em;
+    }
+    .wx-desc {
+      font-size: 15px;
+      font-weight: 700;
+    }
+    .wx-meta {
+      font-size: 12px;
+      color: #e4dbf4;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 14px;
+      margin-top: 2px;
+    }
+    .wx-chart-box {
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.14);
+      border-radius: 14px;
+      padding: 12px 14px;
+      position: relative;
+      z-index: 1;
+    }
+    .wx-chart-title {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #e3daf3;
+      margin-bottom: 6px;
+    }
+    .wx-days {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      position: relative;
+      z-index: 1;
+    }
+    .wx-day-row {
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.14);
+      border-radius: 12px;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 12.5px;
+    }
+    .wx-day-name { font-weight: 700; }
+    .wx-day-cond { font-size: 11.5px; color: #e2d8f3; }
+    .wx-day-temp { font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .wx-link {
+      align-self: flex-start;
+      margin-top: 4px;
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--violet-900);
+      background: #ffffff;
+      padding: 7px 13px;
+      border-radius: 9px;
+      transition: transform 0.18s ease, background 0.18s ease;
+      display: inline-block;
+    }
+    .wx-link:hover {
+      transform: translateY(-1px);
+      background: #efeaf7;
+    }
+
+    /* Tapas (16 con fondos violeta/verde + dibujos SVG) */
+    .tapas-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .tapa-card {
+      position: relative;
+      border-radius: 14px;
+      overflow: hidden;
+      min-height: 126px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      color: #ffffff;
+      text-decoration: none;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid rgba(255,255,255,0.14);
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.24s ease;
+    }
+    .tapa-card.violet {
+      background: linear-gradient(135deg, #3e285f 0%, #63448c 62%, #7d5ca8 100%);
+    }
+    .tapa-card.green {
+      background: linear-gradient(135deg, #144939 0%, #1f6b53 60%, #2d8b6d 100%);
+    }
+    .tapa-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 14px 28px rgba(47, 31, 72, 0.24);
+    }
+    .tapa-card .wm {
+      position: absolute;
+      right: -10px;
+      bottom: -12px;
+      width: 96px;
+      height: 96px;
+      opacity: 0.2;
+      color: #ffffff;
+      pointer-events: none;
+      transition: transform 0.35s ease, opacity 0.25s ease;
+    }
+    .tapa-card:hover .wm {
+      transform: scale(1.12) rotate(-5deg);
+      opacity: 0.32;
+    }
+    .tapa-top {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .tapa-mono {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 13px;
+      font-weight: 800;
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: rgba(255,255,255,0.2);
+      border: 1px solid rgba(255,255,255,0.28);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      letter-spacing: 0.02em;
+    }
+    .tapa-name {
+      position: relative;
+      z-index: 1;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 16px;
+      font-weight: 800;
+      line-height: 1.2;
+      margin-top: 10px;
+    }
+    .tapa-cta {
+      position: relative;
+      z-index: 1;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #ffffff;
+      background: rgba(255,255,255,0.16);
+      padding: 4px 10px;
+      border-radius: 8px;
+      width: fit-content;
+      margin-top: 8px;
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+    .tapa-card:hover .tapa-cta {
+      background: rgba(255,255,255,0.28);
+      transform: translateX(3px);
+    }
+
+    footer {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 18px 20px 36px;
+      border-top: 1px solid var(--line);
+      font-size: 12px;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    /* Responsive */
+    @media (max-width: 1100px) {
+      .cards-grid, .tapas-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .cards-grid.cols-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .local-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .weather-panel { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .cards-grid, .cards-grid.cols-3, .tapas-grid, .local-grid { grid-template-columns: 1fr; }
+      .header-meta { text-align: left; }
+      .fx-inner { padding: 8px 14px; }
+    }
   </style>
 </head>
 <body>
 
-  <!-- Barra superior de cotizaciones (único lugar del dólar) -->
-  <div class="utility-bar">
-    <div class="wrap utility-inner">
-      <div class="fx-strip" aria-label="Cotizaciones del dólar cierre 31/12/2026">
-        <span class="fx-item"><span class="fx-label">Oficial BNA</span><strong>$1.605 / $1.655</strong></span>
-        <span class="fx-item"><span class="fx-label">Blue</span><strong>$1.695 / $1.715</strong></span>
-        <span class="fx-item"><span class="fx-label">MEP</span><strong>$1.662,32</strong></span>
-        <span class="fx-item"><span class="fx-label">CCL</span><strong>$1.762,29</strong></span>
-        <span class="fx-item"><span class="fx-label">Tarjeta</span><strong>$2.151,50</strong></span>
-        <span class="fx-item"><span class="fx-label">Mayorista</span><strong>$1.630</strong></span>
+  <!-- Franja superior Dólar -->
+  <div class="fx-bar" aria-label="Cotizaciones del dólar">
+    <div class="fx-inner">
+      <div class="fx-badge">
+        <span class="fx-dot"></span>
+        Cierre jue. 31/12/2026 · Feriado sin mercados
       </div>
-      <span class="fx-note">Cierre jue. 31/12/2026 · Feriado sin mercados · Ámbito</span>
+      <div class="fx-items">
+        <div class="fx-item"><span class="fx-label">Oficial BNA</span><span class="fx-val">$1.605 / $1.655</span></div>
+        <div class="fx-item"><span class="fx-label">Blue</span><span class="fx-val">$1.695 / $1.715</span></div>
+        <div class="fx-item"><span class="fx-label">MEP</span><span class="fx-val">$1.652,08 / $1.664,06</span></div>
+        <div class="fx-item"><span class="fx-label">CCL</span><span class="fx-val">$1.744,28 / $1.763,63</span></div>
+        <div class="fx-item"><span class="fx-label">Tarjeta</span><span class="fx-val">$2.151,50</span></div>
+      </div>
     </div>
   </div>
 
-  <!-- Encabezado principal con logo exacto extraído de Quilmes Gobierno -->
-  <header class="masthead">
-    <div class="wrap masthead-inner">
+  <!-- Header original + Logo QUILMES GOBIERNO -->
+  <header class="site-header">
+    <div class="header-inner">
       <div class="brand">
-        <div class="brand-logo-box">
-          <svg viewBox="0 0 218 58" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Quilmes Gobierno">
-            <g fill="#6d4e94">
-              <path fill-rule="evenodd" d="M27.5 5.5 C15.6 5.5 6 14.3 6 25.1 C6 35.9 15.6 44.7 27.5 44.7 C39.4 44.7 49 35.9 49 25.1 C49 14.3 39.4 5.5 27.5 5.5 Z M27.5 11.8 C35.5 11.8 41.9 17.7 41.9 25.1 C41.9 32.5 35.5 38.4 27.5 38.4 C19.5 38.4 13.1 32.5 13.1 25.1 C13.1 17.7 19.5 11.8 27.5 11.8 Z"/>
-              <path d="M5.2 44.5 C14.5 50.8 29.8 53.2 46.8 47.4 C48.2 46.9 48.6 45.7 47.2 45.9 C32.6 48.6 18.8 48.0 7.6 43.2 C5.6 42.3 4.0 43.7 5.2 44.5 Z"/>
-            </g>
-            <text x="61" y="31" font-family="'Plus Jakarta Sans',system-ui,sans-serif" font-size="25" font-weight="800" fill="#1b1922" letter-spacing="0.4">QUILMES</text>
-            <text x="62" y="47" font-family="'Plus Jakarta Sans',system-ui,sans-serif" font-size="13.5" font-weight="400" fill="#2f2a36" letter-spacing="4.2">GOBIERNO</text>
+        <div class="logo-wrap" aria-label="Quilmes Gobierno">
+          <svg viewBox="0 0 120 120" width="72" height="72" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Logo Quilmes Gobierno">
+            <circle cx="60" cy="56" r="46" fill="#ffffff" stroke="#6d4e94" stroke-width="6.5" />
+            <path d="M22 92 Q60 112 98 92" fill="none" stroke="#6d4e94" stroke-width="6.5" stroke-linecap="round" />
+            <text x="60" y="54" text-anchor="middle" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="14.5" font-weight="800" fill="#6d4e94" letter-spacing="0.6">QUILMES</text>
+            <line x1="34" y1="60" x2="86" y2="60" stroke="#6d4e94" stroke-width="1.6" opacity="0.55" />
+            <text x="60" y="73" text-anchor="middle" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="9.5" font-weight="700" fill="#6d4e94" letter-spacing="1.4">GOBIERNO</text>
           </svg>
         </div>
-        <span class="brand-sep" aria-hidden="true"></span>
-        <div>
-          <h1>Tablero de Prensa</h1>
-          <p>Monitoreo diario · Quilmes, PBA &amp; Argentina · 28 notas sin repetir</p>
+        <div class="brand-text">
+          <h1>Municipio de Quilmes</h1>
+          <div class="brand-sub">Secretaría de Ambiente y GIRSU — Secretario Roberto Gaudio</div>
         </div>
       </div>
-      <div class="edition-meta">
-        <strong>Viernes 1 de enero de 2027</strong>
-        Actualizado 09:55 hs · Año Nuevo
-        <div class="status-pill"><span class="dot-live"></span><span id="visibleCount">28 notas visibles</span></div>
+      <div class="header-meta">
+        <div class="date-pill">Viernes 1 de enero de 2027 · 16:46</div>
       </div>
     </div>
+    <nav class="quick-nav" aria-label="Secciones">
+      <a href="#importante">1. Lo más importante</a>
+      <a href="#locales">2. Medios Locales</a>
+      <a href="#politica">3. Política</a>
+      <a href="#economia">4. Economía</a>
+      <a href="#clima">5. Clima</a>
+      <a href="#tapas">6. Tapas</a>
+    </nav>
   </header>
 
-  <!-- Navegación fija y filtros -->
-  <nav class="sticky-nav" aria-label="Secciones del tablero">
-    <div class="wrap nav-inner">
-      <div class="nav-links">
-        <a href="#sec-1">1. Lo más importante</a>
-        <a href="#sec-2">2. Medios Locales</a>
-        <a href="#sec-3">3. Política</a>
-        <a href="#sec-4">4. Economía</a>
-        <a href="#sec-5">5. Clima</a>
-        <a href="#sec-6">6. Tapas</a>
-      </div>
-      <div class="controls">
-        <input id="searchInput" class="search-box" type="search" placeholder="Filtrar título, medio o tema…" aria-label="Filtrar noticias" />
-        <button id="onlyTodayBtn" class="chip-btn" type="button" aria-pressed="false">Solo 01/01 (14)</button>
-      </div>
-    </div>
-  </nav>
-
-  <main class="wrap">
-    <div id="emptyState" class="empty-msg">No hay notas que coincidan con el filtro aplicado. Probá limpiando la búsqueda o desactivando "Solo 01/01".</div>
-
-    <!-- 1. LO MÁS IMPORTANTE (16 medios, 1 nota distinta cada uno) -->
-    <section id="sec-1">
+  <main>
+    <!-- 1. Lo más importante -->
+    <section id="importante">
       <div class="sec-head">
-        <h2><span class="sec-num">1</span> Lo más importante</h2>
-        <span class="sec-sub">16 medios de referencia · 1 nota principal verificada por medio · Sin URLs ni temas repetidos</span>
+        <h2 class="sec-title"><span class="sec-num">1</span>Lo más importante</h2>
+        <span class="sec-count">16 notas · 01/01/2027</span>
       </div>
-      <div class="cards-grid-4">
-        <article class="news-card" data-date="01/01">
-          <div>
-            <div class="card-top"><span class="outlet">Diario Popular</span><span class="date-badge date-today">01/01</span></div>
-            <h3>Año Nuevo en CABA: cómo funcionan los servicios, los trenes y los controles de alcoholemia</h3>
-            <p>Cronograma de feriado nacional para transporte público, guardias hospitalarias, recolección y operativos viales durante este viernes.</p>
-          </div>
-          <div class="card-foot"><span class="topic-tag">Servicio · CABA</span><a class="read-link" href="https://www.diariopopular.com.ar/general/ano-nuevo-caba-como-funcionan-los-servicios-los-trenes-y-los-controles-alcoholemia-n936581" target="_blank" rel="noopener noreferrer">Ver nota →</a></div>
-        </article>
-
-        <article class="news-card" data-date="01/01">
-          <div>
-            <div class="card-top"><span class="outlet">Crónica</span><span class="date-badge date-today">01/01</span></div>
-            <h3>PAMI cambia el retiro de medicamentos desde este 1° de enero de 2027</h3>
-            <p>Desde hoy rige un nuevo requisito para que los afiliados jubilados puedan retirar sus remedios en las farmacias adheridas.</p>
-          </div>
-          <div class="card-foot"><span class="topic-tag">Salud · Jubilados</span><a class="read-link" href="https://www.cronica.com.ar/sociedad/desde-este-viernes-1-de-enero-los-jubilados-de-pami-deberan-tener-en-cuenta-un-nuevo-requisito-para-retirar-medicamentos/" target="_blank" rel="noopener noreferrer">Ver nota →</a></div>
-        </article>
-
-        <article class="news-card" data-date="01/01">
-          <div>
-            <div class="card-top"><span class="outlet">Página/12</span><span class="date-badge date-today">01/01</span></div>
-            <h3>El impacto del ajuste en el bolsillo popular y la disparada de precios</h3>
-            <p>Testimonios recogidos por el canal Argentina|12 sobre la pérdida del poder adquisitivo en alimentos básicos y consumos cotidianos.</p>
-          </div>
-          <div class="card-foot"><span class="topic-tag">Consumo · Sociedad</span><a class="read-link" href="https://www.pagina12.com.ar/2027/01/01/el-impacto-del-ajuste-de-javier-milei-en-el-bolsillo-popular-y-la-disparada-de-precios/" target="_blank" rel="noopener noreferrer">Ver nota →</a></div>
-        </article>
-
-        <article class="news-card" data-date="31/12">
-          <div>
-            <div class="card-top"><span class="outlet">Tiempo Argentino</span><span class="date-badge date-prev">31/12</span></div>
-            <h3>“No olvidar, siempre resistir”: fotogalería de la marcha a 22 años de Cromañón</h3>
-            <p>Cobertura fotográfica de Soledad Quiroga sobre la nueva movilización y conmemoración de la tragedia ocurrida en Once.</p>
-          </div>
-          <div class="card-foot"><span class="topic-tag">Memoria · Sociedad</span><a class="read-link" href="https://www.tiempoar.com.ar/ta_article/no-olvidar-siempre-resistir-fotogaleria-de-la-marcha-a-22-anos-de-cromanon/" target="_blank" rel="noopener noreferrer">Ver nota →</a></div>
-        </article>
-
-        <article class="news-card" data-date="31/12">
-          <div>
-            <div class="card-top"><span class="outlet">El Destape · Red</span><span class="date-badge date-prev">31/12</span></div>
-            <h3>Guía de restaurantes que abren el 1° de enero de 2027 en Buenos Aires</h3>
-            <p>Relevamiento actualizado de propuestas gastronómicas abiertas durante el feriado de Año Nuevo en distintos barrios porteños.</p>
-          </div>
-          <div class="card-foot"><span class="topic-tag">Cultura · Guía</span><a class="read-link" href="https://www.eldestapeweb.com/atr/guia-restaurantes-abren-1-enero-2027-buenos-aires-ano-nuevo-donde-ir-comer-20261222085029" target="_blank" rel="noopener noreferrer">Ver nota →</a></div>
-        </article>
-
-        <article class="news-card" data-date="31/12">
-          <div>
-            <div class="card-top"><span class="outlet">El Destape Web</span><span class="date-badge date-prev">31/12</span></div>
-            <h3>Aumentos de enero de 2027: colectivos, subte, peajes y alquileres</h3>
-            <p>Subte a $2.034, colectivos porteños (+3,5%), peajes AUSA (+1,5%), alquileres por ICL y suba bonaerense (+4,28%) desde el lunes 4.</p>
-          </div>
-          <div class="card-foot"><span class="topic-tag">Bolsillo · Tarifas</span><a class="read-link" href="https://www.eldestapeweb.com/economia/aumentos-enero-2027-uno-uno-todos-aumentos-complicaran-bolsillo-20261231171140" target="_blank" rel="noopener noreferrer">Ver nota →</a></div>
-        </article>
-
-        <article class="news-card" data-date="01/01">
-          <div>
-            <div class="card-top"><span class="outlet">Clarín</span><span class="date-badge date-today">01/01</span></div>
-            <h3>La economía del 2027: sector por sector, qué se espera en año electoral</h3>
-            <p>Vaca Muerta (+14,8% petróleo proyectado por Abeceb) y el agro lideran la expansión; la industria automotriz (-2% estimado) y electrónica siguen rezagadas.</p>
-          </div>
-          <div class="card-foot"><span class="topic-tag">Actividad · 2027</span><a class="read-link" href="https://www.clarin.com/economia/economia-2027-sector-sector-espera-actividad-ano-electoral_0_a2Wdqb2SRl.html" target="_blank" rel="noopener noreferrer">Ver nota →</a></div>
-        </article>
-
-        <article class="news-card" data-date="01/01">
-          <div>
-            <div class="card-top"><span class="outlet">La Nación</span><span class="date-badge date-today">01/01</span></div>
-            <h3>Feriados 2027: el calendario oficial, mes por mes</h3>
-            <p>Repaso de los feriados nacionales inamovibles y trasladables vigentes según la Ley 27.399 y el Decreto 614/2025.</p>
-          </div>
-          <div class="card-foot"><span class="topic-tag">Calendario · Ley</span><a class="read-link" href="https://www.lanacion.com.ar/feriados/feriados-2027-este-es-el-calendario-oficial-mes-por-mes-nid01012027/" target="_blank" rel="noopener noreferrer">Ver nota →</a></div>
-        </article>
-
-        <article class="news-card" data-date="01/01">
-          <div>
-            <div class="card-top"><span class="outlet">Minuto Uno</span><span class="date-badge date-today">01/01</span></div>
-            <h3>Aumento para los senadores: pasarán a cobrar $13 millones desde enero</h3>
-            <p>Las dietas de la Cámara alta vuelven a actualizarse al permanecer atadas a la evolución de los salarios de los empleados estatales.</p>
-          </div>
-          <div class="card-foot"><span class="topic-tag">Senado · Dietas</span><a class="read-link" href="https://www.minutouno.com/politica/el-nuevo-ano-llega-un-aumento-los-senadores-que-pasaran-cobrar-13-millones-pesos-enero-n6361614" target="_blank" rel="noopener noreferrer">Ver nota →</a></div>
-        </article>
-
-        <article class="news-card" data-date="31/12">
-          <div>
-            <div class="card-top"><span class="outlet">Diario El Sol</span><span class="date-badge date-prev">31/12</span></div>
-            <h3>Cómo funcionará la recolección de residuos en Quilmes en Año Nuevo</h3>
-            <p>El Municipio informó un esquema especial del servicio de higiene urbana para el cierre del 31 de diciembre y este viernes 1° de enero.</p>
-          </div>
-          <div class="card-foot"><span class="topic-tag">Quilmes · Ambiente</span><a class="read-link" href="https://elsolnoticias.com.ar/como-funcionara-la-recoleccion-de-residuos-en-quilmes/" target="_blank" rel="noopener noreferrer">Ver nota →</a></div>
-        </article>
-
-        <article class="news-card" data-date="30/12">
-          <div>
-            <div class="card-top"><span class="outlet">Perspectiva Sur</span><span class="date-badge date-prev">30/12 · 23:14</span></div>
-            <h3>El río salió en la Ribera de Quilmes y prevén que la crecida continúe</h3>
-            <p>Hidrografía Naval elevó el pico previsto a 3,50 m en Buenos Aires y 3,40 m en La Plata; Protección Civil no reportó evacuados.</p>
-          </div>
-          <div class="card-foot"><span class="topic-tag">Quilmes · Ribera</span><a class="read-link" href="https://www.perspectivasur.com/1048366331-el-rio-salio-en-la-ribera-de-quilmes-y-preven-que-la-crecida-continue-durante-la-madrugada" target="_blank" rel="noopener noreferrer">Ver nota →</a></div>
-        </article>
-
-        <article class="news-card" data-date="01/01">
-          <div>
-            <div class="card-top"><span class="outlet">AM 750 · Pág/12</span><span class="date-badge date-today">01/01</span></div>
-            <h3>Haití a 223 años de su independencia: crisis institucional y humanitaria</h3>
-            <p>Conmemoración del 1° de enero de 1804 en medio de violencia armada, elecciones previstas para julio de 2027 y 5,94 millones en inseguridad alimentaria.</p>
-          </div>
-          <div class="card-foot"><span class="topic-tag">Mundo · Efeméride</span><a class="read-link" href="https://www.pagina12.com.ar/2027/01/01/la-revolucion-que-desafio-al-colonialismo/" target="_blank" rel="noopener noreferrer">Ver nota →</a></div>
-        </article>
-
-        <article class="news-card" data-date="30/12">
-          <div>
-            <div class="card-top"><span class="outlet">Cenital</span><span class="date-badge date-prev">30/12</span></div>
-            <h3>9 de enero: el primer examen del rollover de la deuda</h3>
-            <p>Análisis de Emiliano Libman sobre el primer vencimiento clave del año y la señal de Washington para los mercados financieros.</p>
-          </div>
-          <div class="card-foot"><span class="topic-tag">Deuda · Análisis</span><a class="read-link" href="https://cenital.com/9-de-enero-el-primer-examen-del-rollover-de-la-deuda/" target="_blank" rel="noopener noreferrer">Ver nota →</a></div>
-        </article>
-
-        <article class="news-card" data-date="01/01">
-          <div>
-            <div class="card-top"><span class="outlet">Infobae</span><span class="date-badge date-today">01/01</span></div>
-            <h3>Mensaje de Año Nuevo de Milei: prometió menos inflación y recuperación en 2027</h3>
-            <p>“Lo más difícil ya lo hicimos juntos”, sostuvo el Presidente, destacando el superávit fiscal y proyectando mejoras en salarios y jubilaciones.</p>
-          </div>
-          <div class="card-foot"><span class="topic-tag">Ejecutivo · 2027</span><a class="read-link" href="https://www.infobae.com/politica/2027/01/01/en-su-saludo-de-fin-de-ano-milei-prometio-menos-inflacion-y-recuperacion-de-salarios-y-jubilaciones-lo-mas-dificil-ya-lo-hicimos-juntos/" target="_blank" rel="noopener noreferrer">Ver nota →</a></div>
-        </article>
-
-        <article class="news-card" data-date="31/12">
-          <div>
-            <div class="card-top"><span class="outlet">Letra P</span><span class="date-badge date-prev">31/12</span></div>
-            <h3>Federico Otermín llamó a “proyectar juntos” la provincia para 2027</h3>
-            <p>El intendente bonaerense compartió su mensaje de cierre de año convocando a “vivir tranquilos, en familia y en paz”.</p>
-          </div>
-          <div class="card-foot"><span class="topic-tag">PBA · Elecciones</span><a class="read-link" href="https://www.letrap.com.ar/politica/federico-otermin-llamo-proyectar-juntos-la-provincia-vivir-tranquilos-familia-y-paz-n5429414" target="_blank" rel="noopener noreferrer">Ver nota →</a></div>
-        </article>
-
-        <article class="news-card" data-date="01/01">
-          <div>
-            <div class="card-top"><span class="outlet">Ámbito Financiero</span><span class="date-badge date-today">01/01</span></div>
-            <h3>Claves 2027: motores apagados de la economía real y rescate de Scott Bessent</h3>
-            <p>Columna de apertura del año sobre los frenos en la actividad cotidiana, el respaldo externo estadounidense y la etapa de “wait and see”.</p>
-          </div>
-          <div class="card-foot"><span class="topic-tag">Coyuntura · 2027</span><a class="read-link" href="https://www.ambito.com/economia/los-motores-apagados-la-real-el-rescate-scott-bessent-y-la-hora-del-wait-and-see-las-claves-2027-n6361326" target="_blank" rel="noopener noreferrer">Ver nota →</a></div>
-        </article>
-      </div>
+      <div class="cards-grid" id="grid-importante"></div>
     </section>
 
-    <!-- 2. MEDIOS LOCALES (15 accesos fijos) -->
-    <section id="sec-2">
+    <!-- 2. Medios Locales -->
+    <section id="locales">
       <div class="sec-head">
-        <h2><span class="sec-num">2</span> Medios Locales</h2>
-        <span class="sec-sub">15 portales de Quilmes y Zona Sur</span>
+        <h2 class="sec-title"><span class="sec-num green">2</span>Medios Locales</h2>
+        <span class="sec-count">15 portales</span>
       </div>
-      <div class="locals-grid">
-        <a class="local-pill" href="https://elsolnoticias.com.ar/" target="_blank" rel="noopener noreferrer"><div><strong>Diario El Sol</strong><span>elsolnoticias.com.ar</span></div><span class="arrow-ext">↗</span></a>
-        <a class="local-pill" href="https://www.perspectivasur.com/" target="_blank" rel="noopener noreferrer"><div><strong>Perspectiva Sur</strong><span>perspectivasur.com</span></div><span class="arrow-ext">↗</span></a>
-        <a class="local-pill" href="https://infoquilmes.com.ar/" target="_blank" rel="noopener noreferrer"><div><strong>InfoQuilmes</strong><span>infoquilmes.com.ar</span></div><span class="arrow-ext">↗</span></a>
-        <a class="local-pill" href="https://www.5dias.com.ar/" target="_blank" rel="noopener noreferrer"><div><strong>5 Días Quilmes</strong><span>5dias.com.ar</span></div><span class="arrow-ext">↗</span></a>
-        <a class="local-pill" href="https://www.quilmesadiario.com.ar/" target="_blank" rel="noopener noreferrer"><div><strong>Quilmes a Diario</strong><span>quilmesadiario.com.ar</span></div><span class="arrow-ext">↗</span></a>
-        <a class="local-pill" href="https://www.eltermometroweb.com/" target="_blank" rel="noopener noreferrer"><div><strong>El Termómetro</strong><span>eltermometroweb.com</span></div><span class="arrow-ext">↗</span></a>
-        <a class="local-pill" href="https://www.laizquierdadiario.com/Quilmes" target="_blank" rel="noopener noreferrer"><div><strong>LID Quilmes</strong><span>laizquierdadiario.com</span></div><span class="arrow-ext">↗</span></a>
-        <a class="local-pill" href="https://radiofmq.com/" target="_blank" rel="noopener noreferrer"><div><strong>Radio FMQ</strong><span>radiofmq.com</span></div><span class="arrow-ext">↗</span></a>
-        <a class="local-pill" href="https://www.inforegion.com.ar/" target="_blank" rel="noopener noreferrer"><div><strong>InfoRegión</strong><span>inforegion.com.ar</span></div><span class="arrow-ext">↗</span></a>
-        <a class="local-pill" href="https://www.eldiariosur.com/" target="_blank" rel="noopener noreferrer"><div><strong>El Diario Sur</strong><span>eldiariosur.com</span></div><span class="arrow-ext">↗</span></a>
-        <a class="local-pill" href="https://www.launion.com.ar/" target="_blank" rel="noopener noreferrer"><div><strong>La Unión</strong><span>launion.com.ar</span></div><span class="arrow-ext">↗</span></a>
-        <a class="local-pill" href="https://www.datajudicial.com.ar/" target="_blank" rel="noopener noreferrer"><div><strong>Data Judicial</strong><span>datajudicial.com.ar</span></div><span class="arrow-ext">↗</span></a>
-        <a class="local-pill" href="https://www.lanoticiadequilmes.com.ar/" target="_blank" rel="noopener noreferrer"><div><strong>La Noticia de Quilmes</strong><span>lanoticiadequilmes.com.ar</span></div><span class="arrow-ext">↗</span></a>
-        <a class="local-pill" href="https://www.diarioelciudadano.com.ar/" target="_blank" rel="noopener noreferrer"><div><strong>El Ciudadano</strong><span>diarioelciudadano.com.ar</span></div><span class="arrow-ext">↗</span></a>
-        <a class="local-pill" href="https://www.diariopopular.com.ar/quilmes" target="_blank" rel="noopener noreferrer"><div><strong>Popular · Quilmes</strong><span>diariopopular.com.ar/quilmes</span></div><span class="arrow-ext">↗</span></a>
-      </div>
+      <div class="local-grid" id="grid-locales"></div>
     </section>
 
-    <!-- 3. POLÍTICA (6 medios distintos, 6 temas distintos) -->
-    <section id="sec-3">
+    <!-- 3. Política -->
+    <section id="politica">
       <div class="sec-head">
-        <h2><span class="sec-num">3</span> Política</h2>
-        <span class="sec-sub">6 medios distintos · 6 temas distintos · Sin cruces con Sección 1 ni Economía</span>
+        <h2 class="sec-title"><span class="sec-num">3</span>Política</h2>
+        <span class="sec-count">6 medios distintos · 01/01/2027</span>
       </div>
-      <div class="cards-grid-3">
-        <article class="news-card" data-date="01/01">
-          <div>
-            <div class="card-top"><span class="outlet">Clarín</span><span class="date-badge date-today">01/01</span></div>
-            <h3>Cristina enfrenta dos juicios clave en el año electoral y Máximo va por primera vez al banquillo</h3>
-            <p>La agenda judicial de 2027 incluye dos procesos sensibles para la expresidenta y el primer juicio oral para el diputado nacional.</p>
-          </div>
-          <div class="card-foot"><span class="topic-tag">Justicia · Causas</span><a class="read-link" href="https://www.clarin.com/politica/cristina-enfrenta-juicio-clave-ano-electoral-maximo-va-primera-vez-banquillo_0_TMbNA8RGR9.html" target="_blank" rel="noopener noreferrer">Leer nota →</a></div>
-        </article>
-
-        <article class="news-card" data-date="01/01">
-          <div>
-            <div class="card-top"><span class="outlet">Ámbito Financiero</span><span class="date-badge date-today">01/01</span></div>
-            <h3>Congreso 2027: caja de resonancia de las internas y los liderazgos provinciales</h3>
-            <p>El arranque legislativo de un año electoral marcado por las disputas territoriales y la reconfiguración de los bloques partidarios.</p>
-          </div>
-          <div class="card-foot"><span class="topic-tag">Congreso · Provincias</span><a class="read-link" href="https://www.ambito.com/politica/congreso-2027-una-caja-resonancia-las-internas-y-las-disputas-los-liderazgos-provinciales-n6361239" target="_blank" rel="noopener noreferrer">Leer nota →</a></div>
-        </article>
-
-        <article class="news-card" data-date="01/01">
-          <div>
-            <div class="card-top"><span class="outlet">Infobae</span><span class="date-badge date-today">01/01</span></div>
-            <h3>Las diez cosas que deberíamos mirar en la Argentina en 2027 (además de las elecciones)</h3>
-            <p>Ejes estratégicos del año: el vínculo con EE.UU., China y Brasil, el desafío del crédito hipotecario y los cambios en la clase media.</p>
-          </div>
-          <div class="card-foot"><span class="topic-tag">Exterior · Agenda</span><a class="read-link" href="https://www.infobae.com/opinion/2027/01/01/las-diez-cosas-que-deberiamos-mirar-en-la-argentina-en-2027-ademas-de-las-elecciones/" target="_blank" rel="noopener noreferrer">Leer nota →</a></div>
-        </article>
-
-        <article class="news-card" data-date="31/12">
-          <div>
-            <div class="card-top"><span class="outlet">Diario Popular</span><span class="date-badge date-prev">31/12</span></div>
-            <h3>Villarruel abrió la puerta a una posible candidatura en 2027</h3>
-            <p>La vicepresidenta dejó abierta la opción de competir en el calendario electoral mientras se recalientan las definiciones internas.</p>
-          </div>
-          <div class="card-foot"><span class="topic-tag">Oficialismo · 2027</span><a class="read-link" href="https://www.diariopopular.com.ar/politica/villarruel-abrio-la-puerta-una-posible-candidatura-2027-n936586" target="_blank" rel="noopener noreferrer">Leer nota →</a></div>
-        </article>
-
-        <article class="news-card" data-date="31/12">
-          <div>
-            <div class="card-top"><span class="outlet">Letra P</span><span class="date-badge date-prev">31/12</span></div>
-            <h3>Rogelio Frigerio 2027: el año de las dos reelecciones</h3>
-            <p>El gobernador de Entre Ríos encara la disputa por su continuidad provincial en simultáneo con la carrera presidencial.</p>
-          </div>
-          <div class="card-foot"><span class="topic-tag">Entre Ríos · Gestión</span><a class="read-link" href="https://www.letrap.com.ar/politica/rogelio-frigerio-2027-el-ano-las-dos-reelecciones-n5429380" target="_blank" rel="noopener noreferrer">Leer nota →</a></div>
-        </article>
-
-        <article class="news-card" data-date="31/12">
-          <div>
-            <div class="card-top"><span class="outlet">Página/12</span><span class="date-badge date-prev">31/12</span></div>
-            <h3>Encuestas reflejan deterioro del ahorro familiar y rechazo social rumbo a 2027</h3>
-            <p>Según el relevamiento citado, el 44% espera declive económico en el año, apenas el 19% logra ahorrar y el 36% se endeuda para cerrar el mes.</p>
-          </div>
-          <div class="card-foot"><span class="topic-tag">Encuestas · Opinión</span><a class="read-link" href="https://www.pagina12.com.ar/2026/12/31/javier-milei-admitio-que-2026-fue-malo-y-las-encuestas-confirman-un-fuerte-rechazo-social/" target="_blank" rel="noopener noreferrer">Leer nota →</a></div>
-        </article>
-      </div>
+      <div class="cards-grid cols-3" id="grid-politica"></div>
     </section>
 
-    <!-- 4. ECONOMÍA (6 medios distintos, 6 temas distintos, sin cotización dólar) -->
-    <section id="sec-4">
+    <!-- 4. Economía -->
+    <section id="economia">
       <div class="sec-head">
-        <h2><span class="sec-num">4</span> Economía</h2>
-        <span class="sec-sub">6 medios distintos · Sin notas de cotización del dólar (solo en la barra superior)</span>
+        <h2 class="sec-title"><span class="sec-num green">4</span>Economía</h2>
+        <span class="sec-count">6 medios distintos · 01/01/2027</span>
       </div>
-      <div class="cards-grid-3">
-        <article class="news-card" data-date="01/01">
-          <div>
-            <div class="card-top"><span class="outlet">La Nación</span><span class="date-badge date-today">01/01</span></div>
-            <h3>El Gobierno comienza a bajar las retenciones al campo</h3>
-            <p>Esquema gradual para soja (de 24% a 23,75% en enero), maíz, sorgo y girasol con reducciones mensuales previstas hasta 2028.</p>
-          </div>
-          <div class="card-foot"><span class="topic-tag">Campo · Tributos</span><a class="read-link" href="https://www.lanacion.com.ar/economia/campo/el-gobierno-comienza-a-bajar-las-retenciones-al-campo-cuanto-dejara-de-pagar-el-sector-hasta-2028-nid01012027/" target="_blank" rel="noopener noreferrer">Leer nota →</a></div>
-        </article>
-
-        <article class="news-card" data-date="01/01">
-          <div>
-            <div class="card-top"><span class="outlet">Infobae</span><span class="date-badge date-today">01/01</span></div>
-            <h3>Las cinco claves económicas que monitoreará el mercado rumbo a las elecciones</h3>
-            <p>Proyección privada de PBI (+1,5% en 2027), desempleo (8,3% en el 3T vs 7,1% estimado por el FMI), vencimientos y consumo.</p>
-          </div>
-          <div class="card-foot"><span class="topic-tag">Macro · Empleo</span><a class="read-link" href="https://www.infobae.com/economia/2027/01/01/las-cinco-claves-economicas-que-monitoreara-el-mercado-de-cara-a-las-elecciones-presidenciales/" target="_blank" rel="noopener noreferrer">Leer nota →</a></div>
-        </article>
-
-        <article class="news-card" data-date="31/12">
-          <div>
-            <div class="card-top"><span class="outlet">Ámbito Financiero</span><span class="date-badge date-prev">31/12</span></div>
-            <h3>Liquidación del agro: se disparó 183% en diciembre y sumó USD 30.011 millones en 2026</h3>
-            <p>CIARA-CEC registró ingresos por USD 2.879 millones en diciembre —segundo mejor registro en 25 años—, impulsados por maíz y trigo.</p>
-          </div>
-          <div class="card-foot"><span class="topic-tag">Agroexportación · Reservas</span><a class="read-link" href="https://www.ambito.com/economia/dolares-del-campo-la-liquidacion-se-disparo-183-y-anoto-el-segundo-mejor-diciembre-25-anos-n6361375" target="_blank" rel="noopener noreferrer">Leer nota →</a></div>
-        </article>
-
-        <article class="news-card" data-date="31/12">
-          <div>
-            <div class="card-top"><span class="outlet">Crónica</span><span class="date-badge date-prev">31/12</span></div>
-            <h3>Por decreto que firmó Pettovello, cambia el bono del 25 de enero</h3>
-            <p>Capital Humano introdujo modificaciones en las condiciones del refuerzo previsto para fines de este mes según el documento oficial.</p>
-          </div>
-          <div class="card-foot"><span class="topic-tag">Ingresos · Decreto</span><a class="read-link" href="https://www.cronica.com.ar/economia-cronica/por-el-decreto-que-firmo-pettovello-cambia-el-bono-el-25-de-enero-que-dice-el-documento/" target="_blank" rel="noopener noreferrer">Leer nota →</a></div>
-        </article>
-
-        <article class="news-card" data-date="31/12">
-          <div>
-            <div class="card-top"><span class="outlet">Minuto Uno</span><span class="date-badge date-prev">31/12</span></div>
-            <h3>Inversores acumulan USD 20.000 millones en cobertura ante el escenario 2027</h3>
-            <p>Carteras financieras y empresas refuerzan estrategias defensivas en moneda dura frente a la incertidumbre cambiaria del año electoral.</p>
-          </div>
-          <div class="card-foot"><span class="topic-tag">Mercados · Cobertura</span><a class="read-link" href="https://www.minutouno.com/economia/crece-el-temor-una-devaluacion-2027-inversores-ya-acumulan-us20000-millones-cobertura-n6361296" target="_blank" rel="noopener noreferrer">Leer nota →</a></div>
-        </article>
-
-        <article class="news-card" data-date="30/12">
-          <div>
-            <div class="card-top"><span class="outlet">Perspectiva Sur</span><span class="date-badge date-prev">30/12 · 16:20</span></div>
-            <h3>SUBE: el saldo negativo sube desde el 5 de enero y la tarjeta física cuesta $2.800</h3>
-            <p>El nuevo valor del plástico rige desde hoy 1° de enero; el próximo martes se actualiza el margen de emergencia en toda la red SUBE.</p>
-          </div>
-          <div class="card-foot"><span class="topic-tag">Transporte · SUBE</span><a class="read-link" href="https://www.perspectivasur.com/1048366322-sube-el-saldo-negativo-subira-desde-el-5-de-enero-y-la-tarjeta-fisica-costara-2800" target="_blank" rel="noopener noreferrer">Leer nota →</a></div>
-        </article>
-      </div>
+      <div class="cards-grid cols-3" id="grid-economia"></div>
     </section>
 
-    <!-- 5. CLIMA EN QUILMES (Google Clima 09:55 + 1 enlace Meteored) -->
-    <section id="sec-5">
+    <!-- 5. Clima en Quilmes -->
+    <section id="clima">
       <div class="sec-head">
-        <h2><span class="sec-num">5</span> Clima en Quilmes</h2>
-        <span class="sec-sub">Datos actuales (09:55 hs) · Pronóstico a 3 días · Quilmes, Provincia de Buenos Aires</span>
+        <h2 class="sec-title"><span class="sec-num">5</span>Clima en Quilmes</h2>
+        <span class="sec-count">Actualizado 16:46</span>
       </div>
       <div class="weather-panel">
-        <div>
-          <div style="font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:#d6c7ea;font-weight:700">Ahora en Quilmes · 01/01/2027</div>
-          <div class="w-now-temp">
-            <span class="w-temp">26°C</span>
-            <span class="w-cond">Mayormente soleado</span>
+        <div class="wx-now">
+          <div class="wx-loc">Quilmes, Provincia de Buenos Aires</div>
+          <div class="wx-temp-row">
+            <svg width="54" height="54" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+              <circle cx="24" cy="24" r="10" fill="#ffd97d" />
+              <path d="M18 46h28a9 9 0 0 0 1-17.9A13 13 0 0 0 22 25a10 10 0 0 0-4 21z" fill="#f3effa" />
+            </svg>
+            <div>
+              <div class="wx-temp">29°C</div>
+              <div class="wx-desc">Mayormente nublado</div>
+            </div>
           </div>
-          <div class="w-meta">
-            <span>💧 Humedad: 44%</span>
-            <span>🌬️ Oeste · 5 mph</span>
-            <span>☀️ UV: 4</span>
-            <span>🌧️ Lluvia: 0%</span>
-            <span>🌅 05:43 / 20:09</span>
+          <div class="wx-meta">
+            <span>Humedad: 32%</span>
+            <span>Viento: 6 mph NE</span>
+            <span>Lluvia: 10%</span>
+            <span>UV: 1</span>
           </div>
-          <a class="w-link" href="https://www.meteored.com.ar/tiempo-en_Quilmes-America+Sur-Argentina-Provincia+de+Buenos+Aires--1-16914.html" target="_blank" rel="noopener noreferrer">Pronóstico extendido en Meteored ↗</a>
+          <a class="wx-link" href="https://www.meteored.com.ar/tiempo-en_Quilmes-America+Sur-Argentina-Provincia+de+Buenos+Aires--1-16914.html" target="_blank" rel="noopener noreferrer">Ver pronóstico en Meteored ›</a>
         </div>
-        <div class="w-days">
-          <div class="w-day">
-            <strong>Vie 01/01</strong>
-            <span>Parcialmente soleado</span>
-            <div class="w-bar"><div class="w-fill" style="left:0%;width:100%"></div></div>
-            <span class="w-range">17° / 29°</span>
+
+        <div class="wx-chart-box">
+          <div class="wx-chart-title">Evolución térmica hoy (16:00 a 23:00)</div>
+          <svg id="wx-spark" viewBox="0 0 360 118" width="100%" height="118" role="img" aria-label="Curva de temperatura por hora de hoy en Quilmes"></svg>
+        </div>
+
+        <div class="wx-days">
+          <div class="wx-day-row">
+            <div><div class="wx-day-name">Vie 1/1 · Hoy</div><div class="wx-day-cond">Parcialmente soleado · 10% lluvia · 14 mph N</div></div>
+            <div class="wx-day-temp">29° / 17°</div>
           </div>
-          <div class="w-day">
-            <strong>Sáb 02/01</strong>
-            <span>Mayormente soleado</span>
-            <div class="w-bar"><div class="w-fill" style="left:16.7%;width:66.7%"></div></div>
-            <span class="w-range">19° / 27°</span>
+          <div class="wx-day-row">
+            <div><div class="wx-day-name">Sáb 2/1</div><div class="wx-day-cond">Parcialmente soleado · 10% lluvia · 14 mph E</div></div>
+            <div class="wx-day-temp">28° / 19°</div>
           </div>
-          <div class="w-day">
-            <strong>Dom 03/01</strong>
-            <span>Parcialmente soleado</span>
-            <div class="w-bar"><div class="w-fill" style="left:25%;width:58.3%"></div></div>
-            <span class="w-range">20° / 27°</span>
+          <div class="wx-day-row">
+            <div><div class="wx-day-name">Dom 3/1</div><div class="wx-day-cond">Mayormente nublado · 10% lluvia · 14 mph NE</div></div>
+            <div class="wx-day-temp">28° / 20°</div>
           </div>
-          <div style="font-size:11.5px;color:#d9f1e2;padding:2px 4px 0">Probabilidad de precipitación: 10% en las tres jornadas · Fuentes: Google Clima / Meteored.</div>
         </div>
       </div>
     </section>
 
-    <!-- 6. TAPAS (16 accesos limpios, sin "Portada"/"Portal", con AM 750) -->
-    <section id="sec-6">
+    <!-- 6. Tapas -->
+    <section id="tapas">
       <div class="sec-head">
-        <h2><span class="sec-num">6</span> Tapas</h2>
-        <span class="sec-sub">16 medios de consulta directa</span>
+        <h2 class="sec-title"><span class="sec-num green">6</span>Tapas</h2>
+        <span class="sec-count">16 diarios y medios</span>
       </div>
-      <div class="tapas-grid">
-        <a class="tapa-card" href="https://www.diariopopular.com.ar/" target="_blank" rel="noopener noreferrer"><span class="tapa-mono">DP</span><div><strong>Diario Popular</strong><span>diariopopular.com.ar</span></div></a>
-        <a class="tapa-card" href="https://www.cronica.com.ar/tapas/" target="_blank" rel="noopener noreferrer"><span class="tapa-mono">CR</span><div><strong>Crónica</strong><span>cronica.com.ar</span></div></a>
-        <a class="tapa-card" href="https://www.pagina12.com.ar/" target="_blank" rel="noopener noreferrer"><span class="tapa-mono">P12</span><div><strong>Página/12</strong><span>pagina12.com.ar</span></div></a>
-        <a class="tapa-card" href="https://www.tiempoar.com.ar/" target="_blank" rel="noopener noreferrer"><span class="tapa-mono g">TA</span><div><strong>Tiempo Argentino</strong><span>tiempoar.com.ar</span></div></a>
-        <a class="tapa-card" href="https://www.eldestapeweb.com/radio" target="_blank" rel="noopener noreferrer"><span class="tapa-mono">EDR</span><div><strong>El Destape Radio</strong><span>eldestapeweb.com/radio</span></div></a>
-        <a class="tapa-card" href="https://www.eldestapeweb.com/" target="_blank" rel="noopener noreferrer"><span class="tapa-mono">ED</span><div><strong>El Destape Web</strong><span>eldestapeweb.com</span></div></a>
-        <a class="tapa-card" href="https://www.clarin.com/" target="_blank" rel="noopener noreferrer"><span class="tapa-mono">CL</span><div><strong>Clarín</strong><span>clarin.com</span></div></a>
-        <a class="tapa-card" href="https://www.lanacion.com.ar/" target="_blank" rel="noopener noreferrer"><span class="tapa-mono">LN</span><div><strong>La Nación</strong><span>lanacion.com.ar</span></div></a>
-        <a class="tapa-card" href="https://www.minutouno.com/" target="_blank" rel="noopener noreferrer"><span class="tapa-mono">M1</span><div><strong>Minuto Uno</strong><span>minutouno.com</span></div></a>
-        <a class="tapa-card" href="https://elsolnoticias.com.ar/" target="_blank" rel="noopener noreferrer"><span class="tapa-mono g">ES</span><div><strong>Diario El Sol</strong><span>elsolnoticias.com.ar</span></div></a>
-        <a class="tapa-card" href="https://www.perspectivasur.com/" target="_blank" rel="noopener noreferrer"><span class="tapa-mono g">PS</span><div><strong>Perspectiva Sur</strong><span>perspectivasur.com</span></div></a>
-        <a class="tapa-card" href="https://750.am/" target="_blank" rel="noopener noreferrer"><span class="tapa-mono">750</span><div><strong>AM 750</strong><span>750.am</span></div></a>
-        <a class="tapa-card" href="https://cenital.com/" target="_blank" rel="noopener noreferrer"><span class="tapa-mono">CN</span><div><strong>Cenital</strong><span>cenital.com</span></div></a>
-        <a class="tapa-card" href="https://www.infobae.com/" target="_blank" rel="noopener noreferrer"><span class="tapa-mono">IB</span><div><strong>Infobae</strong><span>infobae.com</span></div></a>
-        <a class="tapa-card" href="https://www.letrap.com.ar/" target="_blank" rel="noopener noreferrer"><span class="tapa-mono">LP</span><div><strong>Letra P</strong><span>letrap.com.ar</span></div></a>
-        <a class="tapa-card" href="https://www.ambito.com/" target="_blank" rel="noopener noreferrer"><span class="tapa-mono">AF</span><div><strong>Ámbito Financiero</strong><span>ambito.com</span></div></a>
-      </div>
+      <div class="tapas-grid" id="grid-tapas"></div>
     </section>
   </main>
 
   <footer>
-    <div class="wrap footer-inner">
-      <span>Quilmes Gobierno · Tablero de Prensa · Edición viernes 01/01/2027 (09:55 hs)</span>
-      <span>28 enlaces verificados a nota directa · Cotizaciones cierre 31/12/2026</span>
-    </div>
+    <span>Municipio de Quilmes · Secretaría de Ambiente y GIRSU</span>
+    <span>Corte informativo: viernes 1 de enero de 2027 · 16:46 hs</span>
   </footer>
 
   <script>
-    (function(){
-      const searchInput = document.getElementById('searchInput');
-      const onlyTodayBtn = document.getElementById('onlyTodayBtn');
-      const cards = Array.from(document.querySelectorAll('.news-card'));
-      const countEl = document.getElementById('visibleCount');
-      const emptyEl = document.getElementById('emptyState');
-      let onlyToday = false;
+    const WM = {
+      newspaper: '<svg class="wm" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="10" y="12" width="38" height="40" rx="4"/><path d="M48 22h6v24a6 6 0 0 1-6 6"/><line x1="18" y1="22" x2="36" y2="22"/><line x1="18" y1="30" x2="40" y2="30"/><line x1="18" y1="38" x2="40" y2="38"/><line x1="18" y1="45" x2="30" y2="45"/></svg>',
+      globe: '<svg class="wm" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="32" cy="32" r="22"/><ellipse cx="32" cy="32" rx="10" ry="22"/><line x1="10" y1="32" x2="54" y2="32"/><line x1="14" y1="20" x2="50" y2="20"/><line x1="14" y1="44" x2="50" y2="44"/></svg>',
+      capitol: '<svg class="wm" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 52h40M16 52V32M26 52V32M38 52V32M48 52V32M10 32h44L32 14z"/><circle cx="32" cy="24" r="3"/></svg>',
+      chart: '<svg class="wm" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M10 50h44M14 44l12-12 10 8 16-20"/><path d="M44 20h8v8"/><rect x="14" y="38" width="6" height="12"/><rect x="27" y="32" width="6" height="18"/><rect x="40" y="26" width="6" height="24"/></svg>',
+      city: '<svg class="wm" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M8 52h48M14 52V24h14v28M28 52V14h16v38M44 52V30h10v22"/><path d="M19 30h4M19 38h4M33 22h6M33 30h6M33 38h6M48 36h2"/></svg>',
+      health: '<svg class="wm" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="12" y="12" width="40" height="40" rx="10"/><path d="M32 22v20M22 32h20"/></svg>',
+      trophy: '<svg class="wm" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 14h24v12a12 12 0 0 1-24 0V14zM20 18h-8v4a8 8 0 0 0 8 8M44 18h8v4a8 8 0 0 1-8 8M32 38v12M22 50h20"/></svg>',
+      tv: '<svg class="wm" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="10" y="18" width="44" height="30" rx="4"/><path d="M22 10l10 8 10-8M24 54h16"/></svg>',
+      radio: '<svg class="wm" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="32" cy="34" r="6"/><path d="M22 44a14 14 0 0 1 0-20M42 44a14 14 0 0 0 0-20M14 50a24 24 0 0 1 0-32M50 50a24 24 0 0 0 0-32M32 40v14"/></svg>',
+      road: '<svg class="wm" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 10L10 54M44 10l10 44M32 14v8M32 28v8M32 42v8"/></svg>',
+      storm: '<svg class="wm" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 38h28a9 9 0 0 0 1-17.9A13 13 0 0 0 22 17a10 10 0 0 0-4 21z"/><path d="M26 44l-4 8M38 44l-4 8M32 42l-3 10"/></svg>',
+      calendar: '<svg class="wm" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="10" y="16" width="44" height="36" rx="5"/><line x1="10" y1="28" x2="54" y2="28"/><line x1="22" y1="10" x2="22" y2="22"/><line x1="42" y1="10" x2="42" y2="22"/><circle cx="24" cy="38" r="2.5"/><circle cx="40" cy="38" r="2.5"/></svg>',
+      baby: '<svg class="wm" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M32 52S12 39 12 24a10 10 0 0 1 20-3 10 10 0 0 1 20 3c0 15-20 28-20 28z"/></svg>',
+      car: '<svg class="wm" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 36l6-14h28l6 14v12H12zM12 36h40"/><circle cx="22" cy="48" r="4"/><circle cx="42" cy="48" r="4"/></svg>',
+      star: '<svg class="wm" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="32 10 38 24 54 26 42 36 45 52 32 44 19 52 22 36 10 26 26 24 32 10"/></svg>',
+      alert: '<svg class="wm" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M32 10L8 52h48L32 10zM32 26v12"/><circle cx="32" cy="45" r="2"/></svg>',
+      wheat: '<svg class="wm" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M32 54V12M32 42c-8-2-12-8-12-14 8 2 12 8 12 14zm0 0c8-2 12-8 12-14-8 2-12 8-12 14zm0-14c-8-2-12-8-12-14 8 2 12 8 12 14zm0 0c8-2 12-8 12-14-8 2-12 8-12 14z"/></svg>',
+      wallet: '<svg class="wm" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="10" y="18" width="44" height="32" rx="5"/><path d="M10 28h44M40 36h14v8H40a4 4 0 0 1 0-8z"/></svg>'
+    };
 
-      function applyFilters(){
-        const q = searchInput.value.trim().toLowerCase();
-        let shown = 0;
-        cards.forEach(card => {
-          const text = card.textContent.toLowerCase();
-          const matchText = !q || text.includes(q);
-          const matchDate = !onlyToday || card.dataset.date === '01/01';
-          const ok = matchText && matchDate;
-          card.style.display = ok ? '' : 'none';
-          if(ok) shown++;
-        });
-        countEl.textContent = shown === 1 ? '1 nota visible' : shown + ' notas visibles';
-        emptyEl.style.display = shown === 0 ? 'block' : 'none';
-      }
+    const importante = [
+      { outlet: 'Diario Popular', sec: 'Espectáculos', theme: 'violet', icon: 'star', title: 'Mirtha Legrand recibió el 2027 en Mar del Plata junto a Adrián Suar', desc: 'La conductora celebró el inicio del año vestida de blanco en la ciudad balnearia y envió un pedido de paz.', date: '01/01/2027 · 15:37', url: 'https://www.diariopopular.com.ar/espectaculos/mirtha-legrand-recibio-el-2027-mar-del-plata-junto-adrian-suar-n936636' },
+      { outlet: 'Crónica', sec: 'Sociedad', theme: 'green', icon: 'health', title: 'PAMI aplica nuevo requisito para retirar medicamentos desde hoy', desc: 'Por Resolución 638/2026 las farmacias deben registrar el DNI de quien retira la medicación; habrá transición hasta junio de 2027.', date: '01/01/2027', url: 'https://www.cronica.com.ar/sociedad/desde-este-viernes-1-de-enero-los-jubilados-de-pami-deberan-tener-en-cuenta-un-nuevo-requisito-para-retirar-medicamentos/' },
+      { outlet: 'Página/12', sec: 'Sociedad', theme: 'violet', icon: 'baby', title: 'Nacieron Yutiel y Giovani, los primeros bebés de 2027 en Rosario', desc: 'Las maternidades de la red pública de salud municipal recibieron a los primeros nacimientos del año este viernes 1° de enero.', date: '01/01/2027', url: 'https://www.pagina12.com.ar/2027/01/01/bienvenidos-yutiel-y-giovani/' },
+      { outlet: 'Clarín', sec: 'Sociedad', theme: 'green', icon: 'storm', title: 'Súper Niño en Argentina: más crecidas en el Litoral y alerta amarilla', desc: 'Seguimiento en vivo del impacto climático de inicio de año, con crecidas en el Litoral, calor en el AMBA y alertas en el interior.', date: '01/01/2027 · 16:44', url: 'https://www.clarin.com/sociedad/super-nino-argentina-vivo-crecidas-litoral-vuelve-calor-amba-alerta-amarilla-interior_0_GOWb8AWWJJ.html' },
+      { outlet: 'El Destape Web', sec: 'Servicios', theme: 'violet', icon: 'wallet', title: 'Aumentos de enero: qué servicios, transporte y alquileres suben hoy', desc: 'El comienzo de 2027 trae ajustes en transporte público, servicios esenciales, prepagas y alquileres por encima del 1,5% de noviembre.', date: '01/01/2027 · 16:09', url: 'https://www.eldestapeweb.com/economia/golpe-bolsillo-aumentos-superan-inflacion-rigen-enero-20270101160939' },
+      { outlet: 'El Destape Web', sec: 'Espectáculos', theme: 'green', icon: 'tv', title: 'Los cambios en la TV argentina que llegan en 2027', desc: 'Movimientos de grilla, programas y figuras previstos en El Trece, Telefe, América y El Nueve para la nueva temporada.', date: '01/01/2027 · 10:00', url: 'https://www.eldestapeweb.com/espectaculos/cambios-tv-argentina-llegan-2027-pasa-trece-telefe-america-tv-nueve-20270101100024' },
+      { outlet: 'Clarín', sec: 'Deportes', theme: 'violet', icon: 'trophy', title: 'Nuevas reglas antidoping entran en vigor en el deporte mundial', desc: 'Desde este viernes 1° de enero rige la actualización del Código Mundial Antidoping con cambios sobre cocaína, marihuana y Ozempic.', date: '01/01/2027 · 10:59', url: 'https://www.clarin.com/deportes/cocaina-marihuana-ozempic-nuevas-reglas-antidoping-cambian-deporte-mundial-2027_0_OBfAE2CE1t.html' },
+      { outlet: 'La Nación', sec: 'El Mundo', theme: 'green', icon: 'globe', title: 'EE.UU. atacó Cuba y Raúl Castro envió un mensaje al pueblo cubano', desc: 'La Habana reconoció drones defensivos en la instalación bombardeada y Trump ordenó aplicar la Ley de Control Comunista de 1954.', date: '01/01/2027', url: 'https://www.lanacion.com.ar/el-mundo/estados-unidos-ataco-cuba-en-vivo-raul-castro-envio-un-mensaje-al-pueblo-cubano-y-aseguro-que-nid01012027/' },
+      { outlet: 'Minuto Uno', sec: 'Sociedad', theme: 'violet', icon: 'calendar', title: 'Enero sin feriados nacionales: quiénes tendrán fin de semana largo', desc: 'Aunque enero no tiene feriados a nivel nacional, hay distritos y trabajadores que contarán con un descanso extra este mes.', date: '01/01/2027 · 13:58', url: 'https://www.minutouno.com/sociedad/enero-feriados-quienes-y-que-tendran-fin-semana-largo-el-primer-mes-del-2027-n6361678' },
+      { outlet: 'Diario El Sol', sec: 'Quilmes / Nac.', theme: 'green', icon: 'alert', title: 'Año Nuevo trágico en Mar del Plata: murió un turista al caer de un acantilado', desc: 'Un visitante falleció en las primeras horas del año tras precipitarse por un acantilado en la ciudad balnearia.', date: '01/01/2027', url: 'https://elsolnoticias.com.ar/ano-nuevo-tragico-en-mar-del-plata/' },
+      { outlet: 'Perspectiva Sur', sec: 'Quilmes', theme: 'violet', icon: 'city', title: 'Una beba de Bernal protagonizó el primer nacimiento de 2027 en Quilmes', desc: 'La recién nacida se convirtió en el primer nacimiento registrado en el distrito al comenzar el 1° de enero.', date: '01/01/2027', url: 'https://www.perspectivasur.com/1048366340-una-beba-de-bernal-protagonizo-el-primer-nacimiento-de-2027-en-quilmes' },
+      { outlet: 'Clarín', sec: 'Deportes', theme: 'green', icon: 'trophy', title: 'Calendario deportivo 2027 rumbo a Los Ángeles 2028', desc: 'Del Maracaná al Nido de Pájaro en Beijing, los grandes certámenes mundiales que marcarán la agenda de los atletas argentinos.', date: '01/01/2027 · 00:46', url: 'https://www.clarin.com/deportes/calendario-deportivo-2027-grandes-eventos-mundiales-camino-atletas-argentinos-angeles-2028_0_TRVhQ59Qw7.html' },
+      { outlet: 'Crónica', sec: 'ANSES', theme: 'violet', icon: 'wallet', title: 'Cuánto suben la jubilación mínima y la máxima en enero 2027', desc: 'Con el 1,52% de movilidad, la mínima pasa a $460.694,41 ($530.694,41 con bono de $70.000) y la máxima llega a $3.100.037,10.', date: '01/01/2027', url: 'https://www.cronica.com.ar/sociedad/cuanto-suben-la-jubilacion-minima-y-la-maxima-en-enero-2027/' },
+      { outlet: 'Infobae', sec: 'Macroeconomía', theme: 'green', icon: 'chart', title: 'El Gobierno entra al año electoral con apoyo de EE.UU. y señales mixtas', desc: 'Orden fiscal y respaldo externo conviven con vencimientos de deuda y deterioro del empleo, el consumo y la actividad real.', date: '01/01/2027', url: 'https://www.infobae.com/economia/2027/01/01/el-gobierno-entra-al-ano-electoral-con-el-apoyo-de-eeuu-mayor-espalda-financiera-y-senales-mixtas-en-la-economia-real/' },
+      { outlet: 'Letra P', sec: 'Política', theme: 'violet', icon: 'capitol', title: 'Milei prometió reelección sin "plan platita" y otro paquete de reformas', desc: 'El Presidente pronosticó menor inflación y recuperación salarial en 2027 y adelantó medidas para un eventual segundo mandato.', date: '01/01/2027', url: 'https://www.letrap.com.ar/politica/javier-milei-prometio-obtener-su-reeleccion-plan-platita-y-anticipo-otro-paquete-reformas-n5429418' },
+      { outlet: 'Ámbito Financiero', sec: 'Info. General', theme: 'green', icon: 'road', title: 'Los peajes ya no aceptan efectivo: cómo pagar desde hoy', desc: 'Desde este 1° de enero las rutas y autopistas nacionales concesionadas operan únicamente con cobro automático y medios electrónicos.', date: '01/01/2027 · 13:23', url: 'https://www.ambito.com/informacion-general/los-peajes-ya-no-aceptan-efectivo-como-pagar-rutas-y-autopistas-el-1-enero-2027-n6361669' }
+    ];
 
-      searchInput.addEventListener('input', applyFilters);
-      onlyTodayBtn.addEventListener('click', () => {
-        onlyToday = !onlyToday;
-        onlyTodayBtn.classList.toggle('active', onlyToday);
-        onlyTodayBtn.setAttribute('aria-pressed', String(onlyToday));
-        applyFilters();
-      });
+    const locales = [
+      ['Diario El Sol Quilmes', 'https://elsolnoticias.com.ar'],
+      ['Perspectiva Sur', 'https://www.perspectivasur.com'],
+      ['Quilmes Ahora', 'https://quilmesahora.com.ar'],
+      ['El Suburbano Digital', 'https://elsuburbanodigital.com.ar'],
+      ['El Termómetro Web', 'https://eltermometroweb.com'],
+      ['Hecho en Quilmes', 'https://www.hechoenquilmes.com'],
+      ['Noticias de Quilmes', 'https://noticiasdequilmes.com.ar'],
+      ['Quilmes en Red', 'https://quilmesenred.com.ar'],
+      ['La Mirada de Quilmes Oeste', 'https://lamiradadequilmesoeste.com.ar'],
+      ['Data Judicial', 'https://datajudicial.com.ar'],
+      ['InfoQuilmes', 'https://www.infoquilmes.com.ar'],
+      ['Cuatro Medios', 'https://cuatromedios.com.ar'],
+      ['Agencia Suburbana', 'https://agenciasuburbana.com.ar'],
+      ['Infolokal', 'https://infolokal.com.ar'],
+      ['La Kultural', 'https://lakultural.com']
+    ];
+
+    const politica = [
+      { outlet: 'Infobae', sec: 'PBA / Interna', theme: 'violet', icon: 'capitol', title: 'Kicillof inicia 2027 sin esquivar la interna y mirando la presidencial', desc: 'Sin PASO nacionales, el gobernador enfrenta negociaciones con Máximo Kirchner y Massa, obra pública parada y vacantes en la Corte.', date: '01/01/2027', url: 'https://www.infobae.com/politica/2027/01/01/sin-poder-esquivar-la-interna-kicillof-comienza-2027-con-el-objetivo-de-una-candidatura-presidencial/' },
+      { outlet: 'Ámbito Financiero', sec: 'Congreso', theme: 'green', icon: 'capitol', title: 'Congreso 2027: caja de resonancia de internas y liderazgos provinciales', desc: 'El año legislativo estará atravesado por las pujas partidarias y el calendario de elecciones en las provincias.', date: '01/01/2027 · 07:00', url: 'https://www.ambito.com/politica/congreso-2027-una-caja-resonancia-las-internas-y-las-disputas-los-liderazgos-provinciales-n6361239' },
+      { outlet: 'Minuto Uno', sec: 'Senado', theme: 'violet', icon: 'wallet', title: 'Aumento para senadores: pasarán a cobrar $13 millones desde enero', desc: 'El ajuste responde al esquema que ató las dietas del Senado a la evolución salarial de los trabajadores estatales.', date: '01/01/2027 · 07:40', url: 'https://www.minutouno.com/politica/el-nuevo-ano-llega-un-aumento-los-senadores-que-pasaran-cobrar-13-millones-pesos-enero-n6361614' },
+      { outlet: 'Página/12', sec: 'Cultura / Estado', theme: 'green', icon: 'alert', title: 'Fin de año con despidos en la Secretaría de Cultura', desc: 'Cobertura sobre la nueva tanda de cesantías registradas en el cierre del año en la cartera cultural nacional.', date: '01/01/2027', url: 'https://www.pagina12.com.ar/2027/01/01/fin-de-ano-con-despidos-en-la-secretaria-de-cultura/' },
+      { outlet: 'El Destape Web', sec: 'Provincias', theme: 'violet', icon: 'capitol', title: 'El pacto de los Milei con los gobernadores para 2027', desc: 'Análisis sobre rupturas, acuerdos electorales y tensiones dentro de La Libertad Avanza de cara al calendario electoral.', date: '01/01/2027', url: 'https://www.eldestapeweb.com/politica/pacto-milei-gobernadores-2027-rupturas-intervenciones-rebelion-lla-20270101000522' },
+      { outlet: 'Diario Popular', sec: 'Misiones', theme: 'green', icon: 'city', title: 'El intendente de Posadas reclama un cambio de rumbo en Misiones', desc: 'Leonardo Stelatto planteó la necesidad de abrir una nueva etapa política en la provincia al iniciar el año electoral.', date: '01/01/2027 · 13:35', url: 'https://www.diariopopular.com.ar/politica/misiones-necesita-cambiar-su-rumbo-asegura-el-intendente-posadas-n936632' }
+    ];
+
+    const economia = [
+      { outlet: 'La Nación', sec: 'Deuda Pública', theme: 'green', icon: 'chart', title: 'Nación avaló US$2.150 millones de deuda de diez provincias', desc: 'Con 17 operaciones firmadas en 2026, el Tesoro actuó como fiador ante el BID, la CAF y el Banco Mundial, con Neuquén a la cabeza.', date: '01/01/2027', url: 'https://www.lanacion.com.ar/economia/garante-a-la-carta-nacion-avalo-us2150-millones-de-deuda-de-diez-provincias-con-neuquen-a-la-cabeza-nid01012027/' },
+      { outlet: 'Infobae', sec: 'Mercados', theme: 'violet', icon: 'chart', title: 'Las cinco claves económicas que monitoreará el mercado en 2027', desc: 'Proyecciones privadas estiman un crecimiento de 1,5% para 2027 mientras los inversores siguen actividad, cuentas y elecciones.', date: '01/01/2027', url: 'https://www.infobae.com/economia/2027/01/01/las-cinco-claves-economicas-que-monitoreara-el-mercado-de-cara-a-las-elecciones-presidenciales/' },
+      { outlet: 'Ámbito Financiero', sec: 'Agro', theme: 'green', icon: 'wheat', title: 'Arranca la baja gradual de retenciones para el campo', desc: 'Desde este 1° de enero comienza a regir el esquema escalonado de reducción de derechos de exportación previsto para dos años.', date: '01/01/2027 · 12:31', url: 'https://www.ambito.com/economia/arranca-la-baja-retenciones-gradual-el-campo-el-costo-fiscal-superara-los-us16-millones-dos-anos-n6361662' },
+      { outlet: 'El Destape Web', sec: 'Ingresos / Indec', theme: 'violet', icon: 'wallet', title: 'Indec: todos los escalones de ingreso perdieron contra los precios en 2026', desc: 'Ninguno de los diez deciles de ingresos en Argentina logró superar a la inflación acumulada durante el último año.', date: '01/01/2027 · 00:05', url: 'https://www.eldestapeweb.com/economia/confirma-indec-milei-2026-todos-perdieron-precios-millones-no-pueden-poner-plato-mesa-20270101000522' },
+      { outlet: 'Diario Popular', sec: 'Industria', theme: 'green', icon: 'car', title: 'La venta de autos 0km cerró el año con una caída del 10,2%', desc: 'Los patentamientos anuales quedaron por debajo del registro de 2025 pese a la mejora observada en noviembre y diciembre.', date: '01/01/2027 · 11:40', url: 'https://www.diariopopular.com.ar/economia/la-ventas-autos-0km-cerraron-el-ano-una-caida-del-102-respecto-2025-n936626' },
+      { outlet: 'Página/12', sec: 'Consumo', theme: 'violet', icon: 'wallet', title: 'Impacto del ajuste y remarcaciones en comercios barriales', desc: 'Testimonios recogidos en Argentina|12 describen la caída del poder de compra frente a los valores cotidianos de alimentos.', date: '01/01/2027', url: 'https://www.pagina12.com.ar/2027/01/01/el-impacto-del-ajuste-de-javier-milei-en-el-bolsillo-popular-y-la-disparada-de-precios/' }
+    ];
+
+    const tapas = [
+      { name: 'Diario Popular', mono: 'DP', theme: 'violet', icon: 'newspaper', url: 'https://www.diariopopular.com.ar/' },
+      { name: 'Crónica', mono: 'CR', theme: 'green', icon: 'alert', url: 'https://www.cronica.com.ar/' },
+      { name: 'Página/12', mono: 'P12', theme: 'violet', icon: 'newspaper', url: 'https://www.pagina12.com.ar/' },
+      { name: 'Tiempo Argentino', mono: 'TA', theme: 'green', icon: 'newspaper', url: 'https://www.tiempoar.com.ar/' },
+      { name: 'El Destape Radio', mono: 'EDR', theme: 'violet', icon: 'radio', url: 'https://www.eldestapeweb.com/radio' },
+      { name: 'El Destape Web', mono: 'EDW', theme: 'green', icon: 'globe', url: 'https://www.eldestapeweb.com/' },
+      { name: 'Clarín', mono: 'CL', theme: 'violet', icon: 'newspaper', url: 'https://www.clarin.com/' },
+      { name: 'La Nación', mono: 'LN', theme: 'green', icon: 'capitol', url: 'https://www.lanacion.com.ar/' },
+      { name: 'Minuto Uno', mono: 'M1', theme: 'violet', icon: 'newspaper', url: 'https://www.minutouno.com/' },
+      { name: 'Diario El Sol', mono: 'ES', theme: 'green', icon: 'city', url: 'https://elsolnoticias.com.ar/' },
+      { name: 'Perspectiva Sur', mono: 'PS', theme: 'violet', icon: 'city', url: 'https://www.perspectivasur.com/' },
+      { name: 'AM 750', mono: '750', theme: 'green', icon: 'radio', url: 'https://www.pagina12.com.ar/am750/' },
+      { name: 'Cenital', mono: 'CN', theme: 'violet', icon: 'globe', url: 'https://cenital.com/' },
+      { name: 'Infobae', mono: 'IB', theme: 'green', icon: 'chart', url: 'https://www.infobae.com/' },
+      { name: 'Letra P', mono: 'LP', theme: 'violet', icon: 'capitol', url: 'https://www.letrap.com.ar/' },
+      { name: 'Ámbito Financiero', mono: 'AF', theme: 'green', icon: 'chart', url: 'https://www.ambito.com/' }
+    ];
+
+    function renderCards(targetId, items) {
+      document.getElementById(targetId).innerHTML = items.map(it => `
+        <article class="card ${it.theme === 'green' ? 'is-green' : ''}">
+          <div class="card-banner ${it.theme}">
+            ${WM[it.icon] || WM.newspaper}
+            <span class="outlet-tag">${it.outlet}</span>
+            <span class="sec-tag">${it.sec}</span>
+          </div>
+          <div class="card-body">
+            <h3 class="card-title">${it.title}</h3>
+            <p class="card-desc">${it.desc}</p>
+            <div class="card-foot">
+              <span class="card-date">${it.date}</span>
+              <a class="btn-link" href="${it.url}" target="_blank" rel="noopener noreferrer">Ver nota ›</a>
+            </div>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    renderCards('grid-importante', importante);
+    renderCards('grid-politica', politica);
+    renderCards('grid-economia', economia);
+
+    document.getElementById('grid-locales').innerHTML = locales.map(([name, url]) => `
+      <a class="local-pill" href="${url}" target="_blank" rel="noopener noreferrer">
+        <span>${name}</span><span class="arrow">›</span>
+      </a>
+    `).join('');
+
+    document.getElementById('grid-tapas').innerHTML = tapas.map(t => `
+      <a class="tapa-card ${t.theme}" href="${t.url}" target="_blank" rel="noopener noreferrer">
+        ${WM[t.icon] || WM.newspaper}
+        <div class="tapa-top">
+          <span class="tapa-mono">${t.mono}</span>
+        </div>
+        <div class="tapa-name">${t.name}</div>
+        <span class="tapa-cta">Abrir ›</span>
+      </a>
+    `).join('');
+
+    // Gráfico horario de temperatura en Quilmes (01/01/2027, Google Clima 16:00 a 23:00)
+    (function drawSpark() {
+      const hours = ['16h', '17h', '18h', '19h', '20h', '21h', '22h', '23h'];
+      const temps = [29, 29, 28, 27, 26, 24, 23, 22];
+      const svg = document.getElementById('wx-spark');
+      const W = 360, H = 118, padX = 22, topY = 24, botY = 88;
+      const min = 20, max = 31;
+      const pts = temps.map((t, i) => [
+        padX + (i * (W - padX * 2)) / (temps.length - 1),
+        botY - ((t - min) / (max - min)) * (botY - topY)
+      ]);
+      const linePath = pts.map((p, i) => (i === 0 ? 'M' : 'L') + p[0].toFixed(1) + ',' + p[1].toFixed(1)).join(' ');
+      const areaPath = linePath + ` L${pts[pts.length - 1][0].toFixed(1)},${botY + 6} L${pts[0][0].toFixed(1)},${botY + 6} Z`;
+      svg.innerHTML = `
+        <defs>
+          <linearGradient id="wxArea" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#ffd97d" stop-opacity="0.45"/>
+            <stop offset="100%" stop-color="#ffd97d" stop-opacity="0.02"/>
+          </linearGradient>
+        </defs>
+        <path d="${areaPath}" fill="url(#wxArea)" />
+        <path d="${linePath}" fill="none" stroke="#ffd97d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+        ${pts.map((p, i) => `
+          <circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="4" fill="#ffffff" stroke="#583c82" stroke-width="2" />
+          <text x="${p[0].toFixed(1)}" y="${(p[1] - 9).toFixed(1)}" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">${temps[i]}°</text>
+          <text x="${p[0].toFixed(1)}" y="${H - 4}" text-anchor="middle" font-size="10.5" font-weight="600" fill="#e2d8f3">${hours[i]}</text>
+        `).join('')}
+      `;
     })();
   </script>
 </body>
